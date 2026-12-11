@@ -74,6 +74,9 @@ Xây dựng website thiệp mời sinh nhật tĩnh, responsive, đọc cấu h�
 | B61 | Giới hạn người đi cùng và giữ riêng tư lời chúc | Giới hạn companion 0–2 ở giao diện/backend, cập nhật ghi chú, lưu thông tin companion trong Sheet nhưng loại khỏi lời chúc công khai | Đã xong |
 | B62 | Thêm chip gợi ý cho người đi cùng và lời chúc | Thêm 7 chip gợi ý người đi cùng và 8 chip lời chúc; chip chỉ điền trường tương ứng, đồng bộ bộ đếm ký tự, không submit form, responsive/reduced-motion | Đã xong |
 | B63 | Sửa hiển thị dấu tiếng Việt và font chữ | Kiểm tra NFC và rà font/letter-spacing ở lời mời, nhãn nghiêng, tiêu đề, nút, thống kê/phản hồi; chuẩn hóa dữ liệu động nếu cần; responsive/reduced-motion | Đã xong |
+| B64 | Rà toàn bộ từ tiếng Việt bị tách dấu | Quét từ `đến/nhất/nến/Thống/hồi`, chuỗi NFD/ký tự ẩn trong HTML/JS/config; chuẩn hóa trước render và sửa nguyên nhân font/spacing còn sót | Đã xong |
+| B65 | Sửa khoảng cách chữ Việt trong lời mời | Giữ nội dung NFC, đổi riêng font phần lời mời khỏi serif gây giãn glyph tiếng Việt; kiểm tra 375px/1440px và reduced-motion | Đã xong |
+| B66 | Rà lại các từ tiếng Việt trên giao diện | Kiểm tra mọi vị trí hiển thị `đến/nhất/nến/Thống/hồi` trong trang và Admin, xác nhận text/Unicode/font/letter-spacing và sửa nếu còn lỗi | Đã xong |
 
 ## 3. Quy trình vòng lặp
 
@@ -638,3 +641,28 @@ B63 đã hoàn tất ở mã nguồn và Live Preview:
 B63 — việc tiếp theo:
 1. Phát hành `index.html` mới và rà các theme/layout chủ tiệc thường dùng trên thiết bị thật, tập trung chữ tiêu đề, nhãn nghiêng và nút tiếng Việt.
 2. Kiểm tra lại cấu hình/lời chúc cũ sau khi tải từ Apps Script; ghi nhận riêng nếu còn lỗi glyph do font không có trên thiết bị cụ thể.
+
+B64 đã hoàn tất ở mã nguồn và Live Preview:
+1. Rà tất cả vị trí từ khóa trong nội dung, cấu hình mặc định và JS: `đến` 7, `nhất` 2, `nến` 10, `Thống` 4, `hồi` 15. Toàn bộ dòng nguồn là NFC; không tìm thấy dấu tổ hợp rời hay ký tự ẩn trong HTML.
+2. Nguyên nhân còn có thể tái xuất hiện từ dữ liệu copy/QR/config là dấu NFD đi kèm ký tự zero-width/soft-hyphen. `normalizeDisplayText()` nay loại ký tự ẩn và khoảng trắng NBSP trước khi chuẩn hóa NFC, dùng nhất quán trước render/lưu; tiêu đề bỏ hẳn tracking âm, nhãn tiếng Việt dùng tracking thấp, line-height vẫn thoáng.
+3. Node parse 2 script nội tuyến; 5 chuỗi mục tiêu tạo thử ở dạng NFD kèm ký tự ẩn đều phục hồi đúng NFC. Browser RSVP mock xác nhận tên/lời chúc/người đi cùng dạng lỗi được chuẩn hóa, feed hiển thị lời chúc không lộ người đi cùng; 375px/1440px không tràn ngang (`scrollWidth` 360/1425), reduced-motion giữ animation `0s`.
+
+B64 — việc tiếp theo:
+1. Phát hành `index.html` mới rồi kiểm tra lại các từ mục tiêu trên trình duyệt/thiết bị đang gặp lỗi, đặc biệt cấu hình lời mời cũ và nội dung dán từ nguồn khác.
+2. Nếu còn lệch dấu sau khi phát hành, ghi lại theme, font được trình duyệt chọn và ảnh chụp đúng vùng chữ để xác định vấn đề font hệ điều hành cụ thể.
+
+B65 đã hoàn tất:
+1. Xác nhận nội dung lời mời `Trân trọng mời bạn đến chung vui cùng mình!` là NFC và không có dấu cách/ký tự ẩn trong DOM. Khoảng hở chỉ xuất hiện ở cách trình duyệt render font serif Georgia với glyph tiếng Việt; kiểm tra ký tự cho thấy `đến` bị nới bề ngang so với Times New Roman.
+2. Đổi riêng phần lời mời trong khung thiệp sang `var(--sans)` của theme, trùng họ font với lời chào. Trình duyệt xác nhận Segoe UI, `letter-spacing: normal` và các ký tự `đế`/`n` liền nhau.
+3. Browser kiểm tra ở 375px và 1440px: không tràn ngang (`scrollWidth` 360/1425), nội dung nguyên vẹn; `prefers-reduced-motion` vẫn bật đúng. Node parse 2 script nội tuyến thành công.
+
+B65 — việc tiếp theo:
+1. Phát hành `index.html` mới và xác nhận lời mời hiển thị đúng trên thiết bị/theme đang gặp lỗi.
+
+B66 đã hoàn tất:
+1. Rà tất cả vị trí từ khóa ở nội dung trang, trạng thái/nút, cấu hình mặc định và phần Admin; xác nhận `index.html`/`Code.gs` đều NFC, không có ký tự zero-width/NBSP hoặc tracking bất thường trong các dòng nguồn.
+2. Browser xác nhận các vị trí hiển thị của `đến`, `nhất`, `nến`, `Thống`, `hồi` dùng `letter-spacing: normal`. Ngoài lời mời đã sửa ở B65, đổi font serif sang sans cho ghi chú “Có bạn là vui nhất”, tiêu đề phần bánh “Cùng thổi nến mừng sinh nhật” và các tiêu đề Admin “Thống kê nhanh”/“Phản hồi RSVP”; nút và tiêu đề RSVP vốn đã dùng sans.
+3. Kiểm tra DOM và ảnh chụp giao diện ở 375px/1440px; Admin được mở tạm thời trong trình duyệt để kiểm tra các tiêu đề thống kê/phản hồi. Không tràn ngang (`scrollWidth` 360/1425); reduced-motion bật; Node parse 2 script nội tuyến và `git diff --check` đạt.
+
+B66 — việc tiếp theo:
+1. Phát hành `index.html` mới; kiểm tra lại các từ mục tiêu trên theme/layout và thiết bị gặp lỗi, đặc biệt font fallback thực tế trên thiết bị đó.
