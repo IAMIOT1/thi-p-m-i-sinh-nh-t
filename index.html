@@ -1,0 +1,3980 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" id="theme-color-meta" content="#f7f2e9">
+  <meta name="description" content="Thiệp mời sinh nhật. Hẹn gặp bạn trong ngày vui nhé!">
+  <title>Thiệp mời sinh nhật</title>
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxVOZP3TKvlgS84tZDCG8fpvYIeDohsGyQN0O9BTJeR9D68TANCZhCjcT1lQGdxz6vP/exec";
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f2e9;
+      --ink: #292b23;
+      --muted: #6a6b60;
+      --olive: #65704f;
+      --olive-dark: #454e37;
+      --peach: #e8ad91;
+      --line: #ded8ca;
+      --surface: rgb(255 255 255 / 55%);
+      --surface-strong: #fffdf8;
+      --focus: #9a5c3c;
+      --danger: #8d3428;
+      --danger-text: #8d3428;
+      --danger-foreground: #fff;
+      --page-art: #f7f2e9;
+      --card-radius: 1rem;
+      --card-shadow: 0 16px 38px rgb(53 43 35 / 10%);
+      --ease-theme: cubic-bezier(.22,.61,.36,1);
+      --duration-theme: 580ms;
+      --particles-theme: #d6b25b,#e8ad91,#65704f;
+      --confetti-theme: #d78c75,#65704f,#edb59a,#e5c15b;
+      --hero-art: linear-gradient(145deg, #edc8aa, #d89c7f 55%, #c77f70);
+      --cake-base-color: #d78c75;
+      --cake-middle-color: #edb59a;
+      --cake-top-color: #f5d8b8;
+      --cake-icing-color: #fff3dc;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", Arial, sans-serif;
+      accent-color: var(--olive-dark);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+    }
+
+    button, input, select, textarea { font: inherit; }
+
+    button, a { -webkit-tap-highlight-color: transparent; }
+
+    a { color: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 3;
+      transform: translateY(-180%);
+      padding: 0.65rem 1rem;
+      background: white;
+      border-radius: 0.5rem;
+    }
+
+    .skip-link:focus { transform: translateY(0); }
+
+    .page-shell {
+      width: min(1120px, calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 76px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .wordmark {
+      position: relative;
+      isolation: isolate;
+      min-height: 34px;
+      display: inline-flex;
+      align-items: center;
+      color: var(--olive-dark);
+      font: 600 0.76rem/1 var(--sans);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .wordmark span { position: relative; z-index: 1; }
+    .label-style-m1 {
+      padding-inline: 0.85rem 0.35rem;
+      border-inline-start: 3px solid var(--peach);
+      background: linear-gradient(90deg, color-mix(in srgb, var(--peach) 14%, transparent), transparent 82%);
+      animation: label-warm-shimmer 4.8s ease-in-out infinite;
+    }
+    .label-style-m2 {
+      padding: 0.45rem 0.7rem;
+      border: 1px solid color-mix(in srgb, var(--peach) 45%, var(--line));
+      border-radius: 999px;
+      background: var(--surface);
+      animation: label-party-bounce 3.2s cubic-bezier(.2,.9,.3,1.25) infinite;
+    }
+    .label-style-m2::before,
+    .label-style-m2::after {
+      position: absolute;
+      color: var(--peach);
+      content: "✦";
+      font-size: 0.58rem;
+    }
+    .label-style-m2::before { right: -0.85rem; }
+    .label-style-m2::after { left: -0.65rem; bottom: -0.15rem; }
+    .label-style-m3 {
+      padding-block: 0.35rem;
+      background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--olive) 10%, transparent), transparent);
+      color: var(--olive-dark);
+    }
+    .label-style-m3 span { border-bottom: 1px solid var(--olive); box-shadow: 0 8px 16px color-mix(in srgb, var(--olive) 18%, transparent); }
+    .label-style-m4 {
+      padding: 0.42rem 0.82rem;
+      border-radius: 999px;
+      background: var(--olive-dark);
+      color: var(--surface-strong);
+    }
+    .label-style-m5 {
+      padding: 0.42rem 0.75rem;
+      border: 1px solid color-mix(in srgb, var(--olive) 35%, transparent);
+      border-radius: 0.55rem;
+      background: var(--surface);
+      backdrop-filter: blur(8px);
+    }
+    .label-style-m6 {
+      padding-inline: 0.55rem;
+      background: radial-gradient(circle at 12% 50%, var(--peach) 0 3px, transparent 4px), radial-gradient(circle at 88% 50%, var(--olive) 0 3px, transparent 4px);
+      color: var(--ink);
+    }
+    @keyframes label-warm-shimmer { 0%,100% { filter: brightness(1); } 50% { filter: brightness(1.12); } }
+    @keyframes label-party-bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+    @media (prefers-reduced-motion: reduce) {
+      .label-style-m1,
+      .label-style-m2 { animation: none; }
+    }
+
+    .quiet-button, .outline-button, .primary-button {
+      position: relative;
+      min-block-size: 48px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .quiet-button {
+      padding: 0.65rem 1rem;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--olive-dark);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 0.86fr);
+      align-items: center;
+      gap: clamp(2.5rem, 8vw, 7rem);
+      min-height: min(740px, calc(100dvh - 76px));
+      padding-block: 4.5rem 5.5rem;
+    }
+
+    .eyebrow {
+      margin: 0 0 1.25rem;
+      color: var(--olive);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, p { margin-top: 0; }
+
+    .hero h1 {
+      max-width: 13ch;
+      margin-bottom: 1.25rem;
+      font: 400 clamp(3rem, 7.5vw, 6.7rem)/0.98 var(--serif);
+      letter-spacing: -0.055em;
+    }
+
+    .hero h1 span {
+      display: block;
+      color: var(--olive);
+      font-style: italic;
+    }
+
+    .hero-copy {
+      max-width: 34rem;
+      color: var(--muted);
+      font: 1.1rem/1.8 var(--serif);
+    }
+    .invitation-card {
+      position: relative;
+      max-width: 38rem;
+      margin-block: 0 0.5rem;
+      padding: clamp(1.15rem, 3vw, 2rem);
+      border: 1px solid var(--line);
+      border-radius: calc(var(--card-radius) * 1.15);
+      background:
+        radial-gradient(circle at var(--spot-x, 50%) var(--spot-y, 50%), rgb(255 255 255 / 34%) 0, transparent 22%),
+        linear-gradient(var(--surface-strong), var(--surface-strong)) padding-box,
+        linear-gradient(135deg, var(--olive), var(--peach), var(--olive)) border-box;
+      box-shadow: var(--card-shadow);
+    }
+    .invitation-card::before,
+    .invitation-card::after {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-style: solid;
+      border-color: var(--olive);
+      content: "";
+      pointer-events: none;
+    }
+    .invitation-card::before { top: 0.5rem; left: 0.5rem; border-width: 1px 0 0 1px; }
+    .invitation-card::after { right: 0.5rem; bottom: 0.5rem; border-width: 0 1px 1px 0; }
+    .invitation-greeting {
+      margin-bottom: 0.45rem;
+      color: var(--olive-dark);
+      font: 700 clamp(1.05rem, 2.5vw, 1.25rem)/1.35 var(--sans);
+    }
+    .invitation-card .hero-copy { margin-bottom: 0; }
+
+    .hero-age {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin: 0 0 1.7rem;
+      color: var(--olive-dark);
+      font-size: 0.86rem;
+    }
+
+    .hero-age[hidden] { display: none; }
+
+    .hero-age::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--peach);
+      content: "";
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.8rem;
+      margin-top: 2rem;
+    }
+
+    .primary-button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0.75rem 1.35rem;
+      border: 1px solid var(--olive-dark);
+      background: var(--olive-dark);
+      color: white;
+      font-weight: 650;
+      text-decoration: none;
+      transition: background-color 160ms ease, transform 160ms ease;
+    }
+
+    .primary-button:hover:not(:disabled) { background: var(--olive); transform: translateY(-2px); }
+
+    .outline-button {
+      padding: 0.7rem 1.15rem;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--olive-dark);
+    }
+
+    .hero-visual {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 430px;
+      isolation: isolate;
+    }
+
+    .hero-visual::before {
+      position: absolute;
+      z-index: -1;
+      width: min(100%, 410px);
+      aspect-ratio: 0.83;
+      border-radius: 48% 48% 42% 42% / 38% 38% 56% 56%;
+      background:
+        radial-gradient(ellipse at 30% 23%, rgb(255 255 255 / 62%) 0 5%, transparent 5.5%),
+        radial-gradient(ellipse at 72% 68%, rgb(255 255 255 / 54%) 0 4%, transparent 4.5%),
+        var(--hero-art);
+      box-shadow: inset 12px 12px 50px rgb(255 255 255 / 18%), 0 28px 60px rgb(106 81 59 / 12%);
+      content: "";
+      transform: rotate(4deg);
+    }
+
+    .hero-visual::after {
+      position: absolute;
+      z-index: -1;
+      width: min(78%, 320px);
+      aspect-ratio: 1;
+      border: 1px solid rgb(255 255 255 / 62%);
+      border-radius: 50%;
+      content: "";
+      transform: translate(1.7rem, 1.6rem);
+    }
+
+    .hero-image {
+      --hero-rotation: 3deg;
+      width: min(82%, 350px);
+      max-height: 430px;
+      aspect-ratio: 0.82;
+      border: 10px solid rgb(255 255 255 / 75%);
+      border-radius: 48% 48% 42% 42% / 38% 38% 56% 56%;
+      box-shadow: 0 24px 55px rgb(65 54 42 / 18%);
+      object-fit: cover;
+      transform: rotate(var(--hero-rotation));
+    }
+
+    .hero-image[hidden] { display: none; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-image { animation: float 5s ease-in-out infinite; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(var(--hero-rotation, 3deg)); }
+      50% { transform: translateY(-10px) rotate(var(--hero-rotation, 3deg)); }
+    }
+
+    .visual-note {
+      position: absolute;
+      right: 0;
+      bottom: 1rem;
+      padding: 0.7rem 1rem;
+      border: 1px solid rgb(255 255 255 / 85%);
+      border-radius: 999px;
+      background: var(--surface-strong);
+      color: var(--olive-dark);
+      font: italic 0.95rem var(--serif);
+      transform: rotate(-5deg);
+    }
+
+    .section {
+      padding-block: clamp(4rem, 9vw, 7rem);
+      border-top: 1px solid var(--line);
+    }
+
+    .section-heading {
+      max-width: 650px;
+      margin: 0 auto 2.8rem;
+      text-align: center;
+    }
+
+    .section-heading h2 {
+      margin-bottom: 0.7rem;
+      font: 400 clamp(2.4rem, 5vw, 4.1rem)/1.08 var(--serif);
+      letter-spacing: -0.04em;
+    }
+
+    .section-heading p:last-child { margin-bottom: 0; color: var(--muted); }
+
+    .gallery-section[hidden] { display: none; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: 1.2rem;
+    }
+
+    .gallery-card {
+      min-width: 0;
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--card-radius);
+      background: var(--surface);
+    }
+    @media (min-width: 761px) {
+      .gallery-grid { perspective: 1200px; }
+      .gallery-card:nth-child(3n + 1) { transform: rotateY(2deg) translateZ(0); }
+      .gallery-card:nth-child(3n + 2) { transform: translateY(-5px) scale(1.015); }
+      .gallery-card:nth-child(3n + 3) { transform: rotateY(-2deg); }
+      .gallery-card:hover { z-index: 2; transform: translateY(-8px) scale(1.035) rotateY(0deg); }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @supports ((animation-timeline: view()) and (animation-range: entry)) {
+        @keyframes gallery-reveal {
+          from { opacity: 0; transform: translateY(18px) scale(0.98); }
+          to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .gallery-card {
+          animation: gallery-reveal auto linear both;
+          animation-timeline: view();
+          animation-range: entry 0% entry 45%;
+        }
+      }
+    }
+
+    .gallery-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      transition: transform 280ms ease;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .gallery-card:hover img,
+      .gallery-card:active img { transform: scale(1.035); }
+    }
+
+    .gallery-card figcaption {
+      padding: 0.8rem 1rem;
+      color: var(--olive-dark);
+      font: italic 1rem var(--serif);
+    }
+
+    .cake-section { position: relative; overflow: hidden; }
+    .cake-content { position: relative; z-index: 1; text-align: center; }
+    .cake-illustration { display: block; width: min(100%, 340px); height: auto; margin: 0 auto 1.25rem; }
+    .cake-base { fill: var(--cake-base-color); }
+    .cake-middle { fill: var(--cake-middle-color); }
+    .cake-top { fill: var(--cake-top-color); }
+    .cake-icing { fill: var(--cake-icing-color); }
+    .candle { fill: var(--olive-dark); }
+    .candle-flame { fill: var(--peach); transform-origin: center; }
+    .candle-flame.is-extinguished { display: none; }
+    .cake-content h2 {
+      margin: 0 0 1.25rem;
+      font: 400 clamp(2.2rem, 4.8vw, 3.8rem)/1.08 var(--serif);
+      letter-spacing: -0.04em;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .candle-flame { animation: candle-flicker 850ms ease-in-out infinite alternate; }
+    }
+
+    @keyframes candle-flicker {
+      from { transform: rotate(-5deg) scale(0.94); }
+      to { transform: rotate(5deg) scale(1.06); }
+    }
+
+    .confetti-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    .confetti-bit {
+      position: absolute;
+      top: 46%;
+      left: 50%;
+      width: 9px;
+      height: 13px;
+      border-radius: 2px;
+      opacity: 0;
+    }
+
+    .confetti-layer.is-celebrating .confetti-bit { animation: confetti-burst 1.2s ease-out forwards; }
+
+    @keyframes confetti-burst {
+      to {
+        opacity: 0;
+        transform: translate(var(--x), var(--y)) rotate(var(--rotation));
+      }
+    }
+
+    .cake-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+    .cake-status { min-height: 1.6em; margin: 1rem 0 0; color: var(--olive-dark); }
+    .cake-status:empty { min-height: 0; }
+    .motion-paused .hero-image,
+    .motion-paused .gallery-card,
+    .motion-paused .candle-flame { animation-play-state: paused; }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      max-width: 680px;
+      margin: 2.4rem auto 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .count-unit {
+      display: grid;
+      gap: 0.25rem;
+      justify-items: center;
+      padding: 1.3rem 0.5rem;
+      border-right: 1px solid var(--line);
+    }
+
+    .count-unit:last-child { border-right: 0; }
+    .count-number { font: 400 clamp(1.9rem, 5vw, 3.1rem)/1 var(--serif); }
+    .count-label { color: var(--muted); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .count-note { margin: 1.1rem 0 0; color: var(--muted); text-align: center; }
+    .clock-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; max-width: 680px; margin: 2rem auto 0; }
+    .clock-card { min-width: 0; padding: 1.1rem; border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface); text-align: center; }
+    .clock-label { margin: 0 0 0.4rem; color: var(--olive-dark); font-size: 0.82rem; font-weight: 650; }
+    .clock-time { display: block; color: var(--ink); font: 400 clamp(1.8rem, 6vw, 2.5rem)/1.15 var(--serif); font-variant-numeric: tabular-nums; }
+    .clock-date, .clock-source { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.82rem; overflow-wrap: anywhere; }
+    .clock-status:empty { display: none; }
+
+    .event-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .event-card {
+      min-height: 210px;
+      padding: 1.8rem;
+      border: 1px solid var(--line);
+      border-radius: 1.1rem;
+      background: var(--surface);
+    }
+
+    .event-icon { margin-bottom: 1.8rem; color: var(--olive); font-size: 1.1rem; }
+    .event-card h3 { margin: 0 0 0.35rem; font: 400 1.55rem var(--serif); }
+    .event-card p { margin: 0; color: var(--muted); }
+    .event-card a { display: inline-block; margin-top: 0.65rem; color: var(--olive-dark); font-size: 0.9rem; }
+
+    .rsvp-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(1.25rem, 4vw, 3.5rem);
+    }
+
+    .rsvp-intro h2 {
+      margin-bottom: 1rem;
+      font-family: "Segoe UI", "Noto Sans", Tahoma, Arial, sans-serif;
+      font: 400 clamp(2.6rem, 5vw, 4.2rem)/1.12 "Segoe UI", "Noto Sans", Tahoma, Arial, sans-serif;
+      line-height: 1.12;
+      letter-spacing: normal;
+      text-wrap: balance;
+    }
+
+    .rsvp-intro p { color: var(--muted); }
+    .rsvp-comment-feed {
+      display: grid;
+      gap: 0.55rem;
+      max-height: 340px;
+      margin-top: 1.15rem;
+      overflow: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      padding-inline-end: 0.25rem;
+      scrollbar-width: thin;
+      scrollbar-color: var(--olive) transparent;
+    }
+    .rsvp-comment-card {
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      padding: 0.75rem 0.85rem;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--olive);
+      border-radius: 0.75rem;
+      background: var(--surface);
+      animation: rsvp-comment-in var(--duration-theme, 420ms) var(--ease-theme, ease) both;
+    }
+    .rsvp-comment-card.is-fresh { border-left-color: var(--peach); }
+    .rsvp-comment-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.5rem;
+      color: var(--olive-dark);
+      font-size: 0.78rem;
+      font-weight: 750;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .rsvp-comment-card p { margin: 0.35rem 0 0; color: var(--ink); font-size: 0.84rem; line-height: 1.45; overflow-wrap: anywhere; }
+    .rsvp-comment-reason {
+      color: var(--muted);
+      font-size: 0.76rem;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    @keyframes rsvp-comment-in { from { opacity: 0; transform: translateY(8px) scale(.985); } to { opacity: 1; transform: none; } }
+    .rsvp-form { display: grid; gap: 0.72rem; }
+    .field { display: grid; gap: 0.28rem; }
+    .field label, .choice-legend { color: var(--olive-dark); font-size: 0.88rem; font-weight: 650; }
+
+    .field input, .field select, .field textarea, .admin-form input, .admin-form select, .admin-form textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid var(--line);
+      border-radius: calc(var(--card-radius) / 2);
+      background: var(--surface-strong);
+      color: var(--ink);
+      font-size: max(1rem, 1em);
+    }
+
+    .field textarea { height: 72px; min-height: 72px; max-height: 72px; resize: none; }
+    .wish-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 1.15rem;
+      margin-top: 0.15rem;
+    }
+    .wish-counter { color: var(--muted); font-size: 0.76rem; font-variant-numeric: tabular-nums; }
+    .admin-form textarea { min-height: 130px; resize: vertical; }
+    .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible, .admin-form input:focus-visible, .admin-form select:focus-visible {
+      border-color: var(--olive);
+    }
+
+    fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+    .choice-legend { margin-bottom: 0.5rem; }
+    .choice-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+    .choice { display: flex; align-items: center; gap: 0.5rem; width: 100%; min-width: 0; min-height: 44px; white-space: normal; }
+    .choice input { width: 1.1rem; height: 1.1rem; accent-color: var(--olive-dark); }
+    .choice {
+      min-width: 0;
+      min-height: 44px;
+      padding: 0.5rem 0.65rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      transition: border-color var(--duration-theme, 180ms) var(--ease-theme, ease), background var(--duration-theme, 180ms) var(--ease-theme, ease), transform var(--duration-theme, 180ms) var(--ease-theme, ease);
+    }
+    .choice:has(input:checked) {
+      border-color: var(--olive);
+      background: color-mix(in srgb, var(--olive) 10%, var(--surface));
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px var(--card-shadow);
+    }
+    .choice:hover { border-color: var(--olive); }
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--olive);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--olive) 18%, transparent);
+      outline: none;
+    }
+    #guest-reason-field input { min-height: 44px; }
+    .rsvp-submit-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 0.55rem 0.75rem;
+    }
+    .rsvp-submit-row .form-status { grid-column: 1 / -1; grid-row: 1; min-height: 1.2em; }
+    .rsvp-submit-row .form-note { grid-column: 1; grid-row: 2; }
+    .rsvp-submit-row .primary-button { grid-column: 2; grid-row: 2; justify-self: end; }
+    .rsvp-submit-row .primary-button::after { display: none; content: none; }
+    .rsvp-form .primary-button.is-sending { cursor: wait; letter-spacing: 0.04em; }
+    .rsvp-form .primary-button.is-success {
+      border-color: var(--olive);
+      background: var(--olive);
+      animation: rsvp-success 420ms var(--ease-theme, ease);
+    }
+    @keyframes rsvp-success { 50% { transform: scale(1.025); } }
+    .form-note, .form-status { min-height: 1.5em; margin: 0; font-size: 0.9rem; }
+    .form-note { color: var(--muted); }
+    .form-status { color: var(--olive-dark); }
+    .form-status[data-state="error"] { color: var(--danger-text); }
+    .rsvp-form .primary-button { justify-self: start; min-width: 170px; }
+    button:disabled { cursor: wait; opacity: 0.68; }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-block: 1.5rem 2rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .footer p { margin: 0; }
+    .footer-actions { display: flex; align-items: center; gap: 0.75rem; }
+
+    dialog {
+      width: min(720px, calc(100% - 2rem));
+      max-height: min(86dvh, 850px);
+      padding: 0;
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 1.2rem;
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: 0 24px 90px rgb(28 29 24 / 25%);
+    }
+
+    dialog[open] { animation: dialog-in 180ms ease-out both; }
+    dialog::backdrop { overflow: hidden; background: rgb(29 31 25 / 58%); overscroll-behavior: contain; }
+    dialog:modal { overscroll-behavior: contain; }
+
+    #ambient-particles {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .envelope-shell {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(150px, 0.7fr) minmax(0, 1fr);
+      gap: clamp(1rem, 4vw, 2rem);
+      align-items: center;
+      padding: clamp(1.25rem, 5vw, 2.5rem);
+    }
+    .envelope-card {
+      position: relative;
+      min-height: 280px;
+      border: 1px solid rgb(215 177 82 / 70%);
+      border-radius: 0.85rem;
+      background:
+        linear-gradient(135deg, rgb(255 255 255 / 14%), transparent 38%),
+        linear-gradient(145deg, #d7c08d, #a98b4d);
+      box-shadow: 0 24px 70px rgb(50 38 20 / 25%);
+      transform-style: preserve-3d;
+      animation: envelope-float 4.5s ease-in-out infinite;
+    }
+    .envelope-card::before {
+      position: absolute;
+      inset: 12%;
+      border: 1px solid rgb(94 68 28 / 45%);
+      content: "";
+    }
+    .envelope-flap {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(0 0, 50% 58%, 100% 0);
+      background: linear-gradient(150deg, #eadcae, #c7a85f);
+      border-bottom: 1px solid rgb(94 68 28 / 35%);
+    }
+    .wax-seal {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      display: grid;
+      width: 74px;
+      height: 74px;
+      place-items: center;
+      border: 5px solid rgb(155 95 34 / 45%);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 35% 28%, #f2b95a 0 8%, transparent 9%),
+        linear-gradient(145deg, #d8a43c, #9a6923);
+      color: #fff4cc;
+      font: 700 1.6rem var(--serif);
+      box-shadow: 0 12px 28px rgb(83 54 18 / 35%), inset 0 0 14px rgb(255 255 255 / 18%);
+      transform: translate(-50%, -50%) translateZ(20px);
+    }
+    .envelope-content { min-width: 0; }
+    .btn-gold {
+      position: relative;
+      min-block-size: 52px;
+      overflow: hidden;
+      border: 1px solid #bd9138;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #e7c978, #b68a32);
+      color: #30230f;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgb(168 126 49 / 22%);
+    }
+    .btn-gold::after,
+    .primary-button::after,
+    .outline-button::after {
+      position: absolute;
+      inset: -30% auto -30% -40%;
+      width: 35%;
+      background: linear-gradient(90deg, transparent, rgb(255 255 255 / 65%), transparent);
+      content: "";
+      transform: skewX(-20deg);
+      transition: left 520ms ease;
+    }
+    .btn-gold:hover::after,
+    .primary-button:hover::after,
+    .outline-button:hover::after { left: 115%; }
+    .btn-gold span { position: relative; z-index: 1; }
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgb(255 255 255 / 48%);
+      transform: scale(0);
+      animation: ripple-out 560ms ease-out;
+      pointer-events: none;
+    }
+    @keyframes ripple-out { to { transform: scale(1); opacity: 0; } }
+    @keyframes envelope-float { 0%,100% { transform: translateY(0) rotateY(-3deg) rotateZ(-1deg); } 50% { transform: translateY(-8px) rotateY(3deg) rotateZ(1deg); } }
+
+    .dialog-inner { padding: clamp(1.2rem, 4vw, 2rem); }
+    .dialog-header { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
+    .dialog-header h1 { margin: 0 0 1.3rem; font: 400 2.2rem/1.1 var(--serif); }
+    .dialog-title { margin: 0 0 1.3rem; font: 400 2.2rem/1.1 var(--serif); }
+    #welcome-dialog { width: min(520px, calc(100% - 2rem)); }
+    #welcome-dialog .outline-button { width: 100%; margin-top: 0.75rem; }
+    .dialog-close { min-width: 48px; min-height: 48px; border: 1px solid var(--line); border-radius: 50%; background: transparent; cursor: pointer; }
+    .admin-form { display: grid; gap: 1rem; }
+    .admin-form label { display: grid; gap: 0.35rem; color: var(--olive-dark); font-size: 0.88rem; font-weight: 650; }
+    .admin-form .primary-button { justify-self: start; }
+    .danger-button {
+      min-block-size: 48px;
+      padding: 0.75rem 1.15rem;
+      border: 1px solid var(--danger);
+      border-radius: 999px;
+      background: var(--danger);
+      color: var(--danger-foreground);
+      cursor: pointer;
+      font-weight: 650;
+    }
+
+    .danger-button:hover:not(:disabled) { filter: brightness(0.9); }
+    .reset-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+    .admin-login[hidden], .admin-editor[hidden] { display: none; }
+    .admin-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin-top: 1rem; }
+    .admin-stats-summary {
+      margin: 0.65rem 0 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+    .admin-stat { min-width: 0; padding: 0.85rem; border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface-strong); }
+    .admin-stat span { display: block; color: var(--muted); font-size: 0.82rem; }
+    .admin-stat strong { display: block; color: var(--olive-dark); font: 600 1.8rem/1.2 var(--serif); }
+    .response-list { display: grid; gap: 0.8rem; max-height: 280px; margin: 1rem 0 0; padding: 0; overflow: auto; list-style: none; }
+    .response-item { padding: 0.9rem 1rem; border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface-strong); }
+    .response-item p { margin: 0.25rem 0 0; color: var(--muted); overflow-wrap: anywhere; }
+    .response-meta { color: var(--olive-dark); font-size: 0.86rem; font-weight: 650; }
+    .admin-subheading { margin: 2rem 0 0.5rem; font: 400 1.7rem var(--serif); }
+    .admin-help { color: var(--muted); font-size: 0.9rem; }
+    .topbar-label-config { display: grid; gap: 0.65rem; }
+    .topbar-label-config label { display: grid; gap: 0.35rem; color: var(--olive-dark); font-size: 0.88rem; font-weight: 650; }
+    .label-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+    .label-preview-option {
+      min-width: 0;
+      min-height: 64px;
+      display: grid;
+      place-items: center;
+      padding: 0.45rem;
+      border: 1px solid var(--line);
+      border-radius: calc(var(--card-radius) / 1.5);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      text-align: center;
+    }
+    .label-preview-option:hover,
+    .label-preview-option[aria-selected="true"] { border-color: var(--olive); box-shadow: 0 8px 22px color-mix(in srgb, var(--olive) 10%, transparent); }
+    .label-preview-option span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; }
+    .image-upload-control {
+      display: grid;
+      gap: 0.55rem;
+      margin-top: -0.35rem;
+    }
+    .image-upload-control .outline-button { justify-self: start; min-width: 150px; }
+    .music-upload-control {
+      display: grid;
+      gap: 0.55rem;
+      margin-top: -0.35rem;
+    }
+    .music-upload-control .outline-button { justify-self: start; min-width: 150px; }
+    .music-upload-preview {
+      min-width: 0;
+      display: grid;
+      gap: 0.45rem;
+      padding: 0.65rem;
+      border: 1px solid var(--line);
+      border-radius: calc(var(--card-radius) / 1.5);
+      background: var(--surface);
+    }
+    .music-upload-preview[hidden] { display: none; }
+    .music-upload-preview strong { min-width: 0; overflow: hidden; color: var(--olive-dark); font-size: 0.82rem; text-overflow: ellipsis; white-space: nowrap; }
+    .music-upload-preview audio { width: 100%; max-width: 100%; }
+    .image-upload-preview,
+    .gallery-upload-preview {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: calc(var(--card-radius) / 1.5);
+      background: var(--surface);
+    }
+    .image-upload-preview { min-height: 120px; }
+    .image-upload-preview:empty,
+    .gallery-upload-preview:empty { display: none; }
+    .image-upload-preview img {
+      display: block;
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    .gallery-upload-preview {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.45rem;
+      padding: 0.45rem;
+    }
+    .gallery-upload-preview:empty { padding: 0; }
+    .gallery-upload-preview img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: calc(var(--card-radius) / 2);
+    }
+    .custom-picker-field { position: relative; display: grid; gap: 0.35rem; min-width: 0; }
+    .custom-picker-label { color: var(--olive-dark); font-size: 0.88rem; font-weight: 650; }
+    .custom-picker-trigger {
+      width: 100%;
+      min-height: 58px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 24px;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.72rem 0.85rem;
+      border: 1px solid var(--line);
+      border-radius: calc(var(--card-radius) / 1.5);
+      background: var(--surface-strong);
+      color: var(--ink);
+      text-align: start;
+      cursor: pointer;
+    }
+    .custom-picker-trigger:hover { border-color: var(--olive); }
+    .custom-picker-trigger[aria-expanded="true"] { border-color: var(--olive); box-shadow: 0 0 0 3px var(--surface); }
+    .custom-picker-summary { min-width: 0; display: grid; gap: 0.12rem; }
+    .custom-picker-summary strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.92rem; }
+    .custom-picker-summary span { overflow: hidden; color: var(--muted); font-size: 0.74rem; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+    .custom-picker-caret {
+      justify-self: end;
+      width: 8px;
+      height: 8px;
+      border-right: 2px solid var(--olive-dark);
+      border-bottom: 2px solid var(--olive-dark);
+      transform: rotate(45deg) translateY(-2px);
+      transition: transform 160ms ease;
+    }
+    .custom-picker-trigger[aria-expanded="true"] .custom-picker-caret { transform: rotate(225deg) translate(-2px, -1px); }
+    .custom-picker-popover {
+      position: absolute;
+      z-index: 20;
+      inset-inline: 0;
+      top: calc(100% + 0.45rem);
+      max-height: min(420px, 58dvh);
+      display: grid;
+      gap: 0.55rem;
+      padding: 0.55rem;
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--card-radius);
+      background: var(--surface-strong);
+      box-shadow: 0 18px 45px rgb(28 29 24 / 18%);
+    }
+    .custom-picker-popover[hidden] { display: none; }
+    .custom-picker-option {
+      min-width: 0;
+      display: grid;
+      grid-template-columns: minmax(72px, 112px) minmax(0, 1fr);
+      align-items: center;
+      gap: 0.65rem;
+      width: 100%;
+      min-height: 82px;
+      padding: 0.55rem;
+      border: 1px solid transparent;
+      border-radius: calc(var(--card-radius) / 1.5);
+      background: transparent;
+      color: var(--ink);
+      text-align: start;
+      cursor: pointer;
+    }
+    .custom-picker-option:hover,
+    .custom-picker-option[aria-selected="true"] { border-color: var(--olive); background: var(--surface); }
+    .custom-picker-option:focus-visible { outline: 3px solid var(--focus); outline-offset: -2px; }
+    .custom-picker-option-copy { min-width: 0; display: grid; gap: 0.2rem; }
+    .custom-picker-option-copy strong { font-size: 0.86rem; }
+    .custom-picker-option-copy span { color: var(--muted); font-size: 0.72rem; line-height: 1.35; }
+    .custom-picker-option .theme-preview-surface {
+      min-height: 64px;
+      height: 64px;
+      padding: 0.45rem;
+    }
+    .custom-picker-option .theme-preview-surface strong { font-size: 0.72rem; }
+    .custom-picker-option .theme-preview-surface p { margin: 0.15rem 0 0.35rem; font-size: 0.58rem; }
+    .custom-picker-option .layout-miniature {
+      width: 112px;
+      height: 64px;
+      box-sizing: border-box;
+      overflow: hidden;
+      padding: 0.35rem;
+    }
+    .custom-picker-option .layout-miniature-grid {
+      width: 100%;
+      height: 100%;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+    .custom-picker-option .mini-block {
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+      box-sizing: border-box;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 0.42rem;
+    }
+    .layout-preview-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+    .layout-preview-actions .outline-button { min-width: 132px; }
+    .layout-preview-status { margin: 0; color: var(--muted); font-size: 0.78rem; }
+    .preview-mode-bar {
+      position: fixed;
+      z-index: 30;
+      inset-inline: 1rem;
+      bottom: 1rem;
+      width: min(760px, calc(100% - 2rem));
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: var(--card-radius);
+      background: var(--surface-strong);
+      color: var(--ink);
+      box-shadow: 0 18px 50px rgb(28 29 24 / 24%);
+    }
+    .preview-mode-bar[hidden] { display: none; }
+    .preview-mode-bar strong,
+    .preview-mode-bar span { display: block; }
+    .preview-mode-bar span { color: var(--muted); font-size: 0.78rem; }
+    .preview-mode-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.55rem; }
+    .custom-picker-option .mini-block { font-size: 0.42rem; }
+    .appearance-preview {
+      display: grid;
+      gap: 1rem;
+      margin: 0.25rem 0 0;
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: var(--card-radius);
+      background: var(--surface);
+    }
+    .appearance-preview legend {
+      padding-inline: 0.4rem;
+      color: var(--olive-dark);
+      font-weight: 700;
+    }
+    .preview-group { min-width: 0; }
+    .preview-group h4 { margin: 0 0 0.65rem; font: 400 1.25rem var(--serif); }
+    .theme-preview-grid,
+    .layout-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+    }
+    .theme-preview-card,
+    .layout-preview-card {
+      min-width: 0;
+      padding: 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: calc(var(--card-radius) / 1.5);
+      background: var(--surface-strong);
+      color: var(--ink);
+      cursor: pointer;
+      text-align: start;
+    }
+    .theme-preview-card:hover,
+    .layout-preview-card:hover { border-color: var(--olive); }
+    .theme-preview-card.is-selected,
+    .layout-preview-card.is-selected {
+      border: 2px solid var(--olive);
+      box-shadow: 0 0 0 3px var(--surface);
+    }
+    .theme-preview-card:focus-visible,
+    .layout-preview-card:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+    .theme-preview-surface {
+      min-height: 82px;
+      padding: 0.65rem;
+      border: 1px solid var(--preview-line);
+      border-radius: calc(var(--card-radius) / 2);
+      background: var(--preview-bg);
+      color: var(--preview-ink);
+    }
+    .theme-preview-surface strong { display: block; font: 400 0.98rem var(--serif); }
+    .theme-preview-surface p { margin: 0.25rem 0 0.55rem; color: var(--preview-muted); font-size: 0.72rem; }
+    .theme-preview-swatch-row { display: flex; gap: 0.35rem; }
+    .theme-preview-swatch { width: 1.25rem; height: 0.42rem; border: 1px solid var(--preview-line); border-radius: 999px; }
+    .theme-preview-swatch:nth-child(1) { background: var(--preview-bg); }
+    .theme-preview-swatch:nth-child(2) { background: var(--preview-accent); }
+    .theme-preview-swatch:nth-child(3) { background: var(--preview-button); }
+    .theme-preview-name { display: block; margin-top: 0.55rem; color: var(--ink); font-size: 0.78rem; font-weight: 700; }
+    .theme-preview-description { display: block; margin-top: 0.15rem; color: var(--muted); font-size: 0.72rem; line-height: 1.45; }
+    .theme-preview-card[data-preview-theme="editorial-cream"] { --preview-bg:#f7f2e9; --preview-ink:#292b23; --preview-muted:#6a6b60; --preview-line:#ded8ca; --preview-accent:#65704f; --preview-button:#454e37; }
+    .theme-preview-card[data-preview-theme="neon-cyberpunk"] { --preview-bg:#090c19; --preview-ink:#f4f7ff; --preview-muted:#bec9e2; --preview-line:#39415f; --preview-accent:#51f0d1; --preview-button:#d7a2ff; }
+    .theme-preview-card[data-preview-theme="pastel-candy"] { --preview-bg:#fff4f8; --preview-ink:#482d48; --preview-muted:#755e78; --preview-line:#f1c9df; --preview-accent:#db5e9e; --preview-button:#8744b7; }
+    .theme-preview-card[data-preview-theme="royal-gold"] { --preview-bg:#f7f1e4; --preview-ink:#2e2530; --preview-muted:#665b62; --preview-line:#d9c99e; --preview-accent:#9a702c; --preview-button:#60451f; }
+    .theme-preview-card[data-preview-theme="scrapbook-polaroid"] { --preview-bg:#f7f0df; --preview-ink:#352f27; --preview-muted:#71695d; --preview-line:#d9cfba; --preview-accent:#9b5948; --preview-button:#653d35; }
+    .theme-preview-card[data-preview-theme="retro-y2k"] { --preview-bg:#f1ebff; --preview-ink:#30245c; --preview-muted:#655b83; --preview-line:#c7b5ee; --preview-accent:#6a3bd1; --preview-button:#49218f; }
+    .theme-preview-card[data-preview-theme="botanical-garden"] { --preview-bg:#eff4e9; --preview-ink:#26372d; --preview-muted:#586b60; --preview-line:#cad8c5; --preview-accent:#547a5d; --preview-button:#31523b; }
+    .theme-preview-card[data-preview-theme="minimalist-mono"] { --preview-bg:#f8f8f6; --preview-ink:#20201f; --preview-muted:#595956; --preview-line:#d1d1cb; --preview-accent:#555550; --preview-button:#242422; }
+    .theme-preview-card[data-preview-theme="midnight-velvet"] { --preview-bg:#17121d; --preview-ink:#fbf4ff; --preview-muted:#d0c2d5; --preview-line:#58465d; --preview-accent:#e8aacd; --preview-button:#f0d39b; }
+    .theme-preview-card[data-preview-theme="citrus-sorbet"] { --preview-bg:#fff8df; --preview-ink:#332d19; --preview-muted:#6c633e; --preview-line:#e7d89f; --preview-accent:#718738; --preview-button:#465623; }
+    .theme-preview-card[data-preview-theme="ocean-blue"] { --preview-bg:#edf6fa; --preview-ink:#1d3443; --preview-muted:#536f7e; --preview-line:#c4dce4; --preview-accent:#267c9b; --preview-button:#155469; }
+    .theme-preview-card[data-preview-theme="starlight-lilac"] { --preview-bg:#171a31; --preview-ink:#f2f1ff; --preview-muted:#c8c9e6; --preview-line:#424767; --preview-accent:#aab4ff; --preview-button:#d3baff; }
+    .theme-preview-card[data-preview-theme="midnight-gala"] { --preview-bg:#090909; --preview-ink:#fff8df; --preview-muted:#d2c7a7; --preview-line:#4d4228; --preview-accent:#dcb866; --preview-button:#f2d68f; }
+    .theme-preview-card[data-preview-theme="glass-aurora"] { --preview-bg:#edf8f8; --preview-ink:#20304a; --preview-muted:#587087; --preview-line:#bed8dc; --preview-accent:#70dcd2; --preview-button:#a89ee7; }
+    .theme-preview-card[data-preview-theme="royal-velvet"] { --preview-bg:#180b18; --preview-ink:#fff4fb; --preview-muted:#dabfd3; --preview-line:#63415a; --preview-accent:#c58ab2; --preview-button:#dfc47e; }
+    .theme-preview-card[data-preview-theme="sunset-peach"] { --preview-bg:#fff3e8; --preview-ink:#4a2c29; --preview-muted:#80635d; --preview-line:#e6c7b1; --preview-accent:#ef9a78; --preview-button:#7d463c; }
+    .theme-preview-card[data-preview-theme="ocean-mist"] { --preview-bg:#edf7f7; --preview-ink:#24464a; --preview-muted:#5f7d80; --preview-line:#bfd8d7; --preview-accent:#4d8d8a; --preview-button:#315e60; }
+    .layout-miniature {
+      height: 106px;
+      padding: 0.45rem;
+      border: 1px solid var(--line);
+      border-radius: calc(var(--card-radius) / 2);
+      background: var(--surface);
+    }
+    .layout-miniature-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 0.25rem; height: 100%; }
+    .mini-block { display: grid; place-items: center; min-width: 0; border: 1px solid var(--line); border-radius: 0.25rem; background: var(--surface-strong); color: var(--muted); font-size: 0.48rem; text-align: center; }
+    .mini-block.hero { background: var(--olive); color: var(--paper); }
+    .mini-block.countdown { background: var(--peach); color: var(--ink); }
+    .mini-block.cake { background: var(--surface); }
+    .mini-block.rsvp { background: var(--olive-dark); color: var(--paper); }
+    .layout-preview-name { display: block; margin-top: 0.55rem; color: var(--ink); font-size: 0.78rem; font-weight: 700; }
+    .layout-preview-description { display: block; margin-top: 0.15rem; color: var(--muted); font-size: 0.72rem; line-height: 1.45; }
+    [data-preview-layout="classic"] .mini-block.hero { grid-column: 1 / 5; grid-row: 1; }
+    [data-preview-layout="classic"] .mini-block.countdown { grid-column: 1 / 3; grid-row: 2; }
+    [data-preview-layout="classic"] .mini-block.cake { grid-column: 3 / 5; grid-row: 2; }
+    [data-preview-layout="classic"] .mini-block.rsvp { grid-column: 1 / 5; grid-row: 3; }
+    [data-preview-layout="bento-grid"] .layout-miniature-grid { grid-template-columns: repeat(6, 1fr); }
+    [data-preview-layout="bento-grid"] .mini-block.hero { grid-column: 1 / 7; }
+    [data-preview-layout="bento-grid"] .mini-block.countdown { grid-column: 1 / 4; grid-row: 2 / 4; }
+    [data-preview-layout="bento-grid"] .mini-block.cake { grid-column: 4 / 7; }
+    [data-preview-layout="bento-grid"] .mini-block.rsvp { grid-column: 4 / 7; grid-row: 3; }
+    [data-preview-layout="split-screen"] .mini-block.hero { grid-column: 1 / 3; grid-row: 1 / 4; }
+    [data-preview-layout="split-screen"] .mini-block.countdown { grid-column: 3 / 5; }
+    [data-preview-layout="split-screen"] .mini-block.cake { grid-column: 3 / 5; grid-row: 2; }
+    [data-preview-layout="split-screen"] .mini-block.rsvp { grid-column: 3 / 5; grid-row: 3; }
+    [data-preview-layout="scrapbook-polaroid"] .mini-block.hero { grid-column: 1 / 3; grid-row: 1 / 3; transform: rotate(-2deg); }
+    [data-preview-layout="scrapbook-polaroid"] .mini-block.countdown { grid-column: 3 / 5; transform: rotate(2deg); }
+    [data-preview-layout="scrapbook-polaroid"] .mini-block.cake { grid-column: 3 / 5; grid-row: 2; }
+    [data-preview-layout="scrapbook-polaroid"] .mini-block.rsvp { grid-column: 1 / 5; grid-row: 3; }
+    [data-preview-layout="timeline-stepper"] .layout-miniature-grid { grid-template-columns: 0.7fr repeat(3, 1fr); }
+    [data-preview-layout="timeline-stepper"] .mini-block.hero { grid-column: 1 / 5; }
+    [data-preview-layout="timeline-stepper"] .mini-block.countdown { grid-column: 1 / 3; grid-row: 2; }
+    [data-preview-layout="timeline-stepper"] .mini-block.cake { grid-column: 3 / 5; grid-row: 2; }
+    [data-preview-layout="timeline-stepper"] .mini-block.rsvp { grid-column: 2 / 5; grid-row: 3; }
+    [data-preview-layout="spotlight-deck"] .mini-block.hero { grid-column: 1 / 5; grid-row: 1 / 2; }
+    [data-preview-layout="spotlight-deck"] .mini-block.countdown { grid-column: 1 / 2; grid-row: 2 / 4; }
+    [data-preview-layout="spotlight-deck"] .mini-block.cake { grid-column: 2 / 4; grid-row: 2 / 4; }
+    [data-preview-layout="spotlight-deck"] .mini-block.rsvp { grid-column: 4 / 5; grid-row: 2 / 4; }
+    [data-preview-layout="editorial-column"] .layout-miniature-grid { grid-template-columns: repeat(5, 1fr); }
+    [data-preview-layout="editorial-column"] .mini-block.hero { grid-column: 1 / 4; grid-row: 1 / 3; }
+    [data-preview-layout="editorial-column"] .mini-block.countdown { grid-column: 4 / 6; grid-row: 1; }
+    [data-preview-layout="editorial-column"] .mini-block.cake { grid-column: 4 / 6; grid-row: 2; }
+    [data-preview-layout="editorial-column"] .mini-block.rsvp { grid-column: 1 / 6; grid-row: 3; }
+    [data-preview-layout="poster-stack"] .mini-block.hero { grid-column: 1 / 5; grid-row: 1 / 2; }
+    [data-preview-layout="poster-stack"] .mini-block.countdown { grid-column: 1 / 5; grid-row: 2; }
+    [data-preview-layout="poster-stack"] .mini-block.cake { grid-column: 1 / 3; grid-row: 3; }
+    [data-preview-layout="poster-stack"] .mini-block.rsvp { grid-column: 3 / 5; grid-row: 3; }
+    [data-preview-layout="asymmetric-collage"] .mini-block.hero { grid-column: 1 / 3; grid-row: 1 / 4; }
+    [data-preview-layout="asymmetric-collage"] .mini-block.countdown { grid-column: 3 / 5; grid-row: 1; }
+    [data-preview-layout="asymmetric-collage"] .mini-block.cake { grid-column: 3 / 5; grid-row: 2; transform: rotate(2deg); }
+    [data-preview-layout="asymmetric-collage"] .mini-block.rsvp { grid-column: 3 / 5; grid-row: 3; }
+    [data-preview-layout="compact-agenda"] .layout-miniature-grid { grid-template-rows: repeat(4, 1fr); }
+    [data-preview-layout="compact-agenda"] .mini-block.hero { grid-column: 1 / 5; grid-row: 1 / 2; }
+    [data-preview-layout="compact-agenda"] .mini-block.countdown { grid-column: 1 / 3; grid-row: 2 / 4; }
+    [data-preview-layout="compact-agenda"] .mini-block.cake { grid-column: 3 / 5; grid-row: 2 / 4; }
+    [data-preview-layout="compact-agenda"] .mini-block.rsvp { grid-column: 1 / 5; grid-row: 4; }
+    [data-preview-layout="photo-led"] .mini-block.hero { grid-column: 2 / 5; grid-row: 1 / 4; }
+    [data-preview-layout="photo-led"] .mini-block.countdown { grid-column: 1 / 2; grid-row: 1 / 2; }
+    [data-preview-layout="photo-led"] .mini-block.cake { grid-column: 1 / 2; grid-row: 2 / 4; }
+    [data-preview-layout="photo-led"] .mini-block.rsvp { grid-column: 1 / 2; grid-row: 4; display: none; }
+    [data-preview-layout="ribbon-scroll"] .mini-block.hero { grid-column: 1 / 5; border-inline-start: 4px solid var(--olive); }
+    [data-preview-layout="ribbon-scroll"] .mini-block.countdown { grid-column: 1 / 3; border-inline-start: 4px solid var(--olive); }
+    [data-preview-layout="ribbon-scroll"] .mini-block.cake { grid-column: 3 / 5; border-inline-start: 4px solid var(--olive); }
+    [data-preview-layout="ribbon-scroll"] .mini-block.rsvp { grid-column: 1 / 5; grid-row: 3; border-inline-start: 4px solid var(--olive); }
+    .hero #visit-status { grid-column: 1 / -1; margin: 0; }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 550ms ease, transform 550ms ease; }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    @keyframes dialog-in {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (max-width: 760px) {
+      .page-shell { width: min(100% - 2rem, 560px); }
+      .topbar { min-height: 66px; }
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 1.8rem;
+        min-height: auto;
+        padding-block: 4.2rem 4rem;
+      }
+      .hero h1 { max-width: 12ch; font-size: clamp(3.2rem, 15vw, 5.6rem); }
+      .hero-visual { min-height: min(105vw, 410px); grid-row: 1; }
+      .hero-visual::before { width: min(76%, 340px); }
+      .hero-image { width: min(66%, 300px); max-height: 360px; }
+      .visual-note { right: 4%; bottom: 0; }
+      .event-grid { grid-template-columns: 1fr; }
+      .event-card { min-height: 0; padding: 1.35rem; }
+      .event-icon { margin-bottom: 0.9rem; }
+      .rsvp-layout { grid-template-columns: 1fr; gap: 1.5rem; }
+      .footer { align-items: flex-start; flex-direction: column; }
+      .footer-actions { width: 100%; justify-content: space-between; }
+    }
+
+    @media (max-width: 420px) {
+      .page-shell { width: calc(100% - 1.5rem); }
+      .wordmark { font-size: 0.66rem; letter-spacing: 0.14em; }
+      .quiet-button { padding-inline: 0.75rem; font-size: 0.86rem; }
+      .count-unit { padding-inline: 0.2rem; }
+      .count-label { font-size: 0.62rem; }
+      .hero-actions { align-items: stretch; flex-direction: column; }
+      .hero-actions a, .hero-actions button { width: 100%; }
+      .rsvp-submit-row { grid-template-columns: 1fr; }
+      .rsvp-submit-row .form-note,
+      .rsvp-submit-row .form-status,
+      .rsvp-submit-row .primary-button { grid-column: 1; grid-row: auto; justify-self: stretch; }
+      .rsvp-comment-feed { max-height: 260px; }
+      .admin-stats { gap: 0.4rem; }
+      .admin-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .admin-stat { padding: 0.65rem 0.5rem; }
+      .admin-stat span { font-size: 0.74rem; }
+      .theme-preview-grid,
+      .layout-preview-grid { grid-template-columns: 1fr; }
+      .custom-picker-popover { position: fixed; inset-inline: 0.75rem; top: auto; bottom: 0.75rem; max-height: 62dvh; }
+      .custom-picker-option { grid-template-columns: 82px minmax(0, 1fr); }
+      .label-preview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .custom-picker-option .layout-miniature { width: 82px; }
+      .envelope-shell { grid-template-columns: 1fr; text-align: center; }
+      .envelope-card { min-height: 190px; width: min(270px, 100%); margin-inline: auto; }
+      .wax-seal { width: 58px; height: 58px; }
+      .gallery-upload-preview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .preview-mode-bar { inset-inline: 0.75rem; bottom: 0.75rem; width: calc(100% - 1.5rem); grid-template-columns: 1fr; }
+      .preview-mode-actions { justify-content: stretch; }
+      .preview-mode-actions button { flex: 1 1 140px; }
+    }
+
+    @media (max-width: 560px) {
+      .clock-grid { grid-template-columns: 1fr; gap: 0.7rem; }
+    }
+
+    @media (min-width: 640px) {
+      .rsvp-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 0.75rem;
+        row-gap: 0.68rem;
+      }
+      .rsvp-form > .field:first-of-type { grid-column: 1; }
+      #guest-count-field { grid-column: 2; }
+      .rsvp-form > fieldset { grid-column: 1; }
+      #guest-reason-field { grid-column: 2; }
+      .rsvp-form > .field:has(#guest-wish) { grid-column: 1 / -1; }
+      .rsvp-submit-row { grid-column: 1 / -1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; }
+      .hero-image, .candle-flame, .confetti-bit { animation: none; }
+      .gallery-card,
+      .event-card,
+      .invitation-card { transform: none; }
+      .rsvp-comment-card { animation: none; }
+      .rsvp-form .primary-button.is-success { animation: none; }
+      .gallery-card img, .reveal, .primary-button { transition: none; }
+      .confetti-layer.is-celebrating .confetti-bit {
+        opacity: 0.85;
+        transform: translate(var(--x), var(--y)) rotate(var(--rotation));
+      }
+      #motion-toggle { display: none; }
+      dialog[open] { animation: none; }
+      .envelope-card { animation: none; }
+      .btn-gold::after,
+      .primary-button::after,
+      .outline-button::after { display: none; }
+    }
+    :root[data-theme="neon-cyberpunk"] {
+      color-scheme: dark;
+      --paper: #090c19;
+      --page-art: radial-gradient(circle at 15% 10%, rgb(56 242 208 / 12%), transparent 32%), #090c19;
+      --ink: #f4f7ff;
+      --muted: #bec9e2;
+      --olive: #51f0d1;
+      --olive-dark: #d7a2ff;
+      --peach: #ff6cc7;
+      --line: #39415f;
+      --surface: rgb(255 255 255 / 5%);
+      --surface-strong: #151a2d;
+      --focus: #59f4d8;
+      --danger: #a73935;
+      --danger-text: #ffaaa3;
+      --hero-art: linear-gradient(145deg, #25345d, #40225d 55%, #a1398c);
+      --card-radius: 0.6rem;
+      --serif: "Trebuchet MS", "Segoe UI", sans-serif;
+      --sans: "Segoe UI", Arial, sans-serif;
+    }
+
+    :root[data-theme="pastel-candy"] {
+      --paper: #fff4f8;
+      --page-art: radial-gradient(circle at 85% 12%, #ffe1ec 0, transparent 26%), #fff4f8;
+      --ink: #482d48;
+      --muted: #755e78;
+      --olive: #db5e9e;
+      --olive-dark: #8744b7;
+      --peach: #ffc96c;
+      --line: #f1c9df;
+      --surface: rgb(255 255 255 / 74%);
+      --surface-strong: #fffafd;
+      --focus: #8744b7;
+      --hero-art: linear-gradient(145deg, #ffd8e6, #eab9ef 55%, #b9d8ff);
+      --card-radius: 1.6rem;
+    }
+
+    :root[data-theme="royal-gold"] {
+      --paper: #f7f1e4;
+      --page-art: linear-gradient(140deg, #f7f1e4, #efe4c9);
+      --ink: #2e2530;
+      --muted: #665b62;
+      --olive: #9a702c;
+      --olive-dark: #60451f;
+      --peach: #c9a455;
+      --line: #d9c99e;
+      --surface: rgb(255 253 247 / 78%);
+      --surface-strong: #fffdf6;
+      --focus: #78531f;
+      --hero-art: linear-gradient(145deg, #eed99c, #c99f50 58%, #76543a);
+      --card-radius: 0.35rem;
+      --serif: "Palatino Linotype", Palatino, Georgia, serif;
+    }
+
+    :root[data-theme="scrapbook-polaroid"] {
+      --paper: #f7f0df;
+      --page-art: radial-gradient(#d9ccb0 0.8px, transparent 0.8px) 0 0 / 18px 18px, #f7f0df;
+      --ink: #352f27;
+      --muted: #71695d;
+      --olive: #9b5948;
+      --olive-dark: #653d35;
+      --peach: #d59d57;
+      --line: #d9cfba;
+      --surface: #fffdf8;
+      --surface-strong: #fffdf8;
+      --focus: #8d4a3d;
+      --hero-art: linear-gradient(145deg, #e9c9a3, #ca8f73 55%, #a75e58);
+      --card-radius: 0.2rem;
+      --serif: "Palatino Linotype", Palatino, Georgia, serif;
+    }
+
+    :root[data-theme="retro-y2k"] {
+      --paper: #f1ebff;
+      --page-art: radial-gradient(circle at 90% 8%, #ffd9ed 0, transparent 25%), #f1ebff;
+      --ink: #30245c;
+      --muted: #655b83;
+      --olive: #6a3bd1;
+      --olive-dark: #49218f;
+      --peach: #ff63aa;
+      --line: #c7b5ee;
+      --surface: rgb(255 255 255 / 66%);
+      --surface-strong: #fffaff;
+      --focus: #5d36bd;
+      --hero-art: linear-gradient(135deg, #a4efff, #f0a8ff 55%, #ff82c6);
+      --card-radius: 1rem;
+      --serif: "Trebuchet MS", "Segoe UI", sans-serif;
+    }
+
+    :root[data-theme="botanical-garden"] {
+      --paper: #eff4e9;
+      --page-art: radial-gradient(circle at 12% 18%, #dce8cf 0, transparent 28%), #eff4e9;
+      --ink: #26372d;
+      --muted: #586b60;
+      --olive: #547a5d;
+      --olive-dark: #31523b;
+      --peach: #c78d70;
+      --line: #cad8c5;
+      --surface: rgb(255 255 255 / 56%);
+      --surface-strong: #fbfdf8;
+      --focus: #31523b;
+      --hero-art: linear-gradient(145deg, #dae7c8, #a9c2a0 55%, #769782);
+      --card-radius: 1.4rem;
+    }
+
+    :root[data-theme="minimalist-mono"] {
+      --paper: #f8f8f6;
+      --page-art: #f8f8f6;
+      --ink: #20201f;
+      --muted: #595956;
+      --olive: #555550;
+      --olive-dark: #242422;
+      --peach: #9a9a94;
+      --line: #d1d1cb;
+      --surface: rgb(255 255 255 / 72%);
+      --surface-strong: #fff;
+      --focus: #20201f;
+      --hero-art: linear-gradient(145deg, #e7e7e1, #c6c6bf 55%, #999991);
+      --card-radius: 0.15rem;
+      --serif: "Times New Roman", Georgia, serif;
+    }
+
+    :root[data-theme="midnight-velvet"] {
+      color-scheme: dark;
+      --paper: #17121d;
+      --page-art: radial-gradient(circle at 82% 8%, rgb(188 111 157 / 15%), transparent 30%), #17121d;
+      --ink: #fbf4ff;
+      --muted: #d0c2d5;
+      --olive: #e8aacd;
+      --olive-dark: #f0d39b;
+      --peach: #d88dae;
+      --line: #58465d;
+      --surface: rgb(255 255 255 / 5%);
+      --surface-strong: #251c2c;
+      --focus: #f0d39b;
+      --danger: #a73935;
+      --danger-text: #ffaaa3;
+      --hero-art: linear-gradient(145deg, #623b61, #392846 55%, #a25469);
+      --card-radius: 0.9rem;
+      --serif: "Palatino Linotype", Palatino, Georgia, serif;
+    }
+
+    :root[data-theme="citrus-sorbet"] {
+      --paper: #fff8df;
+      --page-art: radial-gradient(circle at 90% 12%, #ffe4a8 0, transparent 28%), #fff8df;
+      --ink: #332d19;
+      --muted: #6c633e;
+      --olive: #718738;
+      --olive-dark: #465623;
+      --peach: #f0a348;
+      --line: #e7d89f;
+      --surface: rgb(255 255 255 / 65%);
+      --surface-strong: #fffdf3;
+      --focus: #536828;
+      --hero-art: linear-gradient(145deg, #ffdb77, #f2a35f 55%, #d96f58);
+      --card-radius: 1.8rem;
+    }
+
+    :root[data-theme="ocean-blue"] {
+      --paper: #edf6fa;
+      --page-art: radial-gradient(circle at 10% 12%, #d7eef4 0, transparent 30%), #edf6fa;
+      --ink: #1d3443;
+      --muted: #536f7e;
+      --olive: #267c9b;
+      --olive-dark: #155469;
+      --peach: #6ab4bc;
+      --line: #c4dce4;
+      --surface: rgb(255 255 255 / 68%);
+      --surface-strong: #f9fdff;
+      --focus: #155469;
+      --hero-art: linear-gradient(145deg, #b6e4ea, #67b4c3 55%, #397f9a);
+      --card-radius: 0.75rem;
+    }
+
+    :root[data-theme="starlight-lilac"] {
+      color-scheme: dark;
+      --paper: #171a31;
+      --page-art: radial-gradient(circle at 78% 12%, rgb(138 148 255 / 19%), transparent 28%), #171a31;
+      --ink: #f2f1ff;
+      --muted: #c8c9e6;
+      --olive: #aab4ff;
+      --olive-dark: #d3baff;
+      --peach: #ffc987;
+      --line: #424767;
+      --surface: rgb(255 255 255 / 5%);
+      --surface-strong: #222641;
+      --focus: #ffc987;
+      --danger: #a73935;
+      --danger-text: #ffaaa3;
+      --hero-art: linear-gradient(145deg, #5a629f, #5a4584 55%, #985c92);
+      --card-radius: 1.3rem;
+    }
+
+    :root[data-theme="midnight-gala"] {
+      color-scheme: dark;
+      --paper: #090909;
+      --page-art: radial-gradient(circle at 20% 10%, rgb(229 184 92 / 12%), transparent 28%), #090909;
+      --ink: #fff8df;
+      --muted: #d2c7a7;
+      --olive: #dcb866;
+      --olive-dark: #f2d68f;
+      --peach: #b48a43;
+      --line: #4d4228;
+      --surface: rgb(255 255 255 / 5%);
+      --surface-strong: #17140d;
+      --focus: #f2d68f;
+      --hero-art: linear-gradient(145deg, #17140d, #3a2b12 58%, #80602e);
+      --card-radius: 0.8rem;
+      --serif: "Palatino Linotype", Palatino, Georgia, serif;
+    }
+    :root[data-theme="glass-aurora"] {
+      --paper: #eaf6f6;
+      --page-art: radial-gradient(circle at 20% 15%, rgb(112 220 210 / 28%), transparent 26%), radial-gradient(circle at 82% 20%, rgb(183 151 255 / 22%), transparent 28%), #edf8f8;
+      --ink: #20304a;
+      --muted: #587087;
+      --olive: #4d9f9a;
+      --olive-dark: #345f72;
+      --peach: #b08bd8;
+      --line: rgb(86 132 148 / 24%);
+      --surface: rgb(255 255 255 / 42%);
+      --surface-strong: rgb(255 255 255 / 72%);
+      --focus: #345f72;
+      --hero-art: linear-gradient(145deg, rgb(147 223 215 / 82%), rgb(168 158 231 / 72%) 55%, rgb(255 191 188 / 72%));
+      --card-radius: 1.5rem;
+    }
+    :root[data-theme="royal-velvet"] {
+      color-scheme: dark;
+      --paper: #180b18;
+      --page-art: radial-gradient(circle at 78% 12%, rgb(180 88 129 / 18%), transparent 30%), #180b18;
+      --ink: #fff4fb;
+      --muted: #dabfd3;
+      --olive: #c58ab2;
+      --olive-dark: #dfc47e;
+      --peach: #b85d82;
+      --line: #63415a;
+      --surface: rgb(255 255 255 / 5%);
+      --surface-strong: #2a1728;
+      --focus: #dfc47e;
+      --hero-art: linear-gradient(145deg, #512a4a, #32152f 58%, #8c4e69);
+      --card-radius: 1.1rem;
+    }
+    :root[data-theme="sunset-peach"] {
+      --paper: #fff3e8;
+      --page-art: radial-gradient(circle at 82% 10%, #ffd2ad 0, transparent 28%), #fff3e8;
+      --ink: #4a2c29;
+      --muted: #80635d;
+      --olive: #c56f54;
+      --olive-dark: #7d463c;
+      --peach: #efa15f;
+      --line: #e6c7b1;
+      --surface: rgb(255 255 255 / 66%);
+      --surface-strong: #fffaf5;
+      --focus: #7d463c;
+      --hero-art: linear-gradient(145deg, #ffc6a2, #ef9a78 55%, #ca6f72);
+      --card-radius: 1.35rem;
+    }
+    :root[data-theme="ocean-mist"] {
+      --paper: #edf7f7;
+      --page-art: radial-gradient(circle at 12% 18%, #d4eeee 0, transparent 30%), #edf7f7;
+      --ink: #24464a;
+      --muted: #5f7d80;
+      --olive: #4d8d8a;
+      --olive-dark: #315e60;
+      --peach: #8dbfc1;
+      --line: #bfd8d7;
+      --surface: rgb(255 255 255 / 58%);
+      --surface-strong: #f8fdfd;
+      --focus: #315e60;
+      --hero-art: linear-gradient(145deg, #cbe6e4, #90c3c2 55%, #5d9898);
+      --card-radius: 1.2rem;
+    }
+
+    body { background: var(--page-art, var(--paper)); }
+
+    [data-theme="scrapbook-polaroid"] .gallery-card {
+      box-shadow: 0 10px 24px rgb(64 50 32 / 12%);
+    }
+
+    [data-theme="retro-y2k"] .primary-button,
+    [data-theme="neon-cyberpunk"] .primary-button {
+      box-shadow: 4px 4px 0 var(--peach);
+    }
+
+    [data-theme="royal-gold"] .primary-button,
+    [data-theme="minimalist-mono"] .primary-button {
+      border-radius: 0.45rem;
+    }
+
+    :root[data-layout="bento-grid"] #main-content {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 1rem;
+      width: min(1220px, calc(100% - 2.5rem));
+      margin-inline: auto;
+      padding-block: 1rem;
+    }
+
+    :root[data-layout="bento-grid"] #top { grid-column: 1 / -1; }
+    :root[data-layout="bento-grid"] #top { width: 100%; max-width: none; margin: 0; }
+    :root[data-layout="bento-grid"] #main-content > .section {
+      min-width: 0;
+      margin: 0;
+      padding-block: 2rem;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--card-radius);
+      background: var(--surface);
+    }
+    :root[data-layout="bento-grid"] #main-content > .section > .page-shell {
+      width: 100%;
+      max-width: none;
+      padding-inline: 1.25rem;
+    }
+    :root[data-layout="bento-grid"] [aria-labelledby="countdown-title"],
+    :root[data-layout="bento-grid"] [aria-labelledby="details-title"] { grid-column: span 6; }
+    :root[data-layout="bento-grid"] .gallery-section { grid-column: 1 / -1; }
+    :root[data-layout="bento-grid"] .cake-section { grid-column: span 5; }
+    :root[data-layout="bento-grid"] #rsvp { grid-column: span 7; }
+
+    :root[data-layout="split-screen"] #top {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 1rem;
+      min-height: min(760px, calc(100svh - 76px));
+    }
+    :root[data-layout="split-screen"] .hero-copy-wrap { padding: clamp(1rem, 4vw, 3.5rem); }
+    :root[data-layout="split-screen"] .hero-visual { min-height: 500px; }
+    :root[data-layout="split-screen"] .hero-image { width: min(90%, 410px); }
+
+    :root[data-layout="scrapbook-polaroid"] .hero-image {
+      --hero-rotation: -3deg;
+      border: 12px solid #fffdf8;
+      border-radius: 0.15rem;
+    }
+    :root[data-layout="scrapbook-polaroid"] .gallery-card {
+      padding: 0.65rem 0.65rem 0;
+      transform: rotate(-1.5deg);
+    }
+    :root[data-layout="scrapbook-polaroid"] .gallery-card:nth-child(even) { transform: rotate(1.7deg); }
+
+    :root[data-layout="timeline-stepper"] [aria-labelledby="details-title"] .event-grid {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 760px;
+      margin-inline: auto;
+      border-inline-start: 2px solid var(--olive);
+    }
+    :root[data-layout="timeline-stepper"] .event-card {
+      position: relative;
+      min-height: 0;
+      margin-inline-start: 1rem;
+      border-radius: 0 var(--card-radius) var(--card-radius) 0;
+    }
+    :root[data-layout="timeline-stepper"] .event-icon {
+      position: absolute;
+      inset-inline-start: -3.1rem;
+      display: grid;
+      width: 2rem;
+      height: 2rem;
+      place-items: center;
+      margin: 0;
+      border: 2px solid var(--olive);
+      border-radius: 50%;
+      background: var(--paper);
+      color: var(--olive-dark);
+      font-size: 0.75rem;
+    }
+
+    :root[data-layout="spotlight-deck"] #top {
+      grid-template-columns: minmax(0, 1fr);
+      min-height: min(820px, calc(100svh - 76px));
+      gap: 0.5rem;
+      text-align: center;
+    }
+    :root[data-layout="spotlight-deck"] .hero-visual { grid-row: 1; min-height: 360px; }
+    :root[data-layout="spotlight-deck"] .hero-copy-wrap { grid-row: 2; }
+    :root[data-layout="spotlight-deck"] .hero h1 { max-width: none; margin-inline: auto; }
+    :root[data-layout="spotlight-deck"] .hero-copy { margin-inline: auto; }
+    :root[data-layout="spotlight-deck"] .hero-actions { justify-content: center; }
+    :root[data-layout="spotlight-deck"] .event-card {
+      box-shadow: var(--card-shadow);
+    }
+    :root[data-layout="spotlight-deck"] .event-card:nth-child(2) { transform: translateY(-0.5rem); }
+    :root[data-layout="spotlight-deck"] .event-card:nth-child(3) { transform: translateY(0.35rem); }
+
+    :root[data-layout="editorial-column"] .section > .page-shell { max-width: 780px; }
+    :root[data-layout="editorial-column"] .section-heading { margin-inline: 0; text-align: start; }
+    :root[data-layout="editorial-column"] [aria-labelledby="details-title"] .event-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    :root[data-layout="editorial-column"] #top { grid-template-columns: minmax(0, 1fr) minmax(230px, 0.55fr); }
+
+    :root[data-layout="poster-stack"] #top {
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 760px;
+      padding: 3rem;
+      border: 1px solid var(--line);
+      border-radius: var(--card-radius);
+      background: var(--surface);
+      text-align: center;
+    }
+    :root[data-layout="poster-stack"] .hero-visual { grid-row: 1; min-height: 300px; }
+    :root[data-layout="poster-stack"] .hero-copy-wrap { grid-row: 2; }
+    :root[data-layout="poster-stack"] .hero h1 { max-width: none; margin-inline: auto; font-size: clamp(3.4rem, 9vw, 7rem); }
+    :root[data-layout="poster-stack"] .hero-copy { margin-inline: auto; }
+    :root[data-layout="poster-stack"] .hero-actions { justify-content: center; }
+    :root[data-layout="poster-stack"] .event-grid { grid-template-columns: minmax(0, 1fr); }
+
+    :root[data-layout="asymmetric-collage"] #top {
+      grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+      gap: 2rem;
+    }
+    :root[data-layout="asymmetric-collage"] .hero-visual { min-height: 520px; transform: rotate(2deg); }
+    :root[data-layout="asymmetric-collage"] [aria-labelledby="details-title"] .event-grid {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    }
+    :root[data-layout="asymmetric-collage"] .event-card:first-child { grid-row: span 2; }
+    :root[data-layout="asymmetric-collage"] .event-card:not(:first-child) { min-height: 150px; }
+
+    :root[data-layout="compact-agenda"] #top { min-height: 500px; padding-block: 2.5rem; }
+    :root[data-layout="compact-agenda"] .section { padding-block: 2.5rem; }
+    :root[data-layout="compact-agenda"] .section-heading { margin-bottom: 1.5rem; }
+    :root[data-layout="compact-agenda"] .event-card { min-height: 160px; padding: 1.15rem; }
+    :root[data-layout="compact-agenda"] .countdown { margin-top: 1.5rem; }
+
+    :root[data-layout="photo-led"] #top {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: 1.5rem;
+    }
+    :root[data-layout="photo-led"] .hero-visual { min-height: 600px; }
+    :root[data-layout="photo-led"] .hero-image {
+      --hero-rotation: 0deg;
+      width: min(96%, 520px);
+      max-height: 580px;
+      aspect-ratio: 0.9;
+      border-radius: var(--card-radius);
+      transform: none;
+    }
+    :root[data-layout="photo-led"] .gallery-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+
+    :root[data-layout="ribbon-scroll"] #top {
+      border-radius: 0 0 3rem 0;
+      background: var(--surface);
+    }
+    :root[data-layout="ribbon-scroll"] .section {
+      position: relative;
+      border-top: 0;
+      background: linear-gradient(90deg, var(--olive) 0 5px, transparent 5px);
+    }
+    :root[data-layout="ribbon-scroll"] .section-heading { text-align: start; margin-inline: 0; }
+    :root[data-layout="ribbon-scroll"] .event-card { border-radius: 0 1.2rem 1.2rem 0; }
+
+    :root[data-layout="split-showcase"] #top {
+      grid-template-columns: minmax(300px, 0.9fr) minmax(0, 1.1fr);
+      gap: clamp(1.5rem, 5vw, 4rem);
+    }
+    :root[data-layout="split-showcase"] .hero-visual {
+      position: sticky;
+      top: 2rem;
+      min-height: 520px;
+    }
+    :root[data-layout="split-showcase"] .hero-copy-wrap { max-height: calc(100dvh - 110px); overflow: auto; }
+
+    :root[data-layout="story-timeline"] [aria-labelledby="details-title"] .event-grid {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 760px;
+      margin-inline: auto;
+      border-inline-start: 2px solid var(--olive);
+    }
+    :root[data-layout="story-timeline"] .event-card {
+      position: relative;
+      min-height: 150px;
+      margin-inline-start: 1.4rem;
+    }
+    :root[data-layout="story-timeline"] .event-icon {
+      position: absolute;
+      inset-inline-start: -3.2rem;
+      display: grid;
+      width: 2rem;
+      height: 2rem;
+      place-items: center;
+      border: 2px solid var(--olive);
+      border-radius: 50%;
+      background: var(--paper);
+    }
+
+    :root[data-layout="spotlight-center"] #top {
+      grid-template-columns: minmax(0, 1fr);
+      text-align: center;
+    }
+    :root[data-layout="spotlight-center"] .hero-visual { grid-row: 1; min-height: 430px; }
+    :root[data-layout="spotlight-center"] .hero-copy-wrap { grid-row: 2; max-width: 680px; margin-inline: auto; }
+    :root[data-layout="spotlight-center"] .hero-copy { margin-inline: auto; }
+
+    :root[data-layout="bento-grid"] .event-card {
+      transition: transform var(--duration-theme, 520ms) var(--ease-theme, cubic-bezier(.16,.84,.44,1)), box-shadow var(--duration-theme, 520ms) var(--ease-theme, cubic-bezier(.16,.84,.44,1));
+    }
+    :root[data-layout="bento-grid"] .event-card:nth-child(1) { transition-delay: 40ms; }
+    :root[data-layout="bento-grid"] .event-card:nth-child(2) { transition-delay: 100ms; }
+    :root[data-layout="bento-grid"] .event-card:nth-child(3) { transition-delay: 160ms; }
+    :root[data-layout="bento-grid"] .event-card:hover { transform: translateY(-6px) scale(1.015); box-shadow: var(--card-shadow); }
+
+    :root[data-layout="story-timeline"] [aria-labelledby="details-title"] .event-grid,
+    :root[data-layout="timeline-stepper"] [aria-labelledby="details-title"] .event-grid {
+      --timeline-progress: 0%;
+      position: relative;
+    }
+    :root[data-layout="story-timeline"] [aria-labelledby="details-title"] .event-grid::before,
+    :root[data-layout="timeline-stepper"] [aria-labelledby="details-title"] .event-grid::before {
+      position: absolute;
+      inset-inline-start: -1px;
+      top: 0;
+      width: 2px;
+      height: var(--timeline-progress);
+      background: var(--olive);
+      content: "";
+      transition: height var(--duration-theme, 520ms) var(--ease-theme, cubic-bezier(.16,.84,.44,1));
+    }
+
+    @media (max-width: 760px) {
+      :root[data-layout="bento-grid"] #main-content {
+        grid-template-columns: minmax(0, 1fr);
+        width: calc(100% - 1.5rem);
+      }
+      :root[data-layout="bento-grid"] #top,
+      :root[data-layout="bento-grid"] [aria-labelledby="countdown-title"],
+      :root[data-layout="bento-grid"] [aria-labelledby="details-title"],
+      :root[data-layout="bento-grid"] .gallery-section,
+      :root[data-layout="bento-grid"] .cake-section,
+      :root[data-layout="bento-grid"] #rsvp { grid-column: 1 / -1; }
+      :root[data-layout="bento-grid"] #main-content > .section { padding-block: 1.5rem; }
+      :root[data-layout="split-screen"] #top,
+      :root[data-layout="editorial-column"] #top,
+      :root[data-layout="asymmetric-collage"] #top,
+      :root[data-layout="photo-led"] #top { grid-template-columns: minmax(0, 1fr); }
+      :root[data-layout="split-screen"] .hero-visual,
+      :root[data-layout="asymmetric-collage"] .hero-visual,
+      :root[data-layout="photo-led"] .hero-visual { min-height: min(105vw, 410px); }
+      :root[data-layout="asymmetric-collage"] [aria-labelledby="details-title"] .event-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      :root[data-layout="asymmetric-collage"] .event-card:first-child { grid-row: auto; }
+      :root[data-layout="photo-led"] .hero-image { width: min(82%, 350px); max-height: 360px; }
+      :root[data-layout="poster-stack"] #top { min-height: 0; padding: 1.5rem; }
+      :root[data-layout="split-showcase"] #top { grid-template-columns: minmax(0, 1fr); }
+      :root[data-layout="split-showcase"] .hero-visual { position: relative; top: auto; min-height: min(105vw, 410px); }
+      :root[data-layout="split-showcase"] .hero-copy-wrap { max-height: none; overflow: visible; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="ambient-particles" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
+  <header class="page-shell topbar">
+    <a class="wordmark wordmark-label label-style-m1" id="topbar-label" href="#top" aria-label="Thiệp mời sinh nhật - đầu trang">
+      <span>MỘT BUỔI TỐI NHỎ XINH</span>
+    </a>
+    <button class="quiet-button" id="open-admin" type="button">Quản lý thiệp</button>
+  </header>
+
+  <main id="main-content">
+    <section class="page-shell hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy-wrap">
+        <p class="eyebrow">Save the date · Tiệc sinh nhật</p>
+        <h1 id="hero-title">Một ngày <span>thật vui</span></h1>
+        <p class="hero-age" id="host-age" hidden></p>
+        <div class="invitation-card" id="invitation-card">
+          <p class="invitation-greeting" id="invitation-greeting">Xin chào bạn thân mến!</p>
+          <p class="hero-copy" id="invitation">Trân trọng mời bạn đến chung vui cùng mình!</p>
+        </div>
+        <div class="hero-actions">
+          <a class="primary-button" href="#rsvp">Gửi lời hồi đáp</a>
+          <button class="outline-button" id="music-toggle" type="button" aria-pressed="false">Phát nhạc</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img class="hero-image" id="hero-image" alt="" hidden>
+        <span class="visual-note">Có bạn là vui nhất</span>
+      </div>
+      <p class="form-status" id="visit-status" role="status" aria-live="polite" hidden></p>
+    </section>
+
+    <section class="section" aria-labelledby="countdown-title">
+      <div class="page-shell reveal">
+        <div class="section-heading">
+          <p class="eyebrow">Cùng đếm ngược</p>
+          <h2 id="countdown-title">Hẹn gặp bạn nhé</h2>
+          <p id="event-date">Thời gian sẽ được cập nhật sớm.</p>
+        </div>
+        <div class="countdown" id="countdown" aria-label="Đếm ngược đến ngày tiệc">
+          <div class="count-unit"><span class="count-number" id="days">--</span><span class="count-label">Ngày</span></div>
+          <div class="count-unit"><span class="count-number" id="hours">--</span><span class="count-label">Giờ</span></div>
+          <div class="count-unit"><span class="count-number" id="minutes">--</span><span class="count-label">Phút</span></div>
+          <div class="count-unit"><span class="count-number" id="seconds">--</span><span class="count-label">Giây</span></div>
+        </div>
+        <p class="count-note" id="count-note">Mong được gặp bạn trong ngày đặc biệt này.</p>
+        <div class="clock-grid" role="group" aria-label="Đồng hồ theo múi giờ thiết bị và múi giờ tiệc">
+          <article class="clock-card">
+            <p class="clock-label">Giờ hiện tại tại nơi bạn</p>
+            <time class="clock-time" id="device-clock" datetime="">--:--:--</time>
+            <p class="clock-date" id="device-date">Đang xác định ngày…</p>
+            <p class="clock-source">Nguồn: đồng hồ thiết bị · <span id="device-timezone">Đang xác định múi giờ</span></p>
+          </article>
+          <article class="clock-card">
+            <p class="clock-label">Giờ hiện tại tại nơi tổ chức tiệc</p>
+            <time class="clock-time" id="party-clock" datetime="">--:--:--</time>
+            <p class="clock-date" id="party-date">Đang xác định ngày…</p>
+            <p class="clock-source">Múi giờ tiệc: <span id="party-timezone">Asia/Ho_Chi_Minh</span> · <span id="party-offset">GMT+7</span></p>
+          </article>
+        </div>
+        <p class="form-status clock-status" id="clock-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="details-title">
+      <div class="page-shell reveal">
+        <div class="section-heading">
+          <p class="eyebrow">The little details</p>
+          <h2 id="details-title">Thông tin buổi tiệc</h2>
+          <p>Một buổi gặp gỡ ấm áp sẽ vui hơn khi có bạn.</p>
+        </div>
+        <div class="event-grid">
+          <article class="event-card">
+            <div class="event-icon" aria-hidden="true">01</div>
+            <h3>Thời gian</h3>
+            <p id="detail-date">Sẽ được cập nhật</p>
+          </article>
+          <article class="event-card">
+            <div class="event-icon" aria-hidden="true">02</div>
+            <h3>Địa điểm</h3>
+            <p id="detail-venue">Sẽ được cập nhật</p>
+            <a id="map-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Mở bản đồ</a>
+          </article>
+          <article class="event-card">
+            <div class="event-icon" aria-hidden="true">03</div>
+            <h3>Trang phục</h3>
+            <p id="detail-dress">Thoải mái và thật vui nhé!</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery-section" id="gallery-section" aria-labelledby="gallery-title" hidden>
+      <div class="page-shell reveal">
+        <div class="section-heading">
+          <p class="eyebrow">Những khoảnh khắc đáng nhớ</p>
+          <h2 id="gallery-title">Album kỷ niệm</h2>
+          <p>Cùng ngắm lại những khoảnh khắc thật vui.</p>
+        </div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <section class="section cake-section" aria-labelledby="cake-title">
+      <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+      <div class="page-shell cake-content">
+        <p class="eyebrow">Ước một điều nhé</p>
+        <h2 id="cake-title">Cùng thổi nến mừng sinh nhật</h2>
+        <svg class="cake-illustration" viewBox="0 0 320 240" role="img" aria-labelledby="cake-svg-title">
+          <title id="cake-svg-title">Bánh sinh nhật nhiều tầng với một ngọn nến đang cháy</title>
+          <ellipse cx="160" cy="210" rx="118" ry="16" fill="#65704f" opacity=".12"></ellipse>
+          <path class="cake-base" d="M56 155h208v43c0 11-9 20-20 20H76c-11 0-20-9-20-20z"></path>
+          <path class="cake-icing" d="M56 155c0-9 10-15 22-15 13 0 18 10 31 10s17-11 30-11 18 12 31 12 18-12 31-12 18 12 31 12 19-11 32-11v30H56z"></path>
+          <path class="cake-middle" d="M76 104h168v39c0 9-8 17-17 17H93c-9 0-17-8-17-17z"></path>
+          <path class="cake-icing" d="M76 104c10-9 18-12 28-12s16 10 27 10 16-11 27-11 18 10 29 10 15-10 27-10 19 5 30 13v24H76z"></path>
+          <path class="cake-top" d="M100 72h120v29c0 8-7 15-15 15h-90c-8 0-15-7-15-15z"></path>
+          <path class="cake-icing" d="M100 73c10-8 17-10 25-10 9 0 15 8 24 8s14-9 23-9 16 9 25 9 14-7 23-8v22H100z"></path>
+          <rect class="candle" x="155" y="34" width="10" height="38" rx="4"></rect>
+          <path class="candle-flame" d="M160 7c-15 17-9 26 0 27s16-10 0-27z"></path>
+          <path d="M160 16c-6 8-4 12 0 13s7-5 0-13z" fill="#fff3bc"></path>
+        </svg>
+        <div class="cake-actions">
+          <button class="primary-button" id="blow-candles" type="button">Thổi nến &amp; Chúc mừng</button>
+          <button class="outline-button" id="mic-blow-candles" type="button">Thổi bằng micro</button>
+          <button class="outline-button" id="motion-toggle" type="button">Tạm dừng chuyển động</button>
+        </div>
+        <p class="cake-status" id="cake-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="section" id="rsvp" aria-labelledby="rsvp-title">
+      <div class="page-shell rsvp-layout reveal">
+        <div class="rsvp-intro">
+          <p class="eyebrow">RSVP · Hồi đáp</p>
+          <h2 id="rsvp-title">Bạn sẽ đến chứ?</h2>
+          <p>Cho mình biết nhé — và để lại một lời chúc nếu bạn muốn. Mình rất mong được gặp bạn!</p>
+          <div class="rsvp-comment-feed" id="rsvp-comment-feed" aria-live="polite"></div>
+        </div>
+        <form class="rsvp-form" id="rsvp-form" aria-labelledby="rsvp-title">
+          <div class="field">
+            <label for="guest-name">Tên của bạn <span aria-hidden="true">*</span></label>
+            <input id="guest-name" name="name" autocomplete="name" maxlength="100" required>
+          </div>
+          <div class="field" id="guest-count-field">
+            <label for="guest-count">Số khách đi cùng bạn</label>
+            <input id="guest-count" name="guests" type="number" inputmode="numeric" min="1" max="20" value="1">
+          </div>
+          <fieldset>
+            <legend class="choice-legend">Bạn có thể tham dự không?</legend>
+            <div class="choice-row">
+              <label class="choice"><input type="radio" name="status" value="attending" checked> Có, mình sẽ đến</label>
+              <label class="choice"><input type="radio" name="status" value="declined"> Rất tiếc, mình bận</label>
+            </div>
+          </fieldset>
+          <div class="field" id="guest-reason-field">
+            <label for="guest-reason">Lý do (không bắt buộc)</label>
+            <input id="guest-reason" name="reason" maxlength="300" autocomplete="off" placeholder="Nếu không thể tham dự, ghi ngắn gọn nhé">
+          </div>
+          <div class="field">
+            <label for="guest-wish">Lời chúc gửi chủ tiệc</label>
+            <textarea id="guest-wish" name="wish" maxlength="1000" rows="4"></textarea>
+            <div class="wish-footer">
+              <span class="form-note">Bạn có thể để lại lời chúc ngắn gọn.</span>
+              <span class="wish-counter" id="wish-counter" aria-live="polite">0/1000</span>
+            </div>
+          </div>
+          <div class="rsvp-submit-row">
+            <p class="form-note">Tên là thông tin bắt buộc. Số khách đi cùng tối đa 20 người.</p>
+            <p class="form-status" id="rsvp-status" role="status" aria-live="polite"></p>
+            <button class="primary-button" id="rsvp-submit" type="submit">Gửi hồi đáp</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-shell footer">
+    <p id="footer-note">Cảm ơn bạn đã là một phần trong ngày vui này.</p>
+    <div class="footer-actions">
+      <span>Made with love</span>
+      <button class="quiet-button" type="button" id="open-admin-footer">Admin</button>
+    </div>
+  </footer>
+
+  <audio id="background-music" loop preload="none"></audio>
+
+  <dialog id="welcome-dialog" aria-labelledby="welcome-title" aria-describedby="welcome-description">
+    <div class="envelope-shell">
+      <div class="envelope-card" aria-hidden="true">
+        <span class="envelope-flap"></span>
+        <span class="wax-seal">S</span>
+      </div>
+      <div class="envelope-content">
+        <p class="eyebrow">Thiệp mời dành riêng cho bạn</p>
+        <h1 id="welcome-title" class="dialog-title">Một phong thư đang chờ</h1>
+        <p class="admin-help" id="welcome-description">Nhập tên để mở phong bì. Tên cũng sẽ được điền sẵn vào RSVP.</p>
+        <form class="admin-form welcome-form" id="welcome-form">
+          <label for="welcome-name">Tên của bạn
+            <input id="welcome-name" name="name" autocomplete="name" maxlength="100" required autofocus>
+          </label>
+          <button class="btn-gold" type="submit"><span>MỞ Thiệp</span></button>
+        </form>
+        <button class="outline-button" id="quick-view" type="button">Xem nhanh</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="admin-dialog" closedby="any" aria-labelledby="admin-title">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow">Private area</p>
+          <h1 id="admin-title">Quản lý thiệp</h1>
+        </div>
+        <button class="dialog-close" type="button" id="close-admin" aria-label="Đóng cửa sổ quản lý">×</button>
+      </div>
+      <section class="admin-login" id="admin-login">
+        <p class="admin-help">Nhập mã PIN quản trị để chỉnh sửa thông tin và xem phản hồi RSVP.</p>
+        <form class="admin-form" id="admin-login-form">
+          <label for="admin-pin">Mã PIN
+            <input id="admin-pin" name="pin" type="password" inputmode="numeric" autocomplete="current-password" required>
+          </label>
+          <p class="form-status" id="admin-login-status" role="status" aria-live="polite"></p>
+          <button class="primary-button" id="admin-login-submit" type="submit">Đăng nhập</button>
+        </form>
+      </section>
+      <section class="admin-editor" id="admin-editor" hidden>
+        <form class="admin-form" id="config-form">
+          <label for="config-host-name">Tên chủ tiệc
+            <input id="config-host-name" name="hostName" maxlength="200" required>
+          </label>
+          <label for="config-host-age">Tuổi chủ tiệc
+            <input id="config-host-age" name="hostAge" inputmode="numeric" maxlength="10">
+          </label>
+          <label for="config-invitation">Lời mời
+            <input id="config-invitation" name="invitation" maxlength="500">
+            <span class="admin-help">Có thể dùng placeholder <code>{name}</code> để tự thay tên khách. Nếu khách xem nhanh, placeholder sẽ dùng “bạn thân mến”.</span>
+          </label>
+          <div class="topbar-label-config">
+            <label for="config-label-text">Nhãn tiêu đề topbar
+              <input id="config-label-text" name="labelText" maxlength="80" placeholder="MỘT BUỔI TỐI NHỎ XINH">
+            </label>
+            <input type="hidden" id="config-label-style" name="labelStyle" value="m1">
+            <div class="label-preview-grid" id="label-preview-grid" aria-label="Xem trước kiểu nhãn tiêu đề"></div>
+          </div>
+          <label for="config-date">Ngày và giờ
+            <input id="config-date" name="eventDateTime" type="datetime-local">
+          </label>
+          <label for="config-time-zone">Múi giờ tiệc (mã IANA)
+            <input id="config-time-zone" name="eventTimeZone" list="time-zone-options" maxlength="100" required>
+            <datalist id="time-zone-options">
+              <option value="Asia/Ho_Chi_Minh"></option>
+              <option value="Asia/Bangkok"></option>
+              <option value="Asia/Tokyo"></option>
+              <option value="Europe/London"></option>
+              <option value="America/New_York"></option>
+            </datalist>
+            <span class="admin-help">Mặc định Asia/Ho_Chi_Minh (GMT+7). Nhập mã múi giờ IANA của địa điểm tổ chức. Giờ trùng hoặc không tồn tại khi đổi giờ mùa hè sẽ được báo để chỉnh lại.</span>
+          </label>
+          <div class="custom-picker-field">
+            <span class="custom-picker-label" id="config-theme-label">Giao diện</span>
+            <input type="hidden" id="config-theme" name="theme" value="editorial-cream">
+            <button class="custom-picker-trigger" id="theme-picker-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="config-theme-label theme-picker-value">
+              <span class="custom-picker-summary">
+                <strong id="theme-picker-value">Editorial Cream</strong>
+                <span id="theme-picker-description">Kem ấm, xanh olive dịu và nét chữ thanh lịch.</span>
+              </span>
+              <span class="custom-picker-caret" aria-hidden="true"></span>
+            </button>
+            <div class="custom-picker-popover" id="theme-picker-popover" role="listbox" aria-labelledby="config-theme-label" hidden></div>
+          </div>
+          <div class="custom-picker-field">
+            <span class="custom-picker-label" id="config-layout-label">Bố cục</span>
+            <input type="hidden" id="config-layout" name="layout" value="classic">
+            <button class="custom-picker-trigger" id="layout-picker-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="config-layout-label layout-picker-value">
+              <span class="custom-picker-summary">
+                <strong id="layout-picker-value">Classic Editorial</strong>
+                <span id="layout-picker-description">Hero phía trên, nội dung theo từng hàng và RSVP ở cuối.</span>
+              </span>
+              <span class="custom-picker-caret" aria-hidden="true"></span>
+            </button>
+            <div class="custom-picker-popover" id="layout-picker-popover" role="listbox" aria-labelledby="config-layout-label" hidden></div>
+          </div>
+          <div class="layout-preview-actions">
+            <button class="outline-button" id="layout-preview-button" type="button">Xem trước</button>
+            <p class="layout-preview-status" id="layout-preview-status" role="status" aria-live="polite">Chưa áp dụng xem trước.</p>
+          </div>
+          <p class="admin-help" id="appearance-help">Chọn giao diện và bố cục để xem trước ngay; nhấn “Lưu thông tin” để ghi vào Config.</p>
+          <label for="config-venue">Địa điểm
+            <input id="config-venue" name="venue" maxlength="300">
+          </label>
+          <label for="config-map">Link bản đồ hoặc tọa độ
+            <input id="config-map" name="mapUrl" type="text" inputmode="url" autocomplete="url" maxlength="2000">
+          </label>
+          <label for="config-dress">Dress code
+            <input id="config-dress" name="dressCode" maxlength="200">
+          </label>
+          <label for="config-music">Link nhạc nền (URL HTTPS)
+            <input id="config-music" name="musicUrl" type="url" inputmode="url" autocomplete="url" maxlength="2000">
+          </label>
+          <div class="music-upload-control">
+            <input id="music-file" type="file" accept="audio/*" hidden>
+            <button class="outline-button" id="music-upload" type="button">Tải nhạc lên</button>
+            <div class="music-upload-preview" id="music-upload-preview" hidden>
+              <strong id="music-upload-name"></strong>
+              <audio id="music-upload-audio" controls preload="metadata"></audio>
+            </div>
+            <p class="form-status" id="music-upload-status" role="status" aria-live="polite"></p>
+          </div>
+          <label for="config-hero-image">Link ảnh chủ tiệc (hero_image)
+            <input id="config-hero-image" name="hero_image" type="url" inputmode="url" autocomplete="url" maxlength="2000">
+          </label>
+          <div class="image-upload-control">
+            <input id="hero-image-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+            <button class="outline-button" id="hero-image-upload" type="button">Tải ảnh lên</button>
+            <div class="image-upload-preview" id="hero-image-preview" aria-label="Xem trước ảnh chủ tiệc"></div>
+            <p class="form-status" id="hero-image-status" role="status" aria-live="polite"></p>
+          </div>
+          <label for="config-gallery-images">Link ảnh kỷ niệm (gallery_images)
+            <textarea id="config-gallery-images" name="gallery_images" rows="5" maxlength="2000" placeholder="Mỗi URL một dòng"></textarea>
+            <span class="admin-help">Nhập mỗi URL ảnh trên một dòng. Chỉ hiển thị liên kết HTTP hoặc HTTPS.</span>
+          </label>
+          <div class="image-upload-control">
+            <input id="gallery-image-files" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden>
+            <button class="outline-button" id="gallery-image-upload" type="button">Tải ảnh lên</button>
+            <div class="gallery-upload-preview" id="gallery-image-preview" aria-label="Xem trước ảnh kỷ niệm"></div>
+            <p class="form-status" id="gallery-image-status" role="status" aria-live="polite"></p>
+          </div>
+          <p class="form-status" id="config-status" role="status" aria-live="polite"></p>
+          <button class="primary-button" id="config-submit" type="submit">Lưu thông tin</button>
+        </form>
+        <h3 class="admin-subheading" id="admin-stats-heading">Thống kê nhanh</h3>
+        <div class="admin-stats" role="group" aria-labelledby="admin-stats-heading" aria-live="polite">
+          <div class="admin-stat"><span>Đã mở link</span><strong id="stat-visits">0</strong></div>
+          <div class="admin-stat"><span>Tham gia</span><strong id="stat-attending">0</strong></div>
+          <div class="admin-stat"><span>Không tham gia</span><strong id="stat-declined">0</strong></div>
+          <div class="admin-stat"><span>Tổng khách dự kiến</span><strong id="stat-guests">0</strong></div>
+          <div class="admin-stat"><span>Chưa phản hồi</span><strong id="stat-pending">0</strong></div>
+          <div class="admin-stat"><span>Số lời chúc</span><strong id="stat-wishes">0</strong></div>
+        </div>
+        <p class="admin-stats-summary" id="admin-stats-summary" aria-live="polite">Chưa có dữ liệu thống kê.</p>
+        <h3 class="admin-subheading">Phản hồi RSVP</h3>
+        <ul class="response-list" id="response-list" aria-live="polite"></ul>
+        <h3 class="admin-subheading">Bàn giao thiệp</h3>
+        <p class="admin-help">Xóa toàn bộ RSVP và khôi phục cấu hình Config về mặc định. Không thể hoàn tác.</p>
+        <div class="reset-actions">
+          <button class="danger-button" id="open-reset-confirm" type="button">Reset dữ liệu (Bàn giao)</button>
+        </div>
+        <p class="form-status" id="reset-status" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog id="reset-confirm-dialog" aria-labelledby="reset-confirm-title" aria-describedby="reset-confirm-description">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow">Xác nhận bàn giao</p>
+          <h1 id="reset-confirm-title">Reset toàn bộ dữ liệu?</h1>
+        </div>
+      </div>
+      <p class="admin-help" id="reset-confirm-description">Toàn bộ phản hồi RSVP sẽ bị xóa; tab Config sẽ được thay bằng cấu hình mặc định (tên, ngày giờ và múi giờ tiệc, địa điểm, liên kết ảnh/nhạc). Hãy chắc chắn bạn đã bàn giao thông tin cần giữ.</p>
+      <form class="admin-form" id="reset-confirm-form">
+        <label for="reset-confirm-text">Nhập chính xác BAN GIAO để xác nhận
+          <input id="reset-confirm-text" name="confirmation" maxlength="8" required>
+        </label>
+        <p class="form-status" id="reset-confirm-status" role="status" aria-live="polite"></p>
+        <div class="reset-actions">
+          <button class="outline-button" id="cancel-reset" type="button" autofocus>Hủy</button>
+          <button class="danger-button" id="reset-confirm-submit" type="submit">Reset toàn bộ dữ liệu</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <aside class="preview-mode-bar" id="preview-mode-bar" role="region" aria-label="Chế độ xem trước thiệp" hidden>
+    <div>
+      <strong id="preview-mode-title">Đang xem trước</strong>
+      <span id="preview-mode-summary"></span>
+    </div>
+    <div class="preview-mode-actions">
+      <button class="outline-button" id="preview-return-admin" type="button">Quay lại Admin</button>
+      <button class="primary-button" id="preview-save" type="button">Lưu vào Config</button>
+    </div>
+  </aside>
+
+  <script>
+    (() => {
+      const defaults = {
+        hostName: 'Tên chủ tiệc',
+        hostAge: '',
+        invitation: 'Trân trọng mời bạn đến chung vui cùng mình!',
+        eventDateTime: '',
+        eventTimeZone: 'Asia/Ho_Chi_Minh',
+        theme: 'editorial-cream',
+        layout: 'classic',
+        labelText: 'MỘT BUỔI TỐI NHỎ XINH',
+        labelStyle: 'm1',
+        venue: '',
+        mapUrl: '',
+        dressCode: '',
+        musicUrl: '',
+        hero_image: '',
+        gallery_images: ''
+      };
+      const THEME_IDS = [
+        'editorial-cream',
+        'neon-cyberpunk',
+        'pastel-candy',
+        'royal-gold',
+        'scrapbook-polaroid',
+        'retro-y2k',
+        'botanical-garden',
+        'minimalist-mono',
+        'midnight-velvet',
+        'citrus-sorbet',
+        'ocean-blue',
+        'starlight-lilac',
+        'midnight-gala',
+        'glass-aurora',
+        'royal-velvet',
+        'sunset-peach',
+        'ocean-mist'
+      ];
+      const LAYOUT_IDS = [
+        'classic',
+        'bento-grid',
+        'split-screen',
+        'scrapbook-polaroid',
+        'timeline-stepper',
+        'spotlight-deck',
+        'editorial-column',
+        'poster-stack',
+        'asymmetric-collage',
+        'compact-agenda',
+        'photo-led',
+        'ribbon-scroll',
+        'split-showcase',
+        'story-timeline',
+        'spotlight-center'
+      ];
+      const THEME_META_COLORS = {
+        'editorial-cream': '#f7f2e9',
+        'neon-cyberpunk': '#090c19',
+        'pastel-candy': '#fff4f8',
+        'royal-gold': '#f7f1e4',
+        'scrapbook-polaroid': '#f7f0df',
+        'retro-y2k': '#f1ebff',
+        'botanical-garden': '#eff4e9',
+        'minimalist-mono': '#f8f8f6',
+        'midnight-velvet': '#17121d',
+        'citrus-sorbet': '#fff8df',
+        'ocean-blue': '#edf6fa',
+        'starlight-lilac': '#171a31',
+        'midnight-gala': '#090909',
+        'glass-aurora': '#edf8f8',
+        'royal-velvet': '#180b18',
+        'sunset-peach': '#fff3e8',
+        'ocean-mist': '#edf7f7'
+      };
+      const THEME_MOTION_MAP = {
+        'neon-cyberpunk': { ease: 'steps(6, end)', duration: '180ms', particles: ['#51f0d1','#d7a2ff','#ff6cc7'], confetti: ['#51f0d1','#d7a2ff','#ff6cc7','#f3e4ff'] },
+        'retro-y2k': { ease: 'cubic-bezier(.2,.9,.3,1.25)', duration: '420ms', particles: ['#a4efff','#f0a8ff','#ff82c6'], confetti: ['#a4efff','#f0a8ff','#ff82c6','#fff7a8'] },
+        'pastel-candy': { ease: 'cubic-bezier(.2,.9,.3,1.25)', duration: '520ms', particles: ['#ffc96c','#ff9dcc','#b9d8ff'], confetti: ['#ffc96c','#ff9dcc','#b9d8ff','#eab9ef'] },
+        'royal-gold': { ease: 'cubic-bezier(.22,.61,.36,1)', duration: '560ms', particles: ['#d6b76a','#fff1bd','#9a702c'], confetti: ['#d6b76a','#fff1bd','#9a702c','#60451f'] },
+        'midnight-gala': { ease: 'cubic-bezier(.22,.61,.36,1)', duration: '620ms', particles: ['#dcb866','#fff1bd','#80602e'], confetti: ['#dcb866','#fff1bd','#80602e','#f2d68f'] },
+        'glass-aurora': { ease: 'cubic-bezier(.16,.84,.44,1)', duration: '480ms', particles: ['#70dcd2','#a89ee7','#ffbfbf'], confetti: ['#70dcd2','#a89ee7','#ffbfbf','#eaf8f7'] },
+        'royal-velvet': { ease: 'cubic-bezier(.22,.61,.36,1)', duration: '600ms', particles: ['#c58ab2','#dfc47e','#b85d82'], confetti: ['#c58ab2','#dfc47e','#b85d82','#fff4fb'] },
+        'botanical-garden': { ease: 'cubic-bezier(.16,.84,.44,1)', duration: '650ms', particles: ['#7fa285','#c2d8b6','#d6c08a'], confetti: ['#547a5d','#dce8cf','#c78d70','#fff7e8'] },
+        'ocean-mist': { ease: 'cubic-bezier(.16,.84,.44,1)', duration: '650ms', particles: ['#90c3c2','#cbe6e4','#dff7f5'], confetti: ['#4d8d8a','#90c3c2','#cbe6e4','#fff'] },
+        'minimalist-mono': { ease: 'cubic-bezier(.16,.84,.44,1)', duration: '700ms', particles: ['#777','#bcbcbc','#eeeeee'], confetti: ['#242422','#777','#bcbcbc','#eeeeee'] },
+        'editorial-cream': { ease: 'cubic-bezier(.22,.61,.36,1)', duration: '580ms', particles: ['#d6b76a','#e8ad91','#65704f'], confetti: ['#d78c75','#65704f','#edb59a','#e5c15b'] }
+      };
+      const THEME_PREVIEW_INFO = {
+        'editorial-cream': ['Editorial Cream', 'Kem ấm, xanh olive dịu và nét chữ thanh lịch.'],
+        'neon-cyberpunk': ['Neon Cyberpunk', 'Nền tối, chữ sáng và điểm nhấn neon tương lai.'],
+        'pastel-candy': ['Pastel Candy', 'Tông hồng pastel, tím ngọt và giao diện mềm mại.'],
+        'royal-gold': ['Royal Gold', 'Be sang trọng, viền vàng đồng và kiểu chữ cổ điển.'],
+        'scrapbook-polaroid': ['Scrapbook Polaroid', 'Giấy cũ, ảnh nghiêng và cảm giác lưu bìa nhật ký.'],
+        'retro-y2k': ['Retro Y2K', 'Màu tím sặc sỡ, chrome nhạt và phong cách đầu thập niên 2000.'],
+        'botanical-garden': ['Botanical Garden', 'Xanh lá thiên nhiên, nền lá dịu và đường viền organic.'],
+        'minimalist-mono': ['Minimalist Mono', 'Xám đen trắng, ít trang trí và bố cục rất gọn.'],
+        'midnight-velvet': ['Midnight Velvet', 'Tím than, hồng trầm và vàng champagne sang trọng.'],
+        'citrus-sorbet': ['Citrus Sorbet', 'Vàng cam tươi, xanh chanh và cảm giác vui tròn.'],
+        'ocean-blue': ['Ocean Blue', 'Xanh biển trong, cyan mát và viền dịu nhẹ.'],
+        'starlight-lilac': ['Starlight Lilac', 'Tím đêm, lilac ánh sao và nền tối lung linh.'],
+        'midnight-gala': ['Midnight Gala', 'Đen nhung huyền bí, vàng kim sang trọng và ánh gala.'],
+        'glass-aurora': ['Glass Aurora', 'Kính trong, aurora xanh tím và hiệu ứng mờ sương.'],
+        'royal-velvet': ['Royal Velvet', 'Nhung tím hoàng gia, hồng trầm và vàng champagne.'],
+        'sunset-peach': ['Sunset Peach', 'Hoàng hôn đào hồng, cam ấm và kiểu giấy mời nhẹ nhàng.'],
+        'ocean-mist': ['Ocean Mist', 'Xanh bọt biển, bạc hà dịu và đường viền trong trẻo.']
+      };
+      const LAYOUT_PREVIEW_INFO = {
+        'classic': ['Classic Editorial', 'Hero phía trên, nội dung theo từng hàng và RSVP ở cuối.'],
+        'bento-grid': ['Bento Grid', 'Các khối như ô lưới, dễ nhìn và phân nhóm rõ ràng.'],
+        'split-screen': ['Split-Screen', 'Chia đôi màn hình: ảnh/hero một bên, nội dung bên kia.'],
+        'scrapbook-polaroid': ['Scrapbook Polaroid', 'Ảnh và thẻ ghi chú xếp lệch như trang scrapbook.'],
+        'timeline-stepper': ['Timeline Stepper', 'Thông tin buổi tiệc theo từng bước dọc nối tiếp nhau.'],
+        'spotlight-deck': ['Spotlight Card Deck', 'Hero làm tâm điểm và các thẻ nội dung đan tầng.'],
+        'editorial-column': ['Editorial Column', 'Trình bày theo cột báo chí, tiêu đề và nội dung chặt chẽ.'],
+        'poster-stack': ['Poster Stack', 'Giống poster sinh nhật xếp các khối lớn theo chiều dọc.'],
+        'asymmetric-collage': ['Asymmetric Collage', 'Khối chính lớn xen các khối nhỏ lệch nhịp sáng tạo.'],
+        'compact-agenda': ['Compact Agenda', 'Các mục gọn trong không gian hạn chế như chương trình họp.'],
+        'photo-led': ['Photo-led Hero', 'Tôn trọng ảnh chủ tiệc với khu hình ảnh chiếm phần lớn.'],
+        'ribbon-scroll': ['Ribbon Scroll', 'Nội dung cuộn theo ruy-băng dọc chạy suốt trang.'],
+        'split-showcase': ['Split Showcase', 'Hero cố định bên trái, thông tin và RSVP cuộn bên phải.'],
+        'story-timeline': ['Story Timeline', 'Trục thời gian dọc kể các mốc của buổi sinh nhật.'],
+        'spotlight-center': ['Spotlight Center', 'Hero và thông tin đặt nổi bật giữa sân khấu trang trọng.']
+      };
+      const $ = (selector) => document.querySelector(selector);
+      const deviceTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+      const deviceTimeFormatter = new Intl.DateTimeFormat('vi-VN', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hourCycle: 'h23',
+        timeZone: deviceTimeZone
+      });
+      const deviceDateFormatter = new Intl.DateTimeFormat('vi-VN', {
+        dateStyle: 'full',
+        timeZone: deviceTimeZone
+      });
+      const rsvpForm = $('#rsvp-form');
+      const rsvpSubmit = $('#rsvp-submit');
+      const rsvpStatus = $('#rsvp-status');
+      const wishInput = $('#guest-wish');
+      const wishCounter = $('#wish-counter');
+      const clockStatus = $('#clock-status');
+      const welcomeDialog = $('#welcome-dialog');
+      const welcomeForm = $('#welcome-form');
+      const welcomeName = $('#welcome-name');
+      const visitStatus = $('#visit-status');
+      const quickView = $('#quick-view');
+      const adminDialog = $('#admin-dialog');
+      const loginForm = $('#admin-login-form');
+      const loginStatus = $('#admin-login-status');
+      const loginSubmit = $('#admin-login-submit');
+      const configForm = $('#config-form');
+      const themeField = configForm.elements.namedItem('theme');
+      const layoutField = configForm.elements.namedItem('layout');
+      const labelTextField = configForm.elements.namedItem('labelText');
+      const labelStyleField = configForm.elements.namedItem('labelStyle');
+      const labelPreviewGrid = $('#label-preview-grid');
+      const themeColorMeta = $('#theme-color-meta');
+      const layoutPreviewButton = $('#layout-preview-button');
+      const layoutPreviewStatus = $('#layout-preview-status');
+      const previewModeBar = $('#preview-mode-bar');
+      const previewModeSummary = $('#preview-mode-summary');
+      const previewReturnAdmin = $('#preview-return-admin');
+      const previewSave = $('#preview-save');
+      const configStatus = $('#config-status');
+      const configSubmit = $('#config-submit');
+      const resetStatus = $('#reset-status');
+      const resetConfirmDialog = $('#reset-confirm-dialog');
+      const resetConfirmForm = $('#reset-confirm-form');
+      const resetConfirmText = $('#reset-confirm-text');
+      const resetConfirmStatus = $('#reset-confirm-status');
+      const resetConfirmSubmit = $('#reset-confirm-submit');
+      const resetCancel = $('#cancel-reset');
+      const openResetConfirm = $('#open-reset-confirm');
+      const adminLogin = $('#admin-login');
+      const adminEditor = $('#admin-editor');
+      const responseList = $('#response-list');
+      const statVisits = $('#stat-visits');
+      const statAttending = $('#stat-attending');
+      const statDeclined = $('#stat-declined');
+      const statGuests = $('#stat-guests');
+      const statPending = $('#stat-pending');
+      const statWishes = $('#stat-wishes');
+      const adminStatsSummary = $('#admin-stats-summary');
+      const galleryGrid = $('#gallery-grid');
+      const gallerySection = $('#gallery-section');
+      const audio = $('#background-music');
+      const topbarLabel = $('#topbar-label');
+      const heroImageFile = $('#hero-image-file');
+      const heroImageUpload = $('#hero-image-upload');
+      const heroImagePreview = $('#hero-image-preview');
+      const heroImageStatus = $('#hero-image-status');
+      const galleryImageFiles = $('#gallery-image-files');
+      const galleryImageUpload = $('#gallery-image-upload');
+      const galleryImagePreview = $('#gallery-image-preview');
+      const galleryImageStatus = $('#gallery-image-status');
+      const musicFile = $('#music-file');
+      const musicUpload = $('#music-upload');
+      const musicUploadPreview = $('#music-upload-preview');
+      const musicUploadName = $('#music-upload-name');
+      const musicUploadAudio = $('#music-upload-audio');
+      const musicUploadStatus = $('#music-upload-status');
+      let config = { ...defaults };
+      let adminPin = '';
+      let previewAdminPin = '';
+      let visitRecorded = false;
+      let currentVisitorName = '';
+      let commentResponses = [];
+      const visitorId = createVisitorId();
+      let cachedPartyTimeZone = '';
+      let partyTimeFormatters = null;
+      let timeZoneError = '';
+      let temporalPromise = null;
+      let countdownGeneration = 0;
+      let revealObserver = null;
+      const observeReveals = (root) => {
+        const elements = root.querySelectorAll('.reveal');
+        if (revealObserver) {
+          elements.forEach((element) => revealObserver.observe(element));
+        } else {
+          elements.forEach((element) => element.classList.add('is-visible'));
+        }
+      };
+
+      function setStatus(element, message, isError) {
+        element.textContent = message;
+        element.dataset.state = isError ? 'error' : 'success';
+      }
+
+      function updatePersonalizedInvitation() {
+        const name = String(currentVisitorName || '').trim();
+        const greeting = name ? `Xin chào ${name}!` : 'Xin chào bạn thân mến!';
+        $('#invitation-greeting').textContent = greeting;
+        const baseInvitation = String(config.invitation || defaults.invitation).trim();
+        const personalized = baseInvitation
+          .replace(/\{name\}/gi, name || 'bạn thân mến')
+          .replace(/\s+/g, ' ')
+          .trim();
+        $('#invitation').textContent = personalized || 'Trân trọng mời bạn đến chung vui cùng mình!';
+      }
+
+      function resolveAppearance(theme, layout) {
+        return {
+          theme: THEME_IDS.includes(theme) ? theme : defaults.theme,
+          layout: LAYOUT_IDS.includes(layout) ? layout : defaults.layout
+        };
+      }
+
+      function applyAppearance(theme, layout) {
+        const appearance = resolveAppearance(theme, layout);
+        document.documentElement.dataset.theme = appearance.theme;
+        document.documentElement.dataset.layout = appearance.layout;
+        themeColorMeta.content = THEME_META_COLORS[appearance.theme];
+        const motion = THEME_MOTION_MAP[appearance.theme] || THEME_MOTION_MAP['editorial-cream'];
+        document.documentElement.style.setProperty('--ease-theme', motion.ease);
+        document.documentElement.style.setProperty('--duration-theme', motion.duration);
+        document.documentElement.style.setProperty('--particles-theme', motion.particles.join(','));
+        document.documentElement.style.setProperty('--confetti-theme', motion.confetti.join(','));
+        return appearance;
+      }
+
+      const LABEL_STYLE_IDS = ['m1','m2','m3','m4','m5','m6'];
+      const LABEL_STYLE_NAMES = {
+        m1: 'Ấm áp viền trái',
+        m2: 'Tiệc vui sao nảy',
+        m3: 'Sang trọng gạch chân',
+        m4: 'Hội bạn pill',
+        m5: 'Hiện đại kính',
+        m6: 'Thơ mộng chấm sáng'
+      };
+
+      function applyTopbarLabel(text, style) {
+        const labelText = String(text || defaults.labelText).trim() || defaults.labelText;
+        const labelStyle = LABEL_STYLE_IDS.includes(style) ? style : 'm1';
+        topbarLabel.querySelector('span').textContent = labelText.toUpperCase();
+        topbarLabel.classList.remove(...LABEL_STYLE_IDS.map((value) => `label-style-${value}`));
+        topbarLabel.classList.add(`label-style-${labelStyle}`);
+        return { labelText, labelStyle };
+      }
+
+      function buildLabelPreview() {
+        labelPreviewGrid.replaceChildren();
+        LABEL_STYLE_IDS.forEach((style) => {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = `label-preview-option label-style-${style}`;
+          card.dataset.labelStyle = style;
+          card.setAttribute('aria-label', `Chọn kiểu nhãn ${LABEL_STYLE_NAMES[style]}`);
+          const previewText = document.createElement('span');
+          previewText.textContent = (labelTextField.value || defaults.labelText).toUpperCase();
+          card.append(previewText);
+          card.addEventListener('click', () => {
+            labelStyleField.value = style;
+            applyTopbarLabel(labelTextField.value, style);
+            updateLabelPreviewSelection(style);
+          });
+          labelPreviewGrid.append(card);
+        });
+      }
+
+      function updateLabelPreviewSelection(style) {
+        labelPreviewGrid.querySelectorAll('[data-label-style]').forEach((card) => {
+          const selected = card.dataset.labelStyle === style;
+          card.setAttribute('aria-selected', selected ? 'true' : 'false');
+        });
+      }
+
+      function buildAppearancePreviews() {
+        const themePopover = $('#theme-picker-popover');
+        const layoutPopover = $('#layout-picker-popover');
+        const themeTrigger = $('#theme-picker-trigger');
+        const layoutTrigger = $('#layout-picker-trigger');
+        themePopover.replaceChildren();
+        layoutPopover.replaceChildren();
+
+        THEME_IDS.forEach((themeId) => {
+          const [name, description] = THEME_PREVIEW_INFO[themeId] || [themeId, 'Giao diện thiệp cao cấp.'];
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'custom-picker-option';
+          card.setAttribute('role', 'option');
+          card.dataset.previewTheme = themeId;
+          card.setAttribute('aria-label', `${name}. ${description}`);
+
+          const surface = document.createElement('span');
+          surface.className = 'theme-preview-surface';
+          const surfaceTitle = document.createElement('strong');
+          surfaceTitle.textContent = 'Sinh nhật vui';
+          const surfaceText = document.createElement('p');
+          surfaceText.textContent = 'Nền · Chữ · Nút';
+          const swatches = document.createElement('span');
+          swatches.className = 'theme-preview-swatch-row';
+          swatches.setAttribute('aria-hidden', 'true');
+          for (let index = 0; index < 3; index += 1) {
+            const swatch = document.createElement('span');
+            swatch.className = 'theme-preview-swatch';
+            swatches.append(swatch);
+          }
+          surface.append(surfaceTitle, surfaceText, swatches);
+
+          const copy = document.createElement('span');
+          copy.className = 'custom-picker-option-copy';
+          const title = document.createElement('strong');
+          title.textContent = name;
+          const copyText = document.createElement('span');
+          copyText.textContent = description;
+          copy.append(title, copyText);
+          card.append(surface, copy);
+          card.addEventListener('click', () => {
+            themeField.value = themeId;
+            previewAppearance();
+            closeCustomPicker(themePopover, themeTrigger);
+            themeTrigger.focus();
+          });
+          themePopover.append(card);
+        });
+
+        LAYOUT_IDS.forEach((layoutId) => {
+          const [name, description] = LAYOUT_PREVIEW_INFO[layoutId] || [layoutId, 'Bố cục thiệp cao cấp.'];
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'custom-picker-option';
+          card.setAttribute('role', 'option');
+          card.dataset.previewLayout = layoutId;
+          card.setAttribute('aria-label', `${name}. ${description}`);
+
+          const miniature = document.createElement('span');
+          miniature.className = 'layout-miniature';
+          const grid = document.createElement('span');
+          grid.className = 'layout-miniature-grid';
+          [
+            ['hero', 'Hero'],
+            ['countdown', 'Giờ'],
+            ['cake', 'Ảnh/Bánh'],
+            ['rsvp', 'RSVP']
+          ].forEach(([className, label]) => {
+            const block = document.createElement('span');
+            block.className = `mini-block ${className}`;
+            block.textContent = label;
+            grid.append(block);
+          });
+          miniature.append(grid);
+
+          const copy = document.createElement('span');
+          copy.className = 'custom-picker-option-copy';
+          const title = document.createElement('strong');
+          title.textContent = name;
+          const copyText = document.createElement('span');
+          copyText.textContent = description;
+          copy.append(title, copyText);
+          card.append(miniature, copy);
+          card.addEventListener('click', () => {
+            layoutField.value = layoutId;
+            previewAppearance();
+            closeCustomPicker(layoutPopover, layoutTrigger);
+            layoutTrigger.focus();
+          });
+          layoutPopover.append(card);
+        });
+
+        setupCustomPicker(themeTrigger, themePopover);
+        setupCustomPicker(layoutTrigger, layoutPopover);
+      }
+
+      function updateAppearancePreviewSelection(theme, layout) {
+        document.querySelectorAll('[data-preview-theme]').forEach((card) => {
+          const selected = card.dataset.previewTheme === theme;
+          card.setAttribute('aria-selected', selected ? 'true' : 'false');
+        });
+        document.querySelectorAll('[data-preview-layout]').forEach((card) => {
+          const selected = card.dataset.previewLayout === layout;
+          card.setAttribute('aria-selected', selected ? 'true' : 'false');
+        });
+        const [themeName, themeDescription] = THEME_PREVIEW_INFO[theme] || [theme, 'Giao diện thiệp cao cấp.'];
+        const [layoutName, layoutDescription] = LAYOUT_PREVIEW_INFO[layout] || [layout, 'Bố cục thiệp cao cấp.'];
+        $('#theme-picker-value').textContent = themeName;
+        $('#theme-picker-description').textContent = themeDescription;
+        $('#layout-picker-value').textContent = layoutName;
+        $('#layout-picker-description').textContent = layoutDescription;
+      }
+
+      function closeCustomPicker(popover, trigger) {
+        popover.hidden = true;
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+
+      function setupCustomPicker(trigger, popover) {
+        const options = () => [...popover.querySelectorAll('[role="option"]')];
+        const open = (focusIndex = 0) => {
+          closeCustomPicker($('#theme-picker-popover'), $('#theme-picker-trigger'));
+          closeCustomPicker($('#layout-picker-popover'), $('#layout-picker-trigger'));
+          popover.hidden = false;
+          trigger.setAttribute('aria-expanded', 'true');
+          const selectedIndex = options().findIndex((option) => option.getAttribute('aria-selected') === 'true');
+          const index = focusIndex >= 0 ? focusIndex : Math.max(0, selectedIndex);
+          options()[index]?.focus();
+        };
+        trigger.addEventListener('click', () => {
+          if (popover.hidden) open();
+          else closeCustomPicker(popover, trigger);
+        });
+        trigger.addEventListener('keydown', (event) => {
+          if (event.key === 'ArrowDown' || event.key === 'ArrowUp' || event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            open(event.key === 'ArrowUp' ? -1 : 0);
+          }
+        });
+        popover.addEventListener('keydown', (event) => {
+          const current = options().indexOf(document.activeElement);
+          if (event.key === 'Escape') {
+            event.preventDefault();
+            closeCustomPicker(popover, trigger);
+            trigger.focus();
+          } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+            event.preventDefault();
+            const direction = event.key === 'ArrowDown' ? 1 : -1;
+            const next = (current + direction + options().length) % options().length;
+            options()[next]?.focus();
+          } else if (event.key === 'Home' || event.key === 'End') {
+            event.preventDefault();
+            const next = event.key === 'Home' ? 0 : options().length - 1;
+            options()[next]?.focus();
+          } else if (event.key === 'Tab') {
+            closeCustomPicker(popover, trigger);
+          }
+        });
+      }
+
+      function createVisitorId() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID();
+        }
+        return `visit-${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+      }
+
+      async function openInvitation(name) {
+        if (visitRecorded) return;
+        visitRecorded = true;
+        const visitorName = String(name || '').trim();
+        currentVisitorName = visitorName;
+        $('#guest-name').value = visitorName;
+        updatePersonalizedInvitation();
+        welcomeDialog.close();
+        try {
+          await postToScript({ action: 'visit', visitorId, name: visitorName });
+        } catch (error) {
+          visitStatus.hidden = false;
+          setStatus(
+            visitStatus,
+            `Không ghi nhận được lượt mở: ${error.message || 'vui lòng kiểm tra kết nối.'} Bạn vẫn có thể xem thiệp.`,
+            true
+          );
+        }
+      }
+
+      function safeHttpUrl(value) {
+        try {
+          const url = new URL(value);
+          return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : '';
+        } catch {
+          return '';
+        }
+      }
+
+      function resolveMapUrl(value, venue) {
+        const mapValue = String(value || '').trim();
+        const directUrl = safeHttpUrl(mapValue);
+        if (directUrl) return directUrl;
+        const searchQuery = mapValue || String(venue || '').trim();
+        return searchQuery
+          ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(searchQuery)}`
+          : '';
+      }
+
+      function isValidTimeZone(value) {
+        try {
+          new Intl.DateTimeFormat('en-US', { timeZone: value });
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      function getPartyTimeZone() {
+        const timeZone = String(config.eventTimeZone || defaults.eventTimeZone).trim();
+        if (isValidTimeZone(timeZone)) {
+          timeZoneError = '';
+          if (clockStatus.dataset.errorSource === 'timezone') {
+            clockStatus.textContent = '';
+            delete clockStatus.dataset.errorSource;
+          }
+          return timeZone;
+        }
+        if (timeZoneError !== timeZone) {
+          timeZoneError = timeZone;
+          setStatus(
+            clockStatus,
+            `Múi giờ tiệc “${timeZone}” không hợp lệ; đang tạm hiển thị theo ${defaults.eventTimeZone}.`,
+            true
+          );
+          clockStatus.dataset.errorSource = 'timezone';
+        }
+        return defaults.eventTimeZone;
+      }
+
+      function parseLocalDateTime(value) {
+        const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(String(value || '').trim());
+        if (!match) return null;
+        const [year, month, day, hour, minute, second] = match.slice(1).map((part) => Number(part || 0));
+        const date = new Date(Date.UTC(year, month - 1, day, hour, minute, second));
+        if (
+          date.getUTCFullYear() !== year ||
+          date.getUTCMonth() !== month - 1 ||
+          date.getUTCDate() !== day ||
+          date.getUTCHours() !== hour ||
+          date.getUTCMinutes() !== minute ||
+          date.getUTCSeconds() !== second
+        ) return null;
+        return {
+          date,
+          value: `${match[1]}-${match[2]}-${match[3]}T${match[4]}:${match[5]}${match[6] ? `:${match[6]}` : ''}`
+        };
+      }
+
+      function formatDate(value, timeZone) {
+        if (!value) return '';
+        const localDateTime = parseLocalDateTime(value);
+        const date = localDateTime ? localDateTime.date : new Date(value);
+        if (Number.isNaN(date.getTime())) return '';
+        return new Intl.DateTimeFormat('vi-VN', {
+          dateStyle: 'full',
+          timeStyle: 'short',
+          timeZone: localDateTime ? 'UTC' : timeZone
+        }).format(date);
+      }
+
+      function formatDateTimeLocal(date, timeZone) {
+        const parts = new Intl.DateTimeFormat('en-CA', {
+          timeZone,
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit',
+          hourCycle: 'h23'
+        }).formatToParts(date);
+        const values = {};
+        parts.forEach((part) => { values[part.type] = part.value; });
+        return `${values.year}-${values.month}-${values.day}T${values.hour}:${values.minute}`;
+      }
+
+      function updateClock() {
+        const now = new Date();
+        const timeZone = getPartyTimeZone();
+        if (timeZone !== cachedPartyTimeZone) {
+          cachedPartyTimeZone = timeZone;
+          partyTimeFormatters = {
+            time: new Intl.DateTimeFormat('vi-VN', {
+              hour: '2-digit',
+              minute: '2-digit',
+              second: '2-digit',
+              hourCycle: 'h23',
+              timeZone
+            }),
+            date: new Intl.DateTimeFormat('vi-VN', { dateStyle: 'full', timeZone }),
+            offset: new Intl.DateTimeFormat('en-US', {
+              hour: '2-digit',
+              timeZone,
+              timeZoneName: 'shortOffset'
+            })
+          };
+        }
+
+        $('#device-clock').dateTime = now.toISOString();
+        $('#device-clock').textContent = deviceTimeFormatter.format(now);
+        $('#device-date').textContent = deviceDateFormatter.format(now);
+        $('#device-timezone').textContent = deviceTimeZone;
+        $('#party-clock').dateTime = now.toISOString();
+        $('#party-clock').textContent = partyTimeFormatters.time.format(now);
+        $('#party-date').textContent = partyTimeFormatters.date.format(now);
+        $('#party-timezone').textContent = timeZone;
+        const offset = partyTimeFormatters.offset.formatToParts(now).find((part) => part.type === 'timeZoneName');
+        $('#party-offset').textContent = offset ? offset.value : timeZone;
+      }
+
+      async function getTemporalApi() {
+        if (window.Temporal) return window.Temporal;
+        if (!temporalPromise) {
+          temporalPromise = import('https://esm.sh/temporal-polyfill')
+            .then((module) => {
+              if (!module.Temporal) throw new Error('Temporal polyfill did not load.');
+              window.Temporal = module.Temporal;
+              return module.Temporal;
+            })
+            .catch(() => {
+              temporalPromise = null;
+              throw new Error('Không tải được hỗ trợ xử lý múi giờ cho bộ đếm ngược.');
+            });
+        }
+        return temporalPromise;
+      }
+
+      function resolveEventInstant(value, timeZone, temporal) {
+        const rawValue = String(value || '').trim();
+        if (/(?:Z|[+-]\d{2}:\d{2})$/i.test(rawValue)) {
+          return Number(temporal.Instant.from(rawValue).epochMilliseconds);
+        }
+        const localDateTime = parseLocalDateTime(rawValue);
+        if (!localDateTime) throw new Error('Ngày hoặc giờ tiệc không hợp lệ.');
+        return Number(temporal.ZonedDateTime.from(
+          `${localDateTime.value}[${timeZone}]`,
+          { disambiguation: 'reject' }
+        ).epochMilliseconds);
+      }
+
+      function renderConfig(nextConfig = {}) {
+        config = { ...defaults, ...nextConfig };
+        config.venue = String(nextConfig.venue || nextConfig.location || '').trim();
+        config.mapUrl = String(nextConfig.mapUrl || nextConfig.map_url || '').trim();
+        config = { ...config, ...applyAppearance(config.theme, config.layout) };
+        const label = applyTopbarLabel(config.labelText, config.labelStyle);
+        config.labelText = label.labelText;
+        config.labelStyle = label.labelStyle;
+        const hostName = config.hostName.trim() || defaults.hostName;
+        $('#hero-title').replaceChildren(
+          document.createTextNode('Sinh nhật của '),
+          Object.assign(document.createElement('span'), { textContent: hostName })
+        );
+        $('#host-age').textContent = config.hostAge ? `Đón tuổi ${config.hostAge}` : '';
+        $('#host-age').hidden = !config.hostAge;
+        updatePersonalizedInvitation();
+
+        const partyTimeZone = getPartyTimeZone();
+        const formattedDate = formatDate(config.eventDateTime, partyTimeZone);
+        const eventDateText = formattedDate ? `${formattedDate} · ${partyTimeZone}` : '';
+        $('#event-date').textContent = eventDateText || 'Thời gian sẽ được cập nhật sớm.';
+        $('#detail-date').textContent = eventDateText || 'Sẽ được cập nhật';
+        const venueText = config.venue || (
+          config.mapUrl
+            ? (safeHttpUrl(config.mapUrl) ? 'Địa điểm trên bản đồ' : config.mapUrl)
+            : ''
+        );
+        $('#detail-venue').textContent = venueText || 'Sẽ được cập nhật';
+        $('#detail-dress').textContent = config.dressCode || 'Thoải mái và thật vui nhé!';
+        $('#footer-note').textContent = `Hẹn gặp bạn trong ngày vui của ${hostName}.`;
+
+        const mapUrl = resolveMapUrl(config.mapUrl, config.venue);
+        const mapLink = $('#map-link');
+        mapLink.hidden = !mapUrl;
+        if (mapUrl) {
+          mapLink.href = mapUrl;
+        } else {
+          mapLink.removeAttribute('href');
+        }
+
+        const imageUrl = safeHttpUrl(config.hero_image || config.imageUrl || '');
+        const image = $('#hero-image');
+        image.hidden = !imageUrl;
+        if (imageUrl) {
+          image.src = imageUrl;
+          image.alt = `Ảnh chủ tiệc ${hostName}`;
+        } else {
+          image.removeAttribute('src');
+          image.alt = '';
+        }
+
+        const galleryUrls = String(config.gallery_images || '')
+          .split(/[\n,]+/)
+          .map((value) => safeHttpUrl(value.trim()))
+          .filter(Boolean);
+        galleryGrid.replaceChildren();
+        galleryUrls.forEach((url, index) => {
+          const figure = document.createElement('figure');
+          figure.className = 'gallery-card reveal';
+          const galleryImage = document.createElement('img');
+          galleryImage.src = url;
+          galleryImage.alt = `Ảnh kỷ niệm ${index + 1}`;
+          galleryImage.loading = 'lazy';
+          galleryImage.decoding = 'async';
+          const caption = document.createElement('figcaption');
+          caption.textContent = `Kỷ niệm ${index + 1}`;
+          figure.append(galleryImage, caption);
+          galleryGrid.append(figure);
+        });
+        gallerySection.hidden = galleryUrls.length === 0;
+        observeReveals(galleryGrid);
+
+        const musicUrl = safeHttpUrl(config.musicUrl);
+        const musicButton = $('#music-toggle');
+        musicButton.disabled = !musicUrl;
+        musicButton.textContent = musicUrl ? 'Phát nhạc' : 'Chưa có nhạc nền';
+        if (musicUrl && audio.src !== musicUrl) {
+          audio.pause();
+          audio.src = musicUrl;
+          audio.load();
+          musicButton.setAttribute('aria-pressed', 'false');
+        } else if (!musicUrl) {
+          audio.pause();
+          audio.removeAttribute('src');
+          musicButton.setAttribute('aria-pressed', 'false');
+        }
+        updateClock();
+        startCountdown(config.eventDateTime);
+      }
+
+      async function startCountdown(value) {
+        const generation = ++countdownGeneration;
+        const note = $('#count-note');
+        window.clearInterval(window.countdownTimer);
+        if (!value) {
+          note.textContent = 'Ngày giờ bữa tiệc sẽ sớm được cập nhật.';
+          if (clockStatus.dataset.errorSource === 'event-time') {
+            clockStatus.textContent = '';
+            delete clockStatus.dataset.errorSource;
+          }
+          ['days', 'hours', 'minutes', 'seconds'].forEach((id) => { $(`#${id}`).textContent = '--'; });
+          return;
+        }
+
+        const timeZone = getPartyTimeZone();
+        let target;
+        try {
+          const temporal = await getTemporalApi();
+          if (generation !== countdownGeneration) return;
+          target = resolveEventInstant(value, timeZone, temporal);
+        } catch (error) {
+          if (generation !== countdownGeneration) return;
+          note.textContent = `Không thể tính đếm ngược: ${error.message}`;
+          setStatus(clockStatus, `Hãy kiểm tra ngày giờ và múi giờ tiệc (${timeZone}).`, true);
+          clockStatus.dataset.errorSource = 'event-time';
+          ['days', 'hours', 'minutes', 'seconds'].forEach((id) => { $(`#${id}`).textContent = '--'; });
+          return;
+        }
+
+        if (clockStatus.dataset.errorSource === 'event-time') {
+          clockStatus.textContent = '';
+          delete clockStatus.dataset.errorSource;
+        }
+        const update = () => {
+          const remaining = target - Date.now();
+          if (remaining <= 0) {
+            note.textContent = 'Hôm nay là ngày đặc biệt — hẹn gặp bạn!';
+            ['days', 'hours', 'minutes', 'seconds'].forEach((id) => { $(`#${id}`).textContent = '00'; });
+            return;
+          }
+          const values = {
+            days: Math.floor(remaining / 86400000),
+            hours: Math.floor((remaining / 3600000) % 24),
+            minutes: Math.floor((remaining / 60000) % 60),
+            seconds: Math.floor((remaining / 1000) % 60)
+          };
+          Object.entries(values).forEach(([id, amount]) => {
+            $(`#${id}`).textContent = String(amount).padStart(2, '0');
+          });
+          note.textContent = 'Mong được gặp bạn trong ngày đặc biệt này.';
+        };
+        update();
+        window.countdownTimer = window.setInterval(update, 1000);
+      }
+
+      function fillConfigForm(values = {}) {
+        const appearance = applyAppearance(values.theme, values.layout);
+        Object.keys(defaults).forEach((key) => {
+          const field = configForm.elements.namedItem(key);
+          if (!field) return;
+          let value = values[key] || defaults[key] || '';
+          if (key === 'theme') value = appearance.theme;
+          if (key === 'layout') value = appearance.layout;
+          if (key === 'venue') value = values.venue || values.location || '';
+          if (key === 'mapUrl') value = values.mapUrl || values.map_url || '';
+          if (key === 'hero_image') value = values.hero_image || values.imageUrl || '';
+          if (key === 'eventDateTime' && value) {
+            const localDateTime = parseLocalDateTime(value);
+            if (localDateTime) {
+              value = localDateTime.value.slice(0, 16);
+            } else {
+              const date = new Date(value);
+              const timeZone = isValidTimeZone(values.eventTimeZone) ? values.eventTimeZone : defaults.eventTimeZone;
+              value = Number.isNaN(date.getTime()) ? '' : formatDateTimeLocal(date, timeZone);
+            }
+          }
+          field.value = value;
+        });
+        updateAppearancePreviewSelection(appearance.theme, appearance.layout);
+        const label = applyTopbarLabel(values.labelText, values.labelStyle);
+        updateLabelPreviewSelection(label.labelStyle);
+        renderAdminImagePreviews();
+        renderAdminMusicPreview();
+      }
+
+      function renderAdminMusicPreview() {
+        const url = $('#config-music').value.trim();
+        musicUploadPreview.hidden = true;
+        musicUploadAudio.removeAttribute('src');
+        musicUploadName.textContent = '';
+        if (!safeHttpUrl(url)) return;
+        musicUploadPreview.hidden = false;
+        musicUploadName.textContent = 'Nhạc nền đã cấu hình';
+        musicUploadAudio.src = url;
+        musicUploadAudio.load();
+      }
+
+      function renderAdminImagePreviews() {
+        const heroUrl = $('#config-hero-image').value.trim();
+        heroImagePreview.replaceChildren();
+        if (safeHttpUrl(heroUrl)) {
+          const image = document.createElement('img');
+          image.src = heroUrl;
+          image.alt = 'Xem trước ảnh chủ tiệc';
+          heroImagePreview.append(image);
+        }
+
+        galleryImagePreview.replaceChildren();
+        const urls = $('#config-gallery-images').value
+          .split(/[\n,]+/)
+          .map((value) => safeHttpUrl(value.trim()))
+          .filter(Boolean)
+          .slice(0, 12);
+        urls.forEach((url, index) => {
+          const image = document.createElement('img');
+          image.src = url;
+          image.alt = `Xem trước ảnh kỷ niệm ${index + 1}`;
+          image.loading = 'lazy';
+          galleryImagePreview.append(image);
+        });
+      }
+
+      function validateImageFile(file) {
+        if (!file || !/^image\/(jpeg|png|webp|gif)$/i.test(file.type)) {
+          throw new Error('Chỉ chấp nhận ảnh JPEG, PNG, WebP hoặc GIF.');
+        }
+        if (file.size > 10 * 1024 * 1024) {
+          throw new Error('Ảnh gốc không được vượt quá 10 MB.');
+        }
+      }
+
+      async function compressImageFile(file, maxDimension) {
+        validateImageFile(file);
+        let bitmap = null;
+        if (typeof createImageBitmap === 'function') {
+          bitmap = await createImageBitmap(file).catch(() => null);
+        }
+        let source;
+        let width;
+        let height;
+        if (bitmap) {
+          source = bitmap;
+          width = bitmap.width;
+          height = bitmap.height;
+        } else {
+          source = await new Promise((resolve, reject) => {
+            const image = new Image();
+            image.onload = () => resolve(image);
+            image.onerror = () => reject(new Error('Không đọc được ảnh đã chọn.'));
+            image.src = URL.createObjectURL(file);
+          });
+          width = source.naturalWidth;
+          height = source.naturalHeight;
+        }
+        if (!width || !height) throw new Error('Kích thước ảnh không hợp lệ.');
+        const scale = Math.min(1, maxDimension / Math.max(width, height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(width * scale));
+        canvas.height = Math.max(1, Math.round(height * scale));
+        const context = canvas.getContext('2d');
+        context.drawImage(source, 0, 0, canvas.width, canvas.height);
+        if (bitmap && typeof bitmap.close === 'function') bitmap.close();
+        const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.82));
+        if (!blob) throw new Error('Không thể nén ảnh.');
+        if (blob.size > 5 * 1024 * 1024) {
+          throw new Error('Ảnh nén vẫn vượt 5 MB.');
+        }
+        return blob;
+      }
+
+      function blobToBase64(blob) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result).split(',')[1] || '');
+          reader.onerror = () => reject(new Error('Không thể đọc dữ liệu ảnh để tải lên.'));
+          reader.readAsDataURL(blob);
+        });
+      }
+
+      async function uploadMusicFile(file) {
+        if (!file || !/^audio\//i.test(file.type)) {
+          throw new Error('Chỉ chấp nhận file âm thanh.');
+        }
+        if (file.size > 20 * 1024 * 1024) {
+          throw new Error('File nhạc không được vượt quá 20 MB.');
+        }
+        const base64 = await blobToBase64(file);
+        return postToScript({
+          action: 'upload_media',
+          adminPin,
+          fileName: file.name,
+          mimeType: file.type,
+          base64
+        });
+      }
+
+      async function uploadCompressedImage(file, maxDimension) {
+        const blob = await compressImageFile(file, maxDimension);
+        const base64 = await blobToBase64(blob);
+        const fileName = file.name.replace(/\.[^.]+$/, '') + '.jpg';
+        return postToScript({
+          action: 'upload_image',
+          adminPin,
+          fileName,
+          mimeType: 'image/jpeg',
+          base64
+        });
+      }
+
+      async function postToScript(payload) {
+        if (SCRIPT_URL === 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE') {
+          throw new Error('Chưa cấu hình URL Google Apps Script trong SCRIPT_URL.');
+        }
+        const response = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        let result;
+        try {
+          result = await response.json();
+        } catch {
+          throw new Error('Apps Script trả về dữ liệu không đọc được. Hãy kiểm tra URL triển khai và quyền truy cập.');
+        }
+        if (!response.ok || !result.ok) {
+          throw new Error(result.error || 'Yêu cầu không thành công.');
+        }
+        return result;
+      }
+
+      async function loadConfig() {
+        if (SCRIPT_URL === 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE') return false;
+        try {
+          const url = new URL(SCRIPT_URL);
+          url.searchParams.set('action', 'config');
+          const response = await fetch(url);
+          const result = await response.json();
+          if (!response.ok || !result.ok) throw new Error(result.error || 'Không thể đọc cấu hình.');
+          renderConfig(result.config || {});
+          commentResponses = Array.isArray(result.publicWishes)
+            ? result.publicWishes
+            : commentResponses;
+          renderCommentFeed(commentResponses);
+          return true;
+        } catch (error) {
+          setStatus(rsvpStatus, error.message || 'Chưa tải được thông tin tiệc. Bạn vẫn có thể gửi hồi đáp khi kết nối được khôi phục.', true);
+          return false;
+        }
+      }
+
+      rsvpForm.addEventListener('change', (event) => {
+        if (event.target.name !== 'status') return;
+        const attending = rsvpForm.elements.status.value === 'attending';
+        const guests = $('#guest-count');
+        guests.disabled = !attending;
+        guests.min = attending ? '1' : '0';
+        if (!attending) guests.value = '0';
+        else if (Number(guests.value) < 1) guests.value = '1';
+      });
+      wishInput.addEventListener('input', () => {
+        wishCounter.textContent = `${wishInput.value.length}/1000`;
+      });
+      $('#guest-name').addEventListener('input', (event) => {
+        currentVisitorName = String(event.target.value || '').trim();
+        updatePersonalizedInvitation();
+      });
+
+      rsvpForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!rsvpForm.reportValidity()) return;
+        const formData = new FormData(rsvpForm);
+        const status = String(formData.get('status'));
+        const payload = {
+          action: 'rsvp',
+          name: String(formData.get('name') || '').trim(),
+          status,
+          guests: status === 'attending' ? Number(formData.get('guests')) : 0,
+          wish: String(formData.get('wish') || '').trim(),
+          reason: String(formData.get('reason') || '').trim(),
+          visitorId
+        };
+        rsvpSubmit.disabled = true;
+        rsvpSubmit.classList.add('is-sending');
+        rsvpSubmit.classList.remove('is-success');
+        rsvpSubmit.textContent = 'Đang gửi…';
+        setStatus(rsvpStatus, 'Đang gửi hồi đáp của bạn…', false);
+        try {
+          const result = await postToScript(payload);
+          rsvpSubmit.classList.remove('is-sending');
+          rsvpSubmit.classList.add('is-success');
+          setStatus(rsvpStatus, result.message || 'Đã gửi hồi đáp thành công. Cảm ơn bạn!', false);
+          rsvpForm.reset();
+          wishCounter.textContent = '0/1000';
+          const freshComment = {
+            name: payload.name,
+            status: payload.status,
+            wish: payload.reason
+              ? 'Lý do: ' + payload.reason + (payload.wish ? '\nLời chúc: ' + payload.wish : '')
+              : payload.wish
+          };
+          commentResponses = [freshComment, ...commentResponses].slice(0, 6);
+          renderCommentFeed(commentResponses);
+          const firstComment = $('#rsvp-comment-feed')?.querySelector('.rsvp-comment-card');
+          if (firstComment) firstComment.classList.add('is-fresh');
+          const commentFeed = $('#rsvp-comment-feed');
+          if (commentFeed) {
+            commentFeed.scrollTo({
+              top: commentFeed.scrollHeight,
+              behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+            });
+          }
+          $('#guest-count').disabled = false;
+        } catch (error) {
+          rsvpSubmit.classList.remove('is-sending');
+          setStatus(rsvpStatus, error.message || 'Không thể gửi hồi đáp. Vui lòng thử lại.', true);
+        } finally {
+          rsvpSubmit.disabled = false;
+          rsvpSubmit.textContent = 'Gửi hồi đáp';
+          rsvpSubmit.classList.remove('is-sending');
+          window.setTimeout(() => rsvpSubmit.classList.remove('is-success'), 1400);
+        }
+      });
+
+      function renderCommentFeed(responses) {
+        const feed = $('#rsvp-comment-feed');
+        if (!feed) return;
+        feed.replaceChildren();
+        const comments = (responses || [])
+          .filter((response) => response.status !== 'visited')
+          .filter((response) => String(response.wish || '').trim())
+          .slice(0, 6);
+        comments.forEach((response) => {
+          let wish = String(response.wish || '').trim();
+          let reason = String(response.reason || '').trim();
+          if (wish.startsWith('Lý do:')) {
+            const parts = wish.split('\nLời chúc:');
+            reason = parts[0].replace(/^Lý do:\s*/, '').trim();
+            wish = parts[1] ? parts[1].trim() : '';
+          }
+          if (!wish && !reason) return;
+          const card = document.createElement('article');
+          card.className = 'rsvp-comment-card';
+          const meta = document.createElement('div');
+          meta.className = 'rsvp-comment-meta';
+          const statusLabels = { attending: 'Tham gia', declined: 'Không tham gia' };
+          meta.textContent = `${response.name || 'Khách'} · ${statusLabels[response.status] || 'Chưa xác định'}`;
+          card.append(meta);
+          if (reason) {
+            const reasonText = document.createElement('span');
+            reasonText.className = 'rsvp-comment-reason';
+            reasonText.textContent = `Lý do: ${reason}`;
+            card.append(reasonText);
+          }
+          if (wish) {
+            const wishText = document.createElement('p');
+            wishText.textContent = wish;
+            card.append(wishText);
+          }
+          feed.append(card);
+        });
+        if (!feed.children.length) {
+          const empty = document.createElement('p');
+          empty.className = 'form-note';
+          empty.textContent = 'Chưa có lời chúc nào.';
+          feed.append(empty);
+        }
+      }
+
+      function renderResponses(responses) {
+        commentResponses = Array.isArray(responses) ? responses : [];
+        renderCommentFeed(commentResponses);
+        responseList.replaceChildren();
+        if (!responses || responses.length === 0) {
+          const empty = document.createElement('li');
+          empty.className = 'admin-help';
+          empty.textContent = 'Chưa có lượt mở hoặc phản hồi nào.';
+          responseList.append(empty);
+          return;
+        }
+        responses.forEach((response) => {
+          const item = document.createElement('li');
+          item.className = 'response-item';
+          const meta = document.createElement('div');
+          meta.className = 'response-meta';
+          const statusLabels = {
+            visited: 'Đã mở link',
+            attending: 'Tham gia',
+            declined: 'Không tham gia'
+          };
+          const status = statusLabels[response.status] || response.status || 'Chưa xác định';
+          const name = response.name || 'Khách xem nhanh';
+          const timestamp = response.timestamp ? new Date(response.timestamp).toLocaleString('vi-VN') : '';
+          const guestSummary = response.status === 'visited' ? '' : ` · ${response.guests} khách`;
+          meta.textContent = `${name} · ${status}${guestSummary}${timestamp ? ` · ${timestamp}` : ''}`;
+          item.append(meta);
+          if (response.wish) {
+            const wish = document.createElement('p');
+            wish.textContent = response.wish;
+            item.append(wish);
+          }
+          responseList.append(item);
+        });
+      }
+
+      function renderStats(stats) {
+        statVisits.textContent = String(Number(stats && stats.visits) || 0);
+        statAttending.textContent = String(Number(stats && stats.attending) || 0);
+        statDeclined.textContent = String(Number(stats && stats.declined) || 0);
+        statGuests.textContent = String(Number(stats && stats.totalGuests) || 0);
+        statPending.textContent = String(Number(stats && stats.pending) || 0);
+        statWishes.textContent = String(Number(stats && stats.wishCount) || 0);
+        const visits = Number(stats && stats.visits) || 0;
+        const attending = Number(stats && stats.attending) || 0;
+        const declined = Number(stats && stats.declined) || 0;
+        const pending = Number(stats && stats.pending) || 0;
+        const responseRate = Number(stats && stats.responseRate) || 0;
+        adminStatsSummary.textContent = visits === 0
+          ? 'Chưa có lượt xem nào được ghi nhận.'
+          : `${attending} người tham gia, ${declined} người bận, ${pending} khách chưa phản hồi (${responseRate}% đã phản hồi).`;
+      }
+
+      welcomeForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (!welcomeForm.reportValidity()) return;
+        openInvitation(welcomeName.value);
+      });
+      quickView.addEventListener('click', () => openInvitation(''));
+
+      const timeZoneField = configForm.elements.namedItem('eventTimeZone');
+      timeZoneField.addEventListener('input', () => timeZoneField.setCustomValidity(''));
+      function previewAppearance() {
+        const appearance = applyAppearance(themeField.value, layoutField.value);
+        themeField.value = appearance.theme;
+        layoutField.value = appearance.layout;
+        updateAppearancePreviewSelection(appearance.theme, appearance.layout);
+      }
+
+      function startLayoutPreview() {
+        previewAppearance();
+        closeCustomPicker($('#theme-picker-popover'), $('#theme-picker-trigger'));
+        closeCustomPicker($('#layout-picker-popover'), $('#layout-picker-trigger'));
+        previewAdminPin = adminPin;
+        const [themeName] = THEME_PREVIEW_INFO[themeField.value];
+        const [layoutName] = LAYOUT_PREVIEW_INFO[layoutField.value];
+        previewModeSummary.textContent = `${themeName} + ${layoutName}`;
+        previewModeBar.hidden = false;
+        document.body.classList.add('layout-preview-active');
+        setStatus(layoutPreviewStatus, `Đang xem trước: ${themeName} + ${layoutName}`, false);
+        if (adminDialog.open) adminDialog.close();
+        document.querySelector('#top').scrollIntoView({
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+          block: 'start'
+        });
+      }
+
+      async function savePreviewAppearance() {
+        if (!previewAdminPin) {
+          previewModeSummary.textContent = 'Cần đăng nhập lại Admin để lưu Config.';
+          openAdmin();
+          return;
+        }
+        previewSave.disabled = true;
+        previewSave.textContent = 'Đang lưu…';
+        try {
+          const formData = new FormData(configForm);
+          const updates = {};
+          Object.keys(defaults).forEach((key) => {
+            updates[key] = String(formData.get(key) || '').trim();
+          });
+          const result = await postToScript({ action: 'update_config', adminPin: previewAdminPin, config: updates });
+          renderConfig(updates);
+          previewModeSummary.textContent = `${result.message || 'Đã lưu'} — ${THEME_PREVIEW_INFO[themeField.value][0]} + ${LAYOUT_PREVIEW_INFO[layoutField.value][0]}`;
+          setStatus(layoutPreviewStatus, 'Đã lưu cấu hình xem trước.', false);
+        } catch (error) {
+          previewModeSummary.textContent = error.message || 'Không thể lưu cấu hình xem trước.';
+        } finally {
+          previewSave.disabled = false;
+          previewSave.textContent = 'Lưu vào Config';
+        }
+      }
+      themeField.addEventListener('change', previewAppearance);
+      layoutField.addEventListener('change', previewAppearance);
+      labelTextField.addEventListener('input', () => {
+        applyTopbarLabel(labelTextField.value, labelStyleField.value);
+        labelPreviewGrid.querySelectorAll('.label-preview-option span').forEach((text) => {
+          text.textContent = (labelTextField.value || defaults.labelText).toUpperCase();
+        });
+      });
+      loginForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!loginForm.reportValidity()) return;
+        adminPin = String(new FormData(loginForm).get('pin') || '');
+        loginSubmit.disabled = true;
+        setStatus(loginStatus, 'Đang xác thực…', false);
+        try {
+          const result = await postToScript({ action: 'get_admin_data', adminPin });
+          fillConfigForm(result.config || {});
+          renderConfig(result.config || {});
+          renderResponses(result.responses || []);
+          renderStats(result.stats || {});
+          adminLogin.hidden = true;
+          adminEditor.hidden = false;
+          setStatus(loginStatus, '', false);
+        } catch (error) {
+          adminPin = '';
+          setStatus(loginStatus, error.message || 'Không thể đăng nhập Admin.', true);
+        } finally {
+          loginSubmit.disabled = false;
+        }
+      });
+
+      configForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        timeZoneField.setCustomValidity('');
+        if (!isValidTimeZone(timeZoneField.value.trim())) {
+          timeZoneField.setCustomValidity('Hãy nhập mã múi giờ IANA hợp lệ, ví dụ Asia/Ho_Chi_Minh.');
+        }
+        if (!configForm.reportValidity()) return;
+        const formData = new FormData(configForm);
+        const updates = {};
+        Object.keys(defaults).forEach((key) => { updates[key] = String(formData.get(key) || '').trim(); });
+        configSubmit.disabled = true;
+        setStatus(configStatus, 'Đang lưu thông tin…', false);
+        try {
+          const result = await postToScript({ action: 'update_config', adminPin, config: updates });
+          renderConfig(updates);
+          setStatus(configStatus, result.message || 'Đã lưu thông tin thiệp.', false);
+        } catch (error) {
+          setStatus(configStatus, error.message || 'Không thể lưu cấu hình.', true);
+        } finally {
+          configSubmit.disabled = false;
+        }
+      });
+
+      function openAdmin() {
+        adminLogin.hidden = false;
+        adminEditor.hidden = true;
+        loginForm.reset();
+        configForm.reset();
+        setStatus(loginStatus, '', false);
+        setStatus(configStatus, '', false);
+        setStatus(resetStatus, '', false);
+        adminDialog.showModal();
+      }
+
+      openResetConfirm.addEventListener('click', () => {
+        resetConfirmForm.reset();
+        setStatus(resetConfirmStatus, '', false);
+        setStatus(resetStatus, '', false);
+        resetConfirmDialog.showModal();
+      });
+      resetCancel.addEventListener('click', () => resetConfirmDialog.close());
+
+      resetConfirmForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (resetConfirmText.value.trim() !== 'BAN GIAO') {
+          setStatus(resetConfirmStatus, 'Cụm từ chưa khớp. Hãy nhập chính xác BAN GIAO để tiếp tục.', true);
+          resetConfirmText.focus();
+          return;
+        }
+
+        resetConfirmSubmit.disabled = true;
+        resetCancel.disabled = true;
+        openResetConfirm.disabled = true;
+        setStatus(resetConfirmStatus, 'Đang xóa RSVP và khôi phục cấu hình…', false);
+        setStatus(resetStatus, 'Đang reset dữ liệu bàn giao…', false);
+        let closeDialogOnFinish = false;
+        try {
+          const result = await postToScript({ action: 'reset_data', adminPin });
+          const resetConfig = result.config || defaults;
+          renderConfig(resetConfig);
+          fillConfigForm(resetConfig);
+          renderResponses([]);
+          renderStats({ visits: 0, attending: 0, declined: 0 });
+          setStatus(configStatus, '', false);
+
+          const configReloaded = await loadConfig();
+          if (configReloaded) setStatus(rsvpStatus, '', false);
+          setStatus(
+            resetStatus,
+            configReloaded
+              ? `${result.message || 'Đã reset dữ liệu bàn giao.'} Cấu hình mới đã được tải lại.`
+              : `${result.message || 'Đã reset dữ liệu bàn giao.'} Đã áp dụng cấu hình mặc định từ máy chủ nhưng không tải lại được cấu hình; hãy kiểm tra kết nối.`,
+            !configReloaded
+          );
+          closeDialogOnFinish = true;
+        } catch (error) {
+          const errorMessage = error.message === 'Hành động không được hỗ trợ.'
+            ? 'Apps Script đang chạy chưa hỗ trợ reset_data. Hãy cập nhật bản Web App: Triển khai → Quản lý bản triển khai → Chỉnh sửa → Phiên bản mới → Triển khai, rồi tải lại trang.'
+            : error.message || 'Không thể reset dữ liệu. Vui lòng thử lại.';
+          setStatus(resetConfirmStatus, errorMessage, true);
+          setStatus(resetStatus, `Reset dữ liệu không thành công: ${errorMessage}`, true);
+        } finally {
+          resetConfirmSubmit.disabled = false;
+          resetCancel.disabled = false;
+          openResetConfirm.disabled = false;
+          if (closeDialogOnFinish && resetConfirmDialog.open) resetConfirmDialog.close();
+        }
+      });
+
+      $('#open-admin').addEventListener('click', openAdmin);
+      $('#open-admin-footer').addEventListener('click', openAdmin);
+      layoutPreviewButton.addEventListener('click', startLayoutPreview);
+      previewSave.addEventListener('click', savePreviewAppearance);
+      previewReturnAdmin.addEventListener('click', () => {
+        previewModeBar.hidden = true;
+        document.body.classList.remove('layout-preview-active');
+        setStatus(layoutPreviewStatus, 'Đã quay lại form Admin.', false);
+        openAdmin();
+      });
+      musicUpload.addEventListener('click', () => musicFile.click());
+      musicFile.addEventListener('change', async () => {
+        const file = musicFile.files && musicFile.files[0];
+        if (!file) return;
+        musicUpload.disabled = true;
+        setStatus(musicUploadStatus, `Đang tải nhạc: ${file.name}`, false);
+        try {
+          const result = await uploadMusicFile(file);
+          if (!result.url) throw new Error('Máy chủ không trả về URL nhạc.');
+          $('#config-music').value = result.url;
+          musicUploadName.textContent = file.name;
+          musicUploadPreview.hidden = false;
+          musicUploadAudio.src = result.url;
+          musicUploadAudio.load();
+          setStatus(musicUploadStatus, result.message || 'Đã tải nhạc nền lên.', false);
+        } catch (error) {
+          setStatus(musicUploadStatus, error.message || 'Không thể tải nhạc nền.', true);
+        } finally {
+          musicUpload.disabled = false;
+          musicFile.value = '';
+        }
+      });
+      heroImageUpload.addEventListener('click', () => heroImageFile.click());
+      galleryImageUpload.addEventListener('click', () => galleryImageFiles.click());
+      heroImageFile.addEventListener('change', async () => {
+        const file = heroImageFile.files && heroImageFile.files[0];
+        if (!file) return;
+        heroImageUpload.disabled = true;
+        setStatus(heroImageStatus, 'Đang nén và tải ảnh chủ tiệc…', false);
+        try {
+          const result = await uploadCompressedImage(file, 1600);
+          if (!result.url) throw new Error('Máy chủ không trả về URL ảnh.');
+          $('#config-hero-image').value = result.url;
+          renderAdminImagePreviews();
+          setStatus(heroImageStatus, result.message || 'Đã tải ảnh chủ tiệc lên.', false);
+        } catch (error) {
+          setStatus(heroImageStatus, error.message || 'Không thể tải ảnh chủ tiệc.', true);
+        } finally {
+          heroImageUpload.disabled = false;
+          heroImageFile.value = '';
+        }
+      });
+      galleryImageFiles.addEventListener('change', async () => {
+        const files = [...(galleryImageFiles.files || [])];
+        if (files.length === 0) return;
+        galleryImageUpload.disabled = true;
+        setStatus(galleryImageStatus, `Đang nén và tải ${files.length} ảnh kỷ niệm…`, false);
+        const uploadedUrls = [];
+        try {
+          for (let index = 0; index < files.length; index += 1) {
+            const file = files[index];
+            setStatus(galleryImageStatus, `Đang tải ảnh ${index + 1}/${files.length}: ${file.name}`, false);
+            const result = await uploadCompressedImage(file, 1200);
+            if (!result.url) throw new Error(`Không nhận được URL cho ${file.name}.`);
+            uploadedUrls.push(result.url);
+          }
+          const existingUrls = $('#config-gallery-images').value
+            .split(/[\n,]+/)
+            .map((value) => value.trim())
+            .filter(Boolean);
+          const merged = [...new Set(existingUrls.concat(uploadedUrls))].slice(0, 24);
+          $('#config-gallery-images').value = merged.join('\n');
+          renderAdminImagePreviews();
+          setStatus(galleryImageStatus, `Đã tải ${uploadedUrls.length} ảnh kỷ niệm lên.`, false);
+        } catch (error) {
+          setStatus(galleryImageStatus, error.message || 'Không thể tải ảnh kỷ niệm.', true);
+        } finally {
+          galleryImageUpload.disabled = false;
+          galleryImageFiles.value = '';
+        }
+      });
+      $('#config-hero-image').addEventListener('input', renderAdminImagePreviews);
+      $('#config-gallery-images').addEventListener('input', renderAdminImagePreviews);
+      $('#config-music').addEventListener('input', renderAdminMusicPreview);
+      $('#close-admin').addEventListener('click', () => adminDialog.close());
+      adminDialog.addEventListener('close', () => {
+        adminPin = '';
+        loginForm.reset();
+        if (!document.body.classList.contains('layout-preview-active')) {
+          configForm.reset();
+          const savedAppearance = applyAppearance(config.theme, config.layout);
+          themeField.value = savedAppearance.theme;
+          layoutField.value = savedAppearance.layout;
+          updateAppearancePreviewSelection(savedAppearance.theme, savedAppearance.layout);
+          applyTopbarLabel(config.labelText, config.labelStyle);
+          updateLabelPreviewSelection(config.labelStyle);
+        }
+        adminLogin.hidden = false;
+        adminEditor.hidden = true;
+      });
+
+      $('#music-toggle').addEventListener('click', async () => {
+        const button = $('#music-toggle');
+        if (audio.paused) {
+          try {
+            await audio.play();
+            button.textContent = 'Tắt nhạc';
+            button.setAttribute('aria-pressed', 'true');
+          } catch {
+            setStatus(rsvpStatus, 'Không thể phát nhạc. Kiểm tra liên kết âm thanh.', true);
+          }
+        } else {
+          audio.pause();
+          button.textContent = 'Phát nhạc';
+          button.setAttribute('aria-pressed', 'false');
+        }
+      });
+      audio.addEventListener('ended', () => {
+        $('#music-toggle').setAttribute('aria-pressed', 'false');
+        $('#music-toggle').textContent = 'Phát nhạc';
+      });
+
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        revealObserver = new IntersectionObserver((entries, currentObserver) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              currentObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+      }
+      observeReveals(document);
+
+      function celebrateCandles() {
+        document.querySelector('.candle-flame').classList.add('is-extinguished');
+        const button = $('#blow-candles');
+        button.disabled = true;
+        button.textContent = 'Đã thổi nến — chúc mừng!';
+        $('#cake-status').textContent = `Chúc mừng sinh nhật ${config.hostName.trim() || defaults.hostName}!`;
+
+        const confetti = $('#confetti-layer');
+        const paletteValue = getComputedStyle(document.documentElement).getPropertyValue('--confetti-theme');
+        const colors = paletteValue
+          ? paletteValue.split(',').map((value) => value.trim()).filter(Boolean)
+          : ['#d78c75', '#65704f', '#edb59a', '#e5c15b', '#8ba3a0'];
+        const fragments = Array.from({ length: 28 }, (_, index) => {
+          const bit = document.createElement('span');
+          const angle = (index / 28) * Math.PI * 2;
+          const distance = 80 + (index % 4) * 24;
+          bit.className = 'confetti-bit';
+          bit.style.setProperty('--x', `${Math.cos(angle) * distance}px`);
+          bit.style.setProperty('--y', `${Math.sin(angle) * distance - 30}px`);
+          bit.style.setProperty('--rotation', `${index * 47}deg`);
+          bit.style.backgroundColor = colors[index % colors.length];
+          return bit;
+        });
+        confetti.replaceChildren(...fragments);
+        confetti.classList.remove('is-celebrating');
+        requestAnimationFrame(() => confetti.classList.add('is-celebrating'));
+        window.setTimeout(() => {
+          confetti.classList.remove('is-celebrating');
+          confetti.replaceChildren();
+        }, 1400);
+      }
+
+      $('#blow-candles').addEventListener('click', celebrateCandles);
+      $('#mic-blow-candles').addEventListener('click', async (event) => {
+        const button = event.currentTarget;
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          setStatus($('#cake-status'), 'Thiết bị không hỗ trợ micro; hãy dùng nút Thổi nến.', true);
+          return;
+        }
+        button.disabled = true;
+        setStatus($('#cake-status'), 'Hãy thổi nhẹ vào micro trong vài giây…', false);
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+          const source = audioContext.createMediaStreamSource(stream);
+          const analyser = audioContext.createAnalyser();
+          analyser.fftSize = 256;
+          source.connect(analyser);
+          const samples = new Uint8Array(analyser.frequencyBinCount);
+          const started = performance.now();
+          let detected = false;
+          const detect = () => {
+            analyser.getByteTimeDomainData(samples);
+            let sum = 0;
+            for (const sample of samples) {
+              const normalized = (sample - 128) / 128;
+              sum += normalized * normalized;
+            }
+            const rms = Math.sqrt(sum / samples.length);
+            if (rms > 0.12) detected = true;
+            if (detected && rms < 0.12) {
+              stream.getTracks().forEach((track) => track.stop());
+              audioContext.close();
+              celebrateCandles();
+              button.textContent = 'Đã thổi bằng micro';
+              return;
+            }
+            if (performance.now() - started > 8000) {
+              stream.getTracks().forEach((track) => track.stop());
+              audioContext.close();
+              setStatus($('#cake-status'), 'Chưa nhận đủ âm thổi; bạn có thể dùng nút Thổi nến.', true);
+              button.disabled = false;
+              button.textContent = 'Thử thổi bằng micro';
+              return;
+            }
+            requestAnimationFrame(detect);
+          };
+          detect();
+        } catch {
+          setStatus($('#cake-status'), 'Không truy cập được micro; hãy dùng nút Thổi nến.', true);
+          button.disabled = false;
+        }
+      });
+
+      $('#motion-toggle').addEventListener('click', (event) => {
+        const paused = document.body.classList.toggle('motion-paused');
+        event.currentTarget.textContent = paused ? 'Tiếp tục chuyển động' : 'Tạm dừng chuyển động';
+      });
+
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const isOutsideDialog = (event) => {
+          const bounds = adminDialog.getBoundingClientRect();
+          return event.clientX < bounds.left || event.clientX > bounds.right ||
+            event.clientY < bounds.top || event.clientY > bounds.bottom;
+        };
+        let pressedOutside = false;
+        adminDialog.addEventListener('pointerdown', (event) => { pressedOutside = isOutsideDialog(event); });
+        adminDialog.addEventListener('pointerup', (event) => {
+          if (pressedOutside && isOutsideDialog(event)) adminDialog.close();
+        });
+      }
+
+      function initAmbientParticles() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const canvas = $('#ambient-particles');
+        const context = canvas.getContext('2d');
+        let particles = [];
+        let particlePalette = ['214,178,91'];
+        const readPalette = () => {
+          particlePalette = getComputedStyle(document.documentElement)
+            .getPropertyValue('--particles-theme')
+            .split(',')
+            .map((value) => value.trim())
+            .filter(Boolean);
+          if (particlePalette.length === 0) particlePalette = ['#d6b25b'];
+        };
+        const resize = () => {
+          readPalette();
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+          particles = Array.from({ length: Math.min(42, Math.floor(window.innerWidth / 24)) }, () => ({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: 0.6 + Math.random() * 1.6,
+            vy: 0.08 + Math.random() * 0.18,
+            vx: (Math.random() - 0.5) * 0.12,
+            alpha: 0.18 + Math.random() * 0.42,
+            color: particlePalette[Math.floor(Math.random() * particlePalette.length)]
+          }));
+        };
+        resize();
+        window.addEventListener('resize', resize);
+        const draw = () => {
+          context.clearRect(0, 0, canvas.width, canvas.height);
+          particles.forEach((particle) => {
+            particle.y -= particle.vy;
+            particle.x += particle.vx;
+            if (particle.y < -4) particle.y = canvas.height + 4;
+            if (particle.x < -4) particle.x = canvas.width + 4;
+            if (particle.x > canvas.width + 4) particle.x = -4;
+            context.beginPath();
+            context.fillStyle = particle.color;
+            context.globalAlpha = particle.alpha;
+            context.arc(particle.x, particle.y, particle.r, 0, Math.PI * 2);
+            context.fill();
+          });
+          context.globalAlpha = 1;
+          requestAnimationFrame(draw);
+        };
+        draw();
+      }
+
+      function initPremiumInteractions() {
+        const heroVisual = document.querySelector('.hero-visual');
+        if (heroVisual && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          heroVisual.addEventListener('pointermove', (event) => {
+            const rect = heroVisual.getBoundingClientRect();
+            const x = (event.clientX - rect.left) / rect.width - 0.5;
+            const y = (event.clientY - rect.top) / rect.height - 0.5;
+            const image = heroVisual.querySelector('.hero-image');
+            if (image) image.style.transform = `perspective(700px) rotateY(${x * 7}deg) rotateX(${y * -7}deg) translateY(-4px)`;
+          });
+          heroVisual.addEventListener('pointerleave', () => {
+            const image = heroVisual.querySelector('.hero-image');
+            if (image) image.style.transform = '';
+          });
+        }
+        const invitationCard = document.querySelector('.invitation-card');
+        if (invitationCard && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          invitationCard.addEventListener('pointermove', (event) => {
+            const rect = invitationCard.getBoundingClientRect();
+            const x = ((event.clientX - rect.left) / rect.width * 100).toFixed(1) + '%';
+            const y = ((event.clientY - rect.top) / rect.height * 100).toFixed(1) + '%';
+            invitationCard.style.setProperty('--spot-x', x);
+            invitationCard.style.setProperty('--spot-y', y);
+          });
+          invitationCard.addEventListener('pointerleave', () => {
+            invitationCard.style.setProperty('--spot-x', '50%');
+            invitationCard.style.setProperty('--spot-y', '50%');
+          });
+        }
+
+        document.addEventListener('pointerdown', (event) => {
+          const button = event.target.closest('.primary-button, .btn-gold, .outline-button');
+          if (!button) return;
+          const rect = button.getBoundingClientRect();
+          const ripple = document.createElement('span');
+          const size = Math.max(rect.width, rect.height);
+          ripple.className = 'ripple';
+          ripple.style.width = ripple.style.height = `${size}px`;
+          ripple.style.left = `${event.clientX - rect.left - size / 2}px`;
+          ripple.style.top = `${event.clientY - rect.top - size / 2}px`;
+          button.append(ripple);
+          window.setTimeout(() => ripple.remove(), 600);
+        });
+
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.querySelectorAll('.primary-button, .btn-gold, .outline-button').forEach((button) => {
+            button.addEventListener('pointermove', (event) => {
+              const rect = button.getBoundingClientRect();
+              const x = (event.clientX - rect.left - rect.width / 2) * 0.05;
+              const y = (event.clientY - rect.top - rect.height / 2) * 0.05;
+              button.style.transform = `translate(${x}px, ${y}px)`;
+            });
+            button.addEventListener('pointerleave', () => { button.style.transform = ''; });
+          });
+        }
+      }
+
+      function initLayoutMotion() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        let frame = 0;
+        const update = () => {
+          frame = 0;
+          const layout = document.documentElement.dataset.layout;
+          if (layout === 'split-screen' || layout === 'split-showcase') {
+            const top = document.querySelector('#top');
+            const visual = top?.querySelector('.hero-visual');
+            if (visual) {
+              const rect = top.getBoundingClientRect();
+              const progress = Math.max(-0.5, Math.min(0.5, -rect.top / Math.max(rect.height, 1)));
+              visual.style.transform = `translateY(${progress * 18}px)`;
+            }
+          }
+          if (layout === 'story-timeline' || layout === 'timeline-stepper') {
+            const grid = document.querySelector('[aria-labelledby="details-title"] .event-grid');
+            if (grid) {
+              const rect = grid.getBoundingClientRect();
+              const progress = Math.max(0, Math.min(100, (window.innerHeight - rect.top) / Math.max(rect.height + window.innerHeight * 0.15, 1) * 100));
+              grid.style.setProperty('--timeline-progress', `${progress}%`);
+            }
+          }
+        };
+        window.addEventListener('scroll', () => {
+          if (!frame) frame = requestAnimationFrame(update);
+        }, { passive: true });
+        update();
+      }
+
+      initAmbientParticles();
+      initPremiumInteractions();
+      initLayoutMotion();
+      buildLabelPreview();
+      updateLabelPreviewSelection(defaults.labelStyle);
+      buildAppearancePreviews();
+      updateAppearancePreviewSelection(defaults.theme, defaults.layout);
+      document.addEventListener('pointerdown', (event) => {
+        if (!event.target.closest('.custom-picker-field')) {
+          closeCustomPicker($('#theme-picker-popover'), $('#theme-picker-trigger'));
+          closeCustomPicker($('#layout-picker-popover'), $('#layout-picker-trigger'));
+        }
+      });
+      renderConfig(defaults);
+      window.setInterval(updateClock, 1000);
+      loadConfig();
+      welcomeDialog.showModal();
+    })();
+  </script>
+</body>
+</html>
