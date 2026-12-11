@@ -38,6 +38,39 @@ Xây dựng website thiệp mời sinh nhật tĩnh, responsive, đọc cấu h�
 | B25 | Chia sẻ lời chúc công khai an toàn và chống vỡ khung | doGet trả publicWishes gồm timestamp/name/status/wish/reason, không Visitor ID; trang tải công khai, fallback offline và overflow-wrap cho chuỗi dài | Đã xong |
 | B26 | Giới hạn chiều cao và cuộn khung lời chúc | Khung lời chúc 340px desktop/260px mobile, thanh cuộn tinh tế và thẻ mới cuộn vào tầm nhìn sau gửi | Đã xong |
 | B27 | Sửa đồng bộ cấu hình địa điểm và bản đồ | Đọc tương thích `venue`/`location`, `mapUrl`/`map_url`; hiển thị đúng địa chỉ, tạo liên kết Google Maps an toàn từ URL, tọa độ hoặc địa chỉ; Admin nạp/lưu đúng dữ liệu và kiểm tra responsive | Đã xong |
+| B28 | Sửa lỗi bộ đếm ngược báo ngày/giờ không hợp lệ và rà soát toàn diện nút/thông tin trang & Admin | Bộ đếm parse an toàn nhiều định dạng theo múi giờ cấu hình, không báo lỗi giả; rà soát mở thiệp/hiệu ứng/tạm dừng, thẻ thông tin, RSVP/feed, Admin/PIN/stats/theme/layout/save, cú pháp responsive 375px/1440px và reduced-motion | Đã xong |
+| B29 | Sửa xem trước nhạc nền và ảnh Google Drive | Nhận diện YouTube để báo rõ không hỗ trợ thẻ audio; nhạc trực tiếp mp3/m4a/ogg xem trước được; chuẩn hóa link Drive hình ảnh, fallback tải thay thế, ẩn ảnh lỗi; kiểm tra preview Admin và Album kỷ niệm ở 375px/1440px | Đã xong |
+| B30 | Hỗ trợ phát nhạc nền YouTube và file âm thanh trực tiếp | Trích videoId an toàn cho watch, youtu.be và shorts; dùng YouTube IFrame API cho nút bật/tắt, giữ `<audio>` cho mp3/m4a/ogg, hiển thị preview rõ ràng trong Admin và không tràn ở 375px/1440px | Đã xong |
+| B31 | Mở rộng ảnh chủ tiệc và Album kỷ niệm | Cho phép hero tối đa 5 ảnh + 4 hiệu ứng chuyển đổi, giữ tương thích URL cũ; gallery tối đa 100 ảnh dạng grid lazy và Lightbox có đếm, điều hướng, phím mũi tên/Esc, vuốt; responsive 375px/1440px | Đã xong |
+| B32 | Tự động phát và điều khiển nhạc nền | Khi tải cấu hình có nhạc, thử autoplay; nếu bị chặn thì phát ở tương tác đầu tiên; bấm Tắt đánh dấu thủ công, không tự bật lại; Bật phát ngay; hỗ trợ `<audio>` và YouTube YT.Player, an toàn khi đổi link/ẩn tab | Đã xong |
+| B33 | Tải nhiều ảnh theo hạn mức và căn khung | Hero/gallery chọn nhiều ảnh, hiển thị số lượng và slot còn lại, khóa tải thêm khi đầy; chỉ thay thế/xóa; bộ căn khung zoom/pan bằng Canvas trước khi upload; responsive 375px/1440px và reduced-motion | Đã xong |
+| B34 | Làm gọn giao diện quản lý ảnh trong Admin | Đưa chọn/tải/thay/sửa/xóa lên thanh công cụ phía trên, thu gọn link thô, sửa nút bị cắt; chỉ Hero dùng crop zoom/pan, Gallery giữ ảnh đầy đủ không ép crop | Đã xong |
+| B35 | Chuẩn hóa giờ 24h và tách luồng nút Sửa ảnh | Format Thời gian/đếm ngược dùng HH:mm h23; Sửa khung Hero mở crop ảnh đang chọn không mở file picker; Sửa Gallery mở hộp chỉnh sửa URL/ảnh đang chọn không mở file picker; kiểm tra 375px/1440px | Đã xong |
+| B36 | Sửa bộ chọn ngày giờ và tương tác Admin ảnh | Thay datetime-local bằng ngày + giờ/phút 24h (00–23, 00–59), đồng bộ eventDateTime; sửa Sửa khung Hero không chặn click; thu gọn modal Gallery và cố định nút Lưu | Đã xong |
+| B37 | Kiểm tra triệt để nút Sửa khung Hero | Fallback về ảnh đầu tiên nếu chưa chọn, giữ nút hoạt động ở 5/5, chống chặn sự kiện, mở/crop/pan/zoom và lưu đúng vị trí ảnh đang chọn; test thực tế 375px/1440px | Đã xong |
+| B38 | Sửa Sửa khung khi ảnh Drive/CORS trên Live Preview | Nút Hero không bị chặn bởi CORS; thử URL Drive chuẩn hóa/lh3/fallback, mở crop trực tiếp để xem/zoom/pan và thông báo rõ khi link không thể crop/upload | Đã xong |
+| B39 | Bộ sưu tập mẫu bánh sinh nhật | Thêm 9 mẫu bánh SVG, thanh chọn cuộn ngang trên trang, giữ logic thổi nến/confetti/micro; Admin lưu và tải mặc định qua `cake_style` | Đã xong |
+| B40 | Chuyển mẫu bánh/số tầng về Admin và thêm Đốt nến | Ẩn picker bánh trên trang khách, Admin chọn mẫu+tầng, render số tầng 1–4; sau thổi tắt hiển thị Đốt nến để thắp lại và thổi tiếp | Đã xong |
+| B41 | Thêm mã QR cho thiệp mời | Admin bật/tắt QR, nhập tiêu đề/ghi chú/nội dung hoặc ảnh QR; trang hiển thị card gọn và nút phóng to quét; responsive 375px/1440px và reduced-motion | Đã xong |
+| B42 | QR động đồng bộ tên và lời chúc | Tạo QR realtime từ tên/lời chúc, đọc/sync params guest/sender/wish khi mở link, bổ sung payload senderName/senderWish gửi Sheet; test 375px/1440px | Đã xong |
+| B43 | Xác nhận chuyển khoản bằng mã tham chiếu | Sinh mã TN/..., backend Transactions lưu pending/success/failed và webhook/doGet/doPost đối chiếu, trang tự poll hiển thị Đã nhận quà | Đã xong |
+| B44 | Ghép tên/lời chúc vào ảnh QR chủ tiệc | Admin tải ảnh QR, ghép tên/lời chúc cập nhật realtime ngoài vùng QR, xem/trên tải composite, tránh làm hỏng mã; đồng bộ Sheet | Đã xong |
+| B45 | Hiển thị QR trong khung Quà mừng | Đồng bộ khóa qrEnabled/qrImageUrl/qrContent, render QR trong card mã tham chiếu kèm tên/lời chúc/mã TN, tự cập nhật và không tràn 375px/1440px | Đã xong |
+| B46 | Sửa lặp khung QR quà mừng | Gộp fallback QR thành một canvas duy nhất, loại img rỗng/alt lỗi, ẩn wrap khi tải thất bại/CORS, giữ mã tham chiếu và sao chép | Đã xong |
+| B47 | Kiểm tra QR không hiển thị khi gửi quà | Rà config qrEnabled/qrDynamic/qrImageUrl, trạng thái QR gift sau tạo mã, CORS/load và fallback; test Live Preview 375px/1440px | Đã xong |
+| B48 | Khôi phục QR quà bằng fallback ảnh trực tiếp | Giữ canvas composite khi tải được; fallback về một `<img>` duy nhất khi CORS/canvas lỗi, ẩn nó khi load thất bại và không hiện alt rỗng | Đã xong |
+| B49 | Sửa khung QR lỗi và mã hóa dữ liệu quà | Ẩn QR section trùng phía trên gift, tạo QR gift từ URL params sender/wish/ref, mở link tự điền tên/lời chúc/mã, chỉ giữ một QR trong card quà | Đã xong |
+| B50 | Sửa đúng nguồn mã QR quà mừng | Ưu tiên qrImageUrl/qr_image/qrSource do chủ tiệc tải/paste; chỉ sinh QR tự động khi nguồn chủ tiệc lỗi; đồng bộ alias Admin/Config/Code.gs | Đã xong |
+| B51 | Chỉ hiển thị ảnh QR trong thẻ quà | Giữ duy nhất khung QR ảnh; ẩn label/mã tham chiếu/trạng thái/nút sao chép; canvas chỉ vẽ mã QR không ghép tên/lời chúc/mã | Đã xong |
+| B52 | Sửa trùng khung và hiển thị thông tin quà | Chống img/canvas cùng hiện bằng `[hidden] !important`; giữ một QR duy nhất, hiển thị tên người gửi/lời chúc/mã tham chiếu ngoài khung | Đã xong |
+| B53 | QR quà mã hóa sender/wish/ref | Dựng URL QR bằng sender/wish/ref UTF-8, mở link tự điền tên/lời chúc/mã; payload RSVP gửi thêm ref/senderWish/senderName | Đã xong |
+| B54 | Chỉ dùng mã QR chủ tiệc cho quà mừng | Không sinh QR thay thế; ảnh chủ tiệc tải lên hoặc link chủ tiệc dán vào được ưu tiên; link text nối sender/wish/ref và text hiển thị ngoài QR | Đã xong |
+| B55 | Nhận diện tên/lời chúc qua ref và dữ liệu QR | Nhận sender/wish/ref, tra cứu Transactions theo ref, điền tên/lời chúc/mã, giữ nguyên QR thanh toán và gửi senderRef về Backend | Đã xong |
+| B56 | Tra cứu ref từ localStorage và Apps Script | Lưu record {ref,sender,wish,amount,timestamp} khi tạo mã, tra cứu local trước rồi fallback transaction_status/doGet, điền tên/lời chúc; giữ QR chủ tiệc | Đã xong |
+| B57 | Tách QR chuyển khoản khỏi quà tặng | Đưa QR optional lên trước RSVP, bỏ mã/ref/QR khỏi gift, form quà gọn chỉ tên/lời chúc/số tiền và lưu action gift trong Responses | Đã xong |
+| B58 | Xóa quà mừng và đặt QR trên nút RSVP | Gỡ toàn bộ gift DOM/render, đặt QR optional ngay trên nút Gửi hồi đáp trong khu RSVP, giữ mã QR nguồn chủ tiệc, theme/layout/reduced-motion responsive | Đã xong |
+| B59 | Tinh chỉnh độ rõ QR RSVP | Tăng kích thước/nền trắng/margin vùng QR trong RSVP, giữ nút Gửi riêng và không tràn 375px/1440px | Đã xong |
+| B60 | Số khách mặc định 0 và tên người đi cùng | Guest count value/min 0, hiện field đi cùng khi >0, lưu Companion trong Wish, reset về 0, responsive/reduced-motion | Đã xong |
 
 ## 3. Quy trình vòng lặp
 
@@ -199,3 +232,377 @@ B27 đã hoàn tất ở mã nguồn/mock:
 3. Admin và thẻ địa điểm hỗ trợ URL, tọa độ hoặc địa chỉ tìm kiếm; nếu chỉ có link thì thẻ vẫn hiển thị “Địa điểm trên bản đồ”, không kẹt ở placeholder.
 4. Kiểm thử mock ở 375px và 1440px không tràn ngang, xác nhận Admin nạp/lưu và không có lỗi JS.
 5. Việc tiếp theo: deploy `Code.gs`/`index.html` và xác nhận dữ liệu cùng thao tác mở Google Maps trên Web App/Sheet thật.
+
+B28 — việc tiếp theo:
+1. Deploy lại `index.html` đã sửa bộ đếm để thay phiên bản đang phục vụ hosting.
+2. Kiểm tra trên dữ liệu Sheet thật cả `2027-01-07T20:00`, `2027-01-07 20:00`, `07/01/2027 20:00` và ISO có `+07:00`/`Z`; xác nhận không xuất thông báo false alarm.
+3. Đăng nhập Admin bằng `ADMIN_PIN` thật, thử PIN sai/đúng, thống kê, sửa Config, preview theme/layout và lưu, rồi tải lại trang.
+4. Thử RSVP thật, cập nhật danh sách lời chúc công khai, mở bản đồ, thổi nến bằng nút/micro và tạm dừng chuyển động trên thiết bị thật.
+
+B28 đã hoàn tất ở mã nguồn/browser:
+1. Nguyên nhân false alarm là hàm parse chỉ nhận một mẫu `YYYY-MM-DDTHH:mm`; luồng hiển thị thời gian đã nhận dữ liệu nhưng countdown không dựng được target từ các dạng cấu hình khác và còn gọi mẫu nghiêm ngặt.
+2. Đã thay bằng parser hỗ trợ `YYYY-MM-DDTHH:mm`, `YYYY-MM-DD HH:mm`, `YYYY-MM-DD`, `DD/MM/YYYY`, ISO có hoặc không offset; chuyển giờ local qua múi giờ IANA bằng fallback tính offset nội bộ, không phụ thuộc mạng/polyfill. Định dạng ISO có offset vẫn giữ instant gốc.
+3. Đã rà các nút mở thiệp, hiệu ứng thổi nến/micro, tạm dừng chuyển động, thẻ thời gian/địa điểm/bản đồ/trang phục, RSVP/radio/số khách/lý do/lời chúc/đếm ký tự/gửi, feed công khai và khu Admin/PIN/stats/theme/layout/lưu. Không phát hiện lỗi logic hoặc handler mồ côi trong các luồng đã rà.
+4. Node parse inline script và `apps-script/Code.gs` thành công; browser cục bộ tải cấu hình thật và hiển thị đếm ngược bằng số, không còn `--` hoặc thông báo ngày/giờ không hợp lệ.
+5. Viewport browser: 375px có `scrollWidth 360`, không tràn; 1440px có `scrollWidth 1425` do thanh cuộn và không tràn nội dung. `prefers-reduced-motion: reduce` làm tắt nút Tạm dừng chuyển động và animation theo CSS.
+
+B29 đã hoàn tất ở mã nguồn/browser:
+1. Nguyên nhân nhạc YouTube bị gắn trực tiếp vào `<audio>` là chưa phân loại YouTube; người dùng chỉ thấy trạng thái `0:00 / 0:00`. Đã nhận diện `youtube.com`, `youtu.be` và youtube-nocookie, khóa nút phát công khai và báo rõ cần dùng link audio trực tiếp.
+2. Xem trước Admin giờ nhận link trực tiếp `.mp3`, `.m4a`, `.aac`, `.ogg`, `.wav`, `.flac`, `.opus`; link `.mp3` thử metadata/readyState thành công và không còn `0:00 / 0:00`.
+3. Link Google Drive được trích File ID từ dạng `/file/d/<ID>/` hoặc `?id=<ID>`, chuẩn hóa thành `lh3.googleusercontent.com/d/<ID>`; tự thử tiếp `drive.google.com/uc?export=view&id=<ID>` và `drive.usercontent.google.com/download?id=<ID>&export=view`.
+4. Khi ảnh đã thử hết fallback, thẻ `<img>` bị ẩn thay vì để icon ảnh vỡ; cả ảnh hero, Admin preview hero/gallery và Album kỷ niệm dùng cơ chế fallback này.
+5. Browser cục bộ kiểm tra YouTube và ảnh Drive tại 375px/1440px: không tràn ngang (`scrollWidth` 360/1425), không lỗi JS và preview nhạc trực tiếp tải metadata thành công.
+
+B29 — việc tiếp theo:
+1. Phát hành lại `index.html` có xử lý media mới lên hosting.
+2. Khi dùng ảnh Drive thật, bật chia sẻ “bất kỳ người có liên kết” hoặc phân quyền xem công khai; kiểm tra ảnh load trong môi trường ngoài máy chủ.
+3. Với nhạc YouTube, theo chính sách nhúng video cần tích hợp iframe/YouTube IFrame API hoặc dùng file âm thanh trực tiếp; trang hiện sẽ báo rõ thay vì hiển thị audio trống.
+4. Đăng nhập Admin và kiểm tra link Drive thật cho ảnh chủ tiệc, từng URL gallery và link audio `.mp3/.m4a/.ogg`; xác nhận ảnh không vỡ và feed bên ngoài vẫn không tràn.
+
+B30 đã hoàn tất ở mã nguồn/browser:
+1. Thêm trích xuất `videoId` YouTube cho `youtube.com/watch?v=`, `youtu.be/<id>`, `youtube.com/shorts/<id>`, đồng thời có kiểm tra embed/live và loại ký tự không hợp lệ.
+2. Dùng YouTube IFrame API khi cấu hình là YouTube; player công khai chạy trong khung 1px ẩn, nút `Phát nhạc/Tắt nhạc` gọi `playVideo/pauseVideo`, phát lại vòng lặp và báo lỗi nhúng rõ ràng.
+3. Giữ `<audio>` cho file trực tiếp mp3/m4a/aac/ogg/wav/flac/opus; link rỗng hoặc URL sai không làm hỏng nút, player hoặc layout.
+4. Admin hiển thị preview YouTube bằng IFrame khi link hợp lệ, trạng thái tải/sẵn sàng/lỗi rõ ràng; file trực tiếp vẫn dùng phần nghe thử `<audio>`.
+5. Node kiểm tra cú pháp inline JS thành công. Browser tại 375px có `scrollWidth 360`, tại 1440px `scrollWidth 1425`; YouTube IFrame khởi tạo, nút công khai ở trạng thái Phát nhạc, file `.mp3` đạt `readyState=4`, reduced-motion giữ giao diện không animation.
+
+B30 — việc tiếp theo:
+1. Phát hành lại `index.html` có YouTube IFrame API; kiểm tra trên HTTPS vì một số chính sách nhúng video chỉ cho phép môi trường được xác thực.
+2. Đăng nhập Admin bằng `ADMIN_PIN` thật, lưu từng dạng link YouTube watch/youtu.be/shorts và bấm tải lại trang để thử nút bật/tắt thật.
+3. Kiểm tra một video YouTube cho phép nhúng và có nội dung hợp lệ; video bị giới hạn quyền riêng tư, xóa hoặc không cho phép embed phải báo trạng thái lỗi thay vì treo nút.
+4. Thử file `.mp3/.m4a/.ogg` công khai trên hosting thật, xác nhận `<audio>` phát/dừng và không làm tràn ở 375px/1440px.
+
+B31 đã hoàn tất ở mã nguồn/browser:
+1. `hero_image` và `imageUrl` cũ được chuẩn hóa thành danh sách ảnh tối đa 5 URL; Admin hiển thị bộ đếm và cảnh báo khi vượt giới hạn; tải ảnh chủ tiệc sẽ thêm vào danh sách thay vì ghi đè.
+2. Thêm `heroEffect` fade/zoom/slide/flip và lưu vào Config; trang tự chuyển 2–5 ảnh theo chu kỳ khi không bật reduced-motion, còn 1 ảnh hiển thị tĩnh.
+3. `gallery_images` mở rộng tối đa 100 ảnh, preview Admin hiển thị đúng bộ đếm và cắt đầu 100 URL; grid công khai dùng lazy-load, khung 4:3, cuộn nội bộ giới hạn chiều cao để trang không kéo dài vô hạn.
+4. Lightbox mở ảnh bằng button, dùng `object-fit: contain`, hiển thị `X / Tổng`, nút Trước/Sau, phím mũi tên/Esc và vuốt trái/phải trên mobile.
+5. Node kiểm tra cú pháp `index.html` và `apps-script/Code.gs` thành công. Browser xác nhận Lightbox `1 / 9`, điều hướng sang `2 / 9`, đóng bằng Esc; 375px không tràn (`scrollWidth 360`), 1440px không tràn nội dung (`scrollWidth 1425`), reduced-motion làm animation hero là `none`.
+
+B31 — việc tiếp theo:
+1. Deploy phiên bản `index.html` và `apps-script/Code.gs`; xác nhận `heroEffect` và tối đa 5/100 URL được đọc/lưu trong Config thật.
+2. Đăng nhập Admin bằng `ADMIN_PIN`, nhập 5 hero URLs và 100 gallery URLs, kiểm tra tải thêm/cảnh báo vượt giới hạn cùng theme/layout/sổ dọc.
+3. Kiểm thử hero fade/zoom/slide/flip trên mobile và desktop thật; bật reduced-motion và xác nhận chỉ giữ ảnh tĩnh không chạy slideshow.
+4. Dùng 100 ảnh thật trong Album, thử lazy-load, Lightbox 1/100 đến 100/100, phím trái/phải/Esc và vuốt trên điện thoại không tràn.
+
+B32 đã hoàn tất ở mã nguồn/browser:
+1. Thêm trạng thái `musicManuallyMuted`, nguồn nhạc `audio/youtube/none`, cờ tương tác đầu tiên và trạng thái phát trước khi ẩn trang.
+2. Khi có nhạc, trang thử phát ngay sau khi player/audio sẵn sàng; nếu autoplay bị chặn, đăng ký pointerdown/keydown đầu tiên nhưng bỏ qua bấm trực tiếp nút nhạc để tránh xung đột.
+3. Nút Tắt nhạc đặt cờ thủ công và gọi `pauseVideo()` hoặc `audio.pause()`; cuộn/chuyển phần không tự phát lại. Nút Bật nhạc bỏ cờ và phát ngay bằng `playVideo()` hoặc `audio.play()`.
+4. Khi chuyển tab, player đang phát được tạm dừng và chỉ được tiếp tục khi tab trở lại nếu người nhận chưa chủ động tắt. Đổi Config hoặc tắt nhạc không để player cũ tự phát lại.
+5. Node kiểm tra cú pháp inline JS thành công. Browser mock YouTube xác nhận tự hiện Tắt nhạc sau tải, bấm Tắt giữ Phát nhạc sau cuộn, bấm Bật chuyển lại Tắt nhạc; 375px `scrollWidth 360`, 1440px `scrollWidth 1425`, không tràn.
+
+B32 — việc tiếp theo:
+1. Deploy `index.html` và thử bằng HTTPS trên thiết bị thật vì Safari/Chrome có thể yêu cầu tương tác dù API đã hỗ trợ fallback.
+2. Xác nhận với link YouTube watch/youtu.be/shorts và file `.mp3/.m4a/.ogg`: tải trang, tương tác đầu tiên, bấm Tắt/Bật, chuyển tab, reload và đổi link trong Admin.
+3. Kiểm tra người nhận chủ động tắt không bị autoplay lại sau cuộn, chuyển section, reload hoặc ẩn/hiện tab; không gọi lại nhạc khi link rỗng.
+
+B33 đã hoàn tất ở mã nguồn/browser:
+1. Nút tải Hero và Gallery hỗ trợ chọn nhiều file cùng lúc; Hero giới hạn 5, Gallery giới hạn 100; Admin hiển thị `Đã đăng / tối đa · Còn slot`.
+2. Khi đạt 5/5 hoặc 100/100, nút tải thêm bị vô hiệu hóa; preview từng ảnh có nút Thay/Xóa để thay thế vị trí hoặc mở lại slot.
+3. Thêm dialog căn khung Canvas với zoom/pan kéo chạm; tỷ lệ vùng lấy ảnh là 900×1100 cho Hero và 900×675 cho Gallery, trước upload ảnh được crop thành JPEG và gửi qua action upload_image hiện có.
+4. Apps Script đã kiểm giới hạn hero/gallery khi lưu Config; frontend cắt và chặn thêm vượt 5/100, upload gallery chỉ lấy số slot còn trống.
+5. Node kiểm tra cú pháp inline JS và Apps Script thành công. Browser tại 375px xác nhận 5/5, 100/100, hai nút tải bị khóa, 5+100 nút Thay/Xóa xuất hiện; 1440px không tràn (`scrollWidth 1425`) và reduced-motion làm animation hero là `none`.
+
+B33 — việc tiếp theo:
+1. Deploy `index.html` và `Code.gs`, đăng nhập Admin bằng `ADMIN_PIN` thật rồi chọn nhiều ảnh Hero/Gallery để kiểm upload, crop, thay thế và xóa trên Sheet/Drive thật.
+2. Thử ảnh PNG/WebP/GIF lớn/lệch khung; xác nhận crop zoom/pan giữ vùng mong muốn, output JPEG tải lên không vỡ và preview công khai hiển thị đúng.
+3. Tại 375px/1440px thử danh sách 5 Hero, 100 Gallery, mở crop, vuốt canvas và bấm Thay/Xóa; xác nhận không tràn, không gửi vượt giới hạn và reduced-motion tôn trọng.
+
+B34 đã hoàn tất ở mã nguồn/browser:
+1. Mỗi khu Hero/Gallery có thanh công cụ sticky phía trên preview: Chọn ảnh, Thay thế, Sửa, Xóa; ảnh preview có thể chọn bằng chuột hoặc bàn phím rồi điều khiển từ toolbar.
+2. Vùng nhập URL thô được bọc trong `<details>` thu gọn; mặc định không hiện textarea dài và Config vẫn lưu đồng bộ tên field `hero_image`/`gallery_images`.
+3. Bỏ nút Thay/Xóa nằm dưới từng ảnh để tránh bị cắt ở đầu danh sách; thay bằng hàng công cụ trên cùng, preview chỉ chọn ảnh và khóa overflow ngang.
+4. Chỉ Hero mở công cụ crop zoom/pan khi thay/sửa ảnh. Gallery tải/thay/sửa trực tiếp bằng ảnh gốc, không ép crop hoặc cắt khung trong hộp chọn.
+
+B34 — việc tiếp theo:
+1. Deploy `index.html`; mở Admin trên điện thoại 375px và desktop 1440px, chọn ảnh Hero/Gallery để kiểm thanh công cụ sticky, Thay/Sửa/Xóa và không cắt nút.
+2. Xác nhận `<details>` link thô mặc định đóng; nhập URL trong trạng thái mở, lưu Config và reload vẫn giữ đúng danh sách.
+3. Thử Hero với nhiều ảnh và chỉnh crop; Gallery với nhiều ảnh dài, xác nhận tải/thay giữ ảnh đầy đủ, không ép cắt và không tràn ngang/theme/layout.
+
+B35 đã hoàn tất ở mã nguồn/browser:
+1. Chuẩn hóa tất cả text thời gian sự kiện bằng `Intl` h23; thẻ Thời gian và đếm ngược hiển thị ví dụ `20:00`, không còn `CH`/kiểu 12 giờ.
+2. Nút **Sửa khung** của Hero không gọi file picker; lấy ảnh đang chọn, tải blob và mở dialog crop zoom/pan có thanh kéo vùng.
+3. Nút **Sửa** của Gallery không gọi file picker; mở dialog riêng chứa ảnh hiện tại và ô chỉnh URL, lưu URL thay thế đúng vị trí đang chọn.
+4. Hai dialog crop/edit được đóng đồng bộ để không mở chồng nhau; nút Thay thế vẫn là luồng duy nhất mở file picker.
+5. Node kiểm tra cú pháp inline JS thành công. Browser xác nhận thẻ thời gian `Thứ Năm, 7 tháng 1, 2027 lúc 20:00`, Gallery edit mở đúng URL; 375px `scrollWidth 360`, 1440px `scrollWidth 1425`, không tràn.
+
+B35 — việc tiếp theo:
+1. Deploy `index.html`, cấu hình ngày `2027-01-07T20:00` và xác nhận thẻ Thời gian/các nhãn đồng hồ luôn dùng `20:00` không có AM/PM/CH.
+2. Đăng nhập Admin, chọn một Hero và bấm Sửa khung để xác nhận crop ảnh thực qua URL/Drive, không mở hộp chọn file.
+3. Chọn ảnh kỷ niệm và bấm Sửa để kiểm dialog URL/preview/lưu, bấm Thay thế mới chọn file; kiểm 375px/1440px và reduced-motion.
+
+B36 đã hoàn tất ở mã nguồn/browser:
+1. Thay `datetime-local` bằng input ngày + hai select giờ/phút; giờ có đúng 24 giá trị `00`–`23`, phút có `00`–`59`, giá trị ẩn `eventDateTime` đồng bộ thành `YYYY-MM-DDTHH:mm`.
+2. Sửa luồng **Sửa khung** Hero: lấy URL ảnh đang chọn, ưu tiên fetch blob để mở crop Canvas; có fallback Image URL khi CORS và không kích hoạt input file.
+3. Modal **Chỉnh sửa ảnh kỷ niệm** đặt chiều rộng gọn 520px/94vw, ảnh xem trước cao tối đa 220px, URL text gọn và nút Lưu sticky/cùng hàng full width dễ bấm.
+4. Khi mở Sửa của một loại, đóng dialog loại còn lại để tránh chồng modal và sai trạng thái.
+5. Node kiểm tra cú pháp inline JS thành công. Browser xác nhận hidden `2027-01-07T20:05`, Hero Sửa mở crop, Gallery Sửa mở modal gọn; 375px `scrollWidth 360`, 1440px `scrollWidth 1425`, reduced-motion tắt animation.
+
+B36 — việc tiếp theo:
+1. Deploy `index.html`, đăng nhập Admin và chọn ngày/giờ bằng select 24h; lưu Config rồi reload để xác nhận thẻ Thời gian/đếm ngược dùng đúng giờ 00–23.
+2. Bấm Sửa khung trên ảnh Hero thật (Drive/hosting công khai) để kiểm fetch/fallback Crop và upload kết quả thay thế vị trí.
+3. Bấm Sửa ảnh kỷ niệm, sửa/giữ URL, kiểm ảnh preview không kéo cao, nút Lưu luôn thấy và lưu đúng vị trí; thử 375px/1440px với theme tối/sáng.
+
+B37 đã hoàn tất ở mã nguồn/browser:
+1. Đã gỡ nút `Sửa` khỏi toolbar Ảnh kỷ niệm; Gallery chỉ còn Chọn ảnh, Thay thế và Xóa, không còn modal hay luồng chỉnh URL riêng.
+2. Đã gỡ mọi DOM/CSS/handler `gallery-edit-*` còn sót để tránh kích hoạt sai hoặc chồng modal.
+3. Nút `Sửa khung` Hero không bị khóa theo mức 5/5; nó chỉ disabled khi chưa chọn ảnh, và mở crop bằng URL đang chọn dù đã đủ 5 ảnh.
+4. Luồng crop giữ zoom/pan và vùng crop; bấm Dùng khung thay thế ảnh hiện tại trong vị trí đang chọn thay vì thêm ảnh mới.
+5. Node kiểm tra cú pháp inline JS thành công. Browser xác nhận Gallery không có nút/modal Sửa, Hero 5/5 vẫn bật Sửa khung và mở crop; 375px `scrollWidth 360`, 1440px `scrollWidth 1425`, reduced-motion tắt animation.
+
+B37 — việc tiếp theo:
+1. Deploy `index.html`, đăng nhập Admin và xác nhận Gallery toolbar chỉ còn 3 nút Chọn/Thay/Xóa ở 375px và 1440px.
+2. Với danh sách Hero 5/5, chọn từng ảnh và bấm Sửa khung; kiểm crop zoom/pan, bấm Dùng khung và xác nhận ảnh thay đúng vị trí không thêm thứ 6.
+
+B37 — kiểm thử lại nút Sửa khung:
+1. Rà lại trạng thái `selectedHeroIndex`: nút Sửa khung được bật khi có ít nhất 1 ảnh dù chưa chọn, và tự fallback `selectedHeroIndex = 0`; khi có chọn index hợp lệ thì giữ đúng ảnh đang chọn.
+2. Khi danh sách Hero là 5/5, nút Tải thêm vẫn khóa đúng nhưng nút Sửa khung không bị khóa; handler dùng `preventDefault/stopPropagation`, lấy URL hiện tại và gọi `openExistingHeroCrop`.
+3. Browser test tại 375px xác nhận 5/5, nút Sửa khung enabled, fallback chọn ảnh đầu, crop dialog mở đúng 322px viewport; zoom đổi từ 1.0 lên 1.5, Dùng khung giữ dialog ở trạng thái `"Đang tải ảnh đã căn khung…"` khi endpoint `SCRIPT_URL` chưa cấu hình (không có lỗi JS).
+4. Browser test tại 1440px xác nhận không tràn (`scrollWidth 1425`), reduced-motion tắt animation; dialog crop không làm hỏng layout Admin.
+
+B37 — việc tiếp theo thực tế:
+1. Deploy `SCRIPT_URL`/Apps Script mới và thử lại Dùng khung để xác nhận upload ảnh crop thành công và URL thay đúng vị trí Hero đang chọn.
+2. Xác nhận pan/zoom trên ảnh thật, lưu và reload; ảnh công khai phải hiển thị đúng vùng đã crop và không tăng tổng số ảnh vượt 5.
+
+B38 đã hoàn tất ở mã nguồn/Live Preview:
+1. Nguyên nhân Live Preview không mở crop là URL Google Drive bị CORS khi `fetch`; fallback `lh3.googleusercontent.com/d/<ID>`/`uc`/`usercontent` trước đây không được dùng trong luồng mở crop.
+2. Đã cập nhật `openExistingHeroCrop` thử chuỗi URL Drive có thể xem, nếu fetch bị CORS vẫn tạo `Image` trực tiếp và mở dialog crop thay vì báo lỗi hoặc treo nút.
+3. Test Live Preview 375px: 2 ảnh hero, nút Sửa khung enabled, chọn ảnh đầu, dialog crop mở rộng 322px, zoom chuyển 1.0 → 1.5 và không tràn.
+4. Test Dùng khung: request upload được gửi; môi trường Live Preview chưa có PIN/endpoint hợp lệ nên trả `"Mã PIN quản trị không đúng."`; nút được mở lại sau lỗi, không treo hoặc đóng dialog sai.
+5. Test 1440px: không tràn (`scrollWidth 1425`) và crop dialog vẫn hiển thị.
+
+B38 — việc tiếp theo:
+1. Đăng nhập Admin bằng `ADMIN_PIN` thật trong Live Preview/hosting, chọn ảnh Hero rồi bấm Sửa khung với URL Google Drive công khai.
+2. Xác nhận pan/zoom và Dùng khung upload thành công, URL tại vị trí đang chọn được thay mới, tổng Hero không vượt 5.
+
+B39 đã hoàn tất ở mã nguồn/Live Preview:
+1. Thêm 9 mẫu bánh SVG: truyền thống, sô-cô-la, confetti, trái cây, vintage, hoa tươi, dâu kem, Bento Hàn Quốc, gấu/mèo.
+2. Thêm thanh cuộn ngang thumbnail tròn ngay trên bánh; 375px có 9 nút và `pickerScrollWidth=643` trong khung 336px nên cuộn ngang không làm trang tràn.
+3. Chọn Strawberry/Bear-Cat đổi SVG và tiêu đề bánh trực tiếp; nút Thổi nến giữ logic cũ, tạo thông báo chúc mừng và 28 confetti.
+4. Admin có select `Mẫu bánh sinh nhật mặc định` với đủ 9 giá trị, value mặc định `classic-tier`; change trực tiếp preview trang và payload Config lưu khóa `cake_style`.
+5. Node kiểm tra cú pháp inline JS và `Code.gs` thành công; 375px `scrollWidth 360`, 1440px `scrollWidth 1425`, reduced-motion tắt animation đổi bánh.
+
+B39 — việc tiếp theo:
+1. Deploy Apps Script có `cake_style` và phát hành `index.html`; đăng nhập Admin, lưu từng mẫu và reload để xác nhận mặc định đọc từ Config.
+2. Xác nhận trên 375px/1440px thanh 9 mẫu cuộn mượt, không kéo trang; thử thổi nến nút/micro với mỗi mẫu và reduced-motion.
+
+B40 đã hoàn tất ở mã nguồn/Live Preview:
+1. Gỡ thanh chọn mẫu bánh khỏi trang khách; người nhận không còn thay đổi mẫu bằng picker, mẫu được điều khiển hoàn toàn từ Admin qua `cake_style`.
+2. Thêm select `Số tầng bánh` với 1–4 tầng; mỗi thay đổi cập nhật SVG động, tách từng tầng theo 1–4 và đặt nến/candle theo chiều cao tổng.
+3. Sau thổi nến, nút Thổi chuyển trạng thái disabled và nút `Đốt nến` hiện ngay khu điều khiển; bấm Đốt nến bỏ lớp tắt, mở lại nút Thổi và cho phép thổi/micro thêm lần nữa.
+4. Apps Script thêm khóa `cake_tiers`, chấp nhận giá trị `1`–`4` và kiểm tra `cake_style` trong allowlist.
+5. Node kiểm tra cú pháp HTML inline JS và `Code.gs` thành công; Live Preview 375px xác nhận thổi/tắt/đốt lại, Admin chọn Bear-Cat/4 tầng; 1440px không tràn (`scrollWidth 1425`) và reduced-motion không animation đổi bánh.
+
+B40 — việc tiếp theo:
+1. Deploy Apps Script và `index.html`; đăng nhập Admin, chọn mẫu bánh/số tầng rồi lưu Config và reload để xác nhận trang khách dựng đúng.
+2. Xác nhận thổi bằng nút/micro, sau khi nến tắt bấm Đốt nến và thổi lại nhiều vòng; thử 375px/1440px và theme/tầng 1–4.
+
+B41 đã hoàn tất ở mã nguồn/Live Preview:
+1. Thêm Config `qrEnabled`, `qrTitle`, `qrNote`, `qrContent`, `qrImageUrl` và Admin checkbox/text/textarea để bật, đặt tiêu đề, ghi chú và nguồn QR.
+2. Nếu có `qrImageUrl`, trang ưu tiên ảnh QR người dùng cung cấp; nếu không có, tự tạo ảnh QR 360×360 bằng nội dung/URL trong `qrContent`.
+3. Trang có QR card gọn sau Album, nút thumbnail bấm mở dialog phóng to và nút Đóng; ảnh dùng object-fit contain, không cắt mã QR.
+4. Apps Script thêm allowlist và mặc định năm trường QR; `qrEnabled` chỉ lưu `true/false`.
+5. Node kiểm tra cú pháp HTML inline JS và `Code.gs` thành công. Live Preview 375px xác nhận QR tự sinh, card 336px, dialog 322px, không tràn; 1440px card 420px và `scrollWidth 1425`, reduced-motion.
+
+B41 — việc tiếp theo:
+1. Deploy Apps Script có năm trường QR và phát hành `index.html`; đăng nhập Admin, bật QR, nhập nội dung/URL hoặc ảnh QR và lưu.
+2. Reload trang thiệp, quét thử QR bằng điện thoại, bấm thumbnail phóng to ở 375px/1440px và xác nhận modal không tràn.
+
+B42 đã hoàn tất ở mã nguồn/Live Preview:
+1. Trang đọc params `guest`/`sender` cho tên và `wish`/`message` cho lời chúc, điền `#guest-name`, `#guest-wish`, đếm ký tự và lời chào cá nhân hóa.
+2. QR động tạo URL thiệp với params `guest`/`wish`, mã hóa đầy đủ dấu tiếng Việt bằng `encodeURIComponent`; thay đổi tên/lời chúc cập nhật QR ngay và nút Làm mới tạo lại ảnh.
+3. RSVP gửi thêm `senderName`, `senderWish` và `qrLinked`; Apps Script fallback dùng chúng khi `name/wish` thiếu và vẫn ghi tên/lời chúc vào cột 6 cột hiện có.
+4. Admin có checkbox `qrDynamic`, toggle lưu `true/false`; khi bật dùng QR động, khi tắt có thể dùng `qrImageUrl` hoặc `qrContent` tĩnh.
+5. Live Preview test 375px xác nhận URL params điền đúng tên/lời chúc, QR src cập nhật với Unicode, dialog phóng to 321px, không tràn `scrollWidth 360`; 1440px card 420px, `scrollWidth 1425`, reduced-motion.
+
+B42 — việc tiếp theo:
+1. Deploy Apps Script có fallback `senderName/senderWish` và trường QR động, phát hành `index.html`.
+2. Tạo QR thật từ tên/lời chúc, quét bằng điện thoại 375px, mở lại trang và xác nhận tên/lời chúc điền đúng.
+3. Gửi RSVP thật từ link QR và kiểm tab Responses: tên/lời chúc nằm đúng cột Name/Wish, không thêm cột gây vỡ cấu trúc Sheet.
+
+B43 đã hoàn tất ở mã nguồn/Live Preview:
+1. Apps Script thêm tab `Transactions` với header Timestamp/Reference/Name/Wish/Amount/Status/Updated At/Visitor ID.
+2. doPost hỗ trợ `create_transaction`, `update_transaction` và `webhook_transaction`; webhook xác thực `WEBHOOK_SECRET` hoặc fallback `ADMIN_PIN`.
+3. doGet hỗ trợ `transaction_status&reference=TN-...`, trả tên/lời chúc/số tiền/trạng thái thời gian.
+4. Trang có form Quà mừng sinh mã tham chiếu `TN-...`, đồng bộ tên/lời chúc, sao chép mã và poll trạng thái mỗi 10 giây.
+5. Live Preview 375px tạo mã `TN-NGUY0OBTEUR3`, card 336px không tràn `scrollWidth 360`; 1440px card 760px và `scrollWidth 1425`, reduced-motion. Web App Live Preview trả Hành động không hỗ trợ do chưa deploy bản Apps Script mới; endpoint/status thật cần deploy.
+
+B43 — việc tiếp theo:
+1. Deploy Apps Script phiên bản mới, tạo tab `Transactions`, đặt `WEBHOOK_SECRET` tùy chọn trong Script Properties để webhook an toàn.
+2. Gửi doPost `create_transaction`, gọi doGet `transaction_status`, rồi webhook `update_transaction/webhook_transaction` với status `success/received/failed/pending`.
+3. Kiểm tra trang tự chuyển sang Đã nhận quà, mã đúng tên/lời chúc/số tiền; thử 375px/1440px không tràn và không treo polling.
+
+B44 đã hoàn tất ở mã nguồn/Live Preview:
+1. Admin có nút `Tải ảnh QR chủ tiệc`, tải qua action upload_image hiện có và điền `qrImageUrl`; `qrDynamic` vẫn có thể tạo QR động nếu không dùng ảnh.
+2. Trang tạo canvas composite 600×700, giữ vùng QR 520×520 ở 48–552px không đè bằng chữ, tên/lời chúc render dưới vùng QR và cập nhật realtime khi nhập.
+3. Nút `Tải ảnh QR kèm lời chúc` xuất PNG composite; dialog phóng to dùng composite nếu Canvas vẽ được, fallback về ảnh gốc khi CORS/nguyên nhân tải.
+4. RSVP/gift vẫn gửi `senderName`/`senderWish`, không thay đổi cấu trúc 6 cột Responses hoặc tab Transactions.
+5. Node kiểm tra inline JS và `Code.gs` thành công. Live Preview 375px canvas 201px, nút tải hiện, tên/lời chúc đồng bộ; 1440px không tràn `scrollWidth 1425`, reduced-motion.
+
+B44 — việc tiếp theo:
+1. Upload ảnh QR thật bằng Admin, nhập tên/lời chúc, kiểm QR trước/sau composite bằng điện thoại để xác nhận vùng quét không bị chữ che.
+2. Bấm Tải ảnh QR kèm lời chúc và xác nhận file PNG; Deploy Apps Script mới nếu hành động upload/image endpoint chưa hỗ trợ.
+
+B45 đã hoàn tất ở mã nguồn/Live Preview:
+1. Rà khóa QR: Admin dùng `qrEnabled`, `qrDynamic`, `qrImageUrl`, `qrContent`; frontend render cùng tên khóa và Apps Script allowlist `qrEnabled/qrDynamic`, Config mặc định có đủ trường.
+2. Khi bật QR, card Quà mừng hiển thị vùng `gift-qr-wrap` ngay dưới mã tham chiếu; ưu tiên `qrImageUrl`, nếu trống dùng QR tự sinh từ URL gồm tên/lời chúc/mã tham chiếu.
+3. Composite 600×700 giữ vùng mã QR ở 520×520 ở phía trên, render tên người gửi/lời chúc/mã TN ngoài vùng quét và cập nhật realtime.
+4. Live Preview 375px: mã tham chiếu hiển thị, QR wrap 250px, canvas hiện, `scrollWidth 360`; 1440px card 760px, `scrollWidth 1425`, reduced-motion.
+5. Mã tạo mới báo trạng thái Apps Script cũ chưa hỗ trợ action; UI không treo, mã QR và card đã render trước kết quả tạo giao dịch.
+
+B45 — việc tiếp theo:
+1. Deploy Apps Script mới để action `create_transaction` hoạt động, sau đó quét QR trong card Quà mừng bằng điện thoại.
+2. Xác nhận QR mở đúng URL có tên/lời chúc/mã tham chiếu, upload ảnh QR thật và kiểm vùng quét không bị chữ che.
+
+B46 đã hoàn tất ở mã nguồn/Live Preview:
+1. Loại `<img>` fallback khỏi khu gift QR; card chỉ còn một `<canvas id="gift-qr-composite">`, không tạo khung trống thứ hai hay hiển thị alt lỗi.
+2. Khi tải nguồn QR thành công, canvas composite vẽ mã ở 520×520 phía trên và tên/lời chúc/mã TN ngoài vùng quét; khi CORS/tải thất bại, wrapper được ẩn thay vì để ảnh rỗng.
+3. Mã tham chiếu và nút Sao chép nằm ngoài wrapper QR nên không bị ảnh hưởng bởi lỗi tải.
+4. Live Preview 375px xác nhận wrap 250px, canvas count 1, img count 0, `scrollWidth 360`; 1440px card 760px, `scrollWidth 1425`, reduced-motion.
+
+B46 — việc tiếp theo:
+1. Deploy Apps Script mới rồi tạo mã tham chiếu thực và quét QR trong card Quà mừng.
+2. Xác nhận khi ảnh QR Drive/CORS tải được chỉ có một canvas composite; khi nguồn lỗi wrapper phải ẩn hoàn toàn và mã/sao chép vẫn hoạt động.
+
+B47 đã hoàn tất ở mã nguồn/Live Preview:
+1. Nguyên nhân test bị mất QR là cấu hình thực tế có thể đọc `false`/khóa alias không khớp; đã thêm `getQrEnabled` và alias `qr_enabled`, `qr_show`, `qr_show_enabled` trong Apps Script.
+2. `resolveGiftQrUrl` giờ dùng trạng thái QR hiệu quả; nếu bật và có ảnh QR dùng ảnh đó, nếu trống dùng QR tự sinh kèm tên/lời chúc/mã tham chiếu.
+3. Gift submit render canvas ngay sau khi tạo mã, không phụ thuộc kết quả trạng thái giao dịch; QR wrap hiện khi canvas tải được, ẩn khi CORS/lỗi.
+4. Live Preview 375px bật QR qua Admin, tạo mã, canvas 250px hiện, wrap/canvas không trống; 1440px card 760px, `scrollWidth 1425`, reduced-motion.
+
+B47 — việc tiếp theo:
+1. Deploy Apps Script alias mới và phát hành trang; bật `qrEnabled=true` trong Admin/Sheet, tạo mã quà thật.
+2. Xác nhận QR quà hiện ngay sau tạo mã, quét nội dung tên/lời chúc/mã tham chiếu và thử ảnh Drive thật.
+
+B48 đã hoàn tất ở mã nguồn/Live Preview:
+1. Thêm fallback hai trạng thái: canvas composite ưu tiên; nếu canvas/CORS thất bại, `<img>` trực tiếp làm fallback thứ hai và tự thử chuỗi QuickChart/QRServer/Google Chart.
+2. Link QR Drive được chuẩn hóa qua `normalizeGoogleDriveImageUrl()` sang `lh3.googleusercontent.com/d/<ID>` trước khi composite.
+3. Test Live Preview mới xác nhận gift tạo mã `TN-NGUY0KUSOYJ6`, QR wrap hiện, canvas visible và img hidden sau khi composite tải được; 375px không tràn `scrollWidth 360`.
+
+B48 — việc tiếp theo:
+1. Deploy trang mới và thử quét mã composite trên điện thoại 375px/1440px.
+2. Xác nhận ảnh QR upload/Drive thật không bị CORS và vùng 520×520 trong canvas không bị tên/lời chúc che.
+
+B49 đã hoàn tất ở mã nguồn/Live Preview:
+1. CSS/markup `.qr-section` đã bị ẩn hoàn toàn, khung QR chung không còn hiển thị phía trên khu Quà mừng.
+2. Gift QR mã hóa URL gồm `guest/sender`, `wish/message`, `ref/reference` vào QR, và mở link tự điền tên/lời chúc/mã tham chiếu.
+3. `resolveGiftQrUrl` tạo URL QR gift trực tiếp, không dùng ảnh QR tĩnh; canvas fallback/ảnh fallback chỉ giữ một khung trong card.
+4. Test với URL `/index.html?guest=Nguyen An&wish=Chuc mung&ref=TN-NGUY123456` xác nhận tên/lời chúc/mã điền đúng và QR section `display:none`.
+5. Test tạo mã mới tại 375px: QR gift hiện trong card, `scrollWidth 360`; 1440px card 760px và `scrollWidth 1425`, reduced-motion.
+
+B49 — việc tiếp theo:
+1. Deploy trang mới và quét thật mã gift, xác nhận mở đúng tên/lời chúc/mã tham chiếu.
+2. Xác nhận không còn khung QR tĩnh lặp phía trên card quà ở 375px/1440px.
+
+B50 đã hoàn tất ở mã nguồn/Live Preview:
+1. `resolveGiftQrUrl` ưu tiên `qrImageUrl`, alias `qrImage/qr_image/qrSource/qr_source`, rồi mới sinh QR tự động khi nguồn chủ tiệc lỗi.
+2. Apps Script bổ sung alias `qr_image_url`, `qrSource`, `qr_source`; `renderConfig/fillConfigForm` chuẩn hóa mọi tên khóa về `qrImageUrl`.
+3. Link Drive chủ tiệc được chuẩn hóa LH3 trước composite; ảnh QR chủ tiệc/paste không bị thay bằng QR sinh tự động nếu nguồn tải thành công.
+4. Live Preview 375px tạo mã `TN-NGUY0TDZ86XA`, canvas QR chủ tiệc hiện 250px, img fallback ẩn; 1440px card 760px và `scrollWidth 1425`, reduced-motion.
+
+B50 — việc tiếp theo:
+1. Deploy Apps Script alias mới và phát hành trang; kiểm ảnh QR tải lên/paste thật trong Admin.
+2. Tạo mã quà và quét QR hiển thị để xác nhận đúng mã QR chủ tiệc, tên/lời chúc/mã tham chiếu vẫn nằm ngoài vùng quét.
+
+B51 đã hoàn tất ở mã nguồn/Live Preview:
+1. Card quà giờ ẩn label “Mã tham chiếu”, strong mã, trạng thái và nút Sao chép; chỉ wrapper QR/canvas còn hiển thị.
+2. Canvas gift chuyển kích thước vuông 600×600 và chỉ vẽ mã QR; không ghép tên người gửi/lời chúc/mã tham chiếu vào ảnh.
+3. Ảnh fallback vẫn có thể hiện duy nhất nếu Canvas/CORS lỗi; không tạo khung text phụ hoặc khung trống thứ hai.
+4. Live Preview 375px canvas 250px, label/ref/status/copy đều hidden, `scrollWidth 360`; 1440px card 760px, `scrollWidth 1425`, reduced-motion.
+
+B51 — việc tiếp theo:
+1. Deploy trang mới và tạo mã quà, xác nhận card chỉ còn ảnh QR/canvas.
+2. Quét ảnh QR chủ tiệc thật và xác nhận không có tên/lời chúc/mã hiển thị trên card hoặc che vùng quét.
+
+B52 đã hoàn tất ở mã nguồn/Live Preview:
+1. Nguyên nhân trùng khung là CSS `.gift-qr-wrap img/canvas { display:block }` có thể ghi đè thuộc tính `hidden`; đã thêm `[hidden] { display:none !important }` trong wrapper.
+2. Khi canvas được vẽ thành công, img.hidden=true và canvas.hidden=false; khi fallback, ngược lại; do đó chỉ có 1 phần tử QR visible.
+3. Card hiển thị tên người gửi/lời chúc/mã tham chiếu ngoài khung, copy vẫn hoạt động; canvas chỉ giữ mã QR.
+4. Live Preview 375px: 1 canvas visible, 0 img visible, mã/ref và lời chúc hiển thị, `scrollWidth 360`; 1440px 1 canvas visible, `scrollWidth 1425`, reduced-motion.
+
+B52 — việc tiếp theo:
+1. Deploy trang, tạo mã quà, xác nhận chỉ thấy một khung QR và text bên ngoài không đè vào mã.
+2. Thử ảnh QR Drive/upload và fallback tự sinh, xác nhận không xuất hai khung cùng lúc ở 375px/1440px.
+
+B53 đã hoàn tất ở mã nguồn/Live Preview:
+1. Gift QR được dựng từ URL trang với `sender`, `wish`, `ref`; tham số được mã hóa bằng `URLSearchParams/encodeURIComponent`, giữ dấu tiếng Việt.
+2. Khi mở link có `sender/wish/ref` hoặc alias `guest/message/reference`, trang điền tên/lời chúc/mã tham chiếu vào RSVP và khu quà.
+3. Payload RSVP gửi `senderName/senderWish/reference/senderRef/qrLinked`; Apps Script lưu mã tham chiếu trong cột Wish dưới dòng `Mã tham chiếu:` trong cấu trúc 6 cột cũ.
+4. Test browser xác nhận mở sender/wish/ref điền đúng `Nguyễn Văn An`, `Chúc mừng Sinh nhật`, `TN-NGUY123456`; tạo mã mới có src QR chứa đầy đủ params UTF-8.
+5. Node parse inline JS và Apps Script thành công; 375px `scrollWidth 360`, 1440px `scrollWidth 1425`, reduced-motion.
+
+B53 — việc tiếp theo:
+1. Deploy Apps Script lưu ref trong cột Wish và phát hành trang mới.
+2. Quét QR gift thật, mở URL có sender/wish/ref, xác nhận điền form và gửi RSVP ghi đúng tên/lời chúc/mã trong Sheet.
+
+B54 đã hoàn tất ở mã nguồn/Live Preview:
+1. `resolveGiftQrUrl` giờ chỉ lấy nguồn QR chủ tiệc (`qrImageUrl/qrImage/qrSource/qrContent`); bỏ sinh QR QuickChart/QRServer/Google Chart thay thế.
+2. Khi tải thất bại/CORS, wrapper được ẩn thay vì thay mã mới; không thể hiển thị tên/lời chúc trong ảnh QR nhưng text ngoài được giữ.
+3. Ảnh QR chủ tiệc test bằng `https://api.qrserver.com/...QR-CHU-TIEC` xuất canvas đúng, không đổi thành mã sinh theo sender/wish/ref.
+4. Live Preview 375px `scrollWidth 360`, canvas hiển thị, 1440px `scrollWidth 1425`, card 760px, reduced-motion.
+
+B54 — việc tiếp theo:
+1. Deploy trang và Admin QR mới, dán/upload mã QR chủ tiệc thật.
+2. Tạo mã tham chiếu, xác nhận card dùng đúng ảnh QR chủ tiệc và không còn mã QR tự sinh thay thế.
+
+B55 đã hoàn tất ở mã nguồn/Live Preview:
+1. Trang phân tích params URL `sender/guest`, `wish/message`, `ref/reference` và nội dung text với nhãn `Người gửi/Sender`, `Lời chúc/Wish/Message`, `Mã tham chiếu/Ref/Reference`.
+2. Với ref hợp lệ, trang gọi `transaction_status&reference=...` để tra cứu Transactions; dữ liệu sheet điền tên/lời chúc khi params thiếu.
+3. Payload RSVP/gift giữ `senderName/senderWish/reference/senderRef/qrLinked`; Apps Script lưu ref trong cột Wish khi gửi RSVP mà không thay đổi cấu trúc Sheet.
+4. Browser xác nhận URL sender/wish/ref điền tên/lời chúc/mã và text gift; QR thanh toán gốc không bị sửa hay thay bằng mã sinh.
+5. 375px `scrollWidth 360`, 1440px `scrollWidth 1425`, reduced-motion.
+
+B55 — việc tiếp theo:
+1. Deploy Apps Script có tra cứu transaction mới và trang mới.
+2. Quét QR thanh toán thật có QR-only, sau đó mở link có sender/wish/ref để xác nhận điền form và ghi đúng ref trong Sheet.
+
+B56 đã hoàn tất ở mã nguồn/Live Preview:
+1. Khi tạo mã quà, lưu JSON `{ref,sender,wish,amount,timestamp}` dưới key `gift_ref_<ref>` và khóa trực tiếp `<ref>` trong localStorage.
+2. Mở URL `?ref=...` đọc local trước; nếu thiếu, fallback `lookupGiftReference` gọi `transaction_status`/`lookup_gift` trên Apps Script.
+3. Kết quả điền tên/lời chúc vào RSVP, gift form, text person/wish và ref; payload POST/transaction giữ senderName/senderWish/reference/senderRef.
+4. Live Preview tạo mã `TN-NGUY00RU3HV5`, reload `?ref=...` điền lại `Nguyễn Văn An / Chúc sinh nhật vui vẻ`; 375px `scrollWidth 360`, 1440px `scrollWidth 1425`.
+
+B56 — việc tiếp theo:
+1. Deploy Apps Script có alias `lookup_gift` và `transaction_status`, xác nhận fallback ref trên máy/chrome khác.
+2. Xóa localStorage và mở URL chỉ có `?ref=...`; xác nhận backend tra cứu name/wish và điền form.
+
+B57 đã hoàn tất ở mã nguồn/Live Preview:
+1. Khối QR optional được đưa trực tiếp trước khu RSVP; nếu bật vẫn hiển thị mã chuyển khoản, có ghi chú không bắt buộc và không chặn RSVP.
+2. Xóa mã tham chiếu, QR, ref và gift status khỏi khu quà tặng; form chỉ còn Tên/Lời chúc/Số tiền và nút Gửi lời chúc & quà.
+3. Gift submit dùng action `gift` và backend lưu dòng trong tab Responses với Wish dạng `Quà tặng: <amount>\nLời chúc: <wish>`, giữ 6 cột hiện có.
+4. Đã guard listener/QR optional để phần tử không tồn tại không gây TypeError; QR section trước RSVP, gift sau RSVP.
+5. Live Preview 375px/1440px không tràn, gift 760px desktop/one-col mobile, reduced-motion.
+
+B57 — việc tiếp theo:
+1. Deploy Apps Script có action `gift`, phát hành trang mới.
+2. Gửi quà từ form và xác nhận một dòng Responses mới lưu tên, quà/số tiền, lời chúc; kiểm QR optional chỉ xuất khi `qrEnabled=true`.
+
+B58 đã hoàn tất ở mã nguồn/Live Preview:
+1. Đã gỡ toàn bộ gift DOM/CSS/JS khỏi trang: không còn form quà, gift card, gift ref/QR hoặc action gift.
+2. Apps Script bỏ action gift/saveGift; luồng RSVP Responses giữ nguyên.
+3. QR chuyển khoản được đặt trong khu RSVP ngay trước nút Gửi hồi đáp và ghi chú tùy chọn không bắt buộc.
+4. Block QR lấy nguồn `qrImageUrl/qrImage/qrSource/qrContent` chủ tiệc, không thay QR bằng QR tự sinh.
+5. Live Preview 375px/1440px xác nhận QR block trước nút RSVP, gift không tồn tại, không tràn và reduced-motion.
+
+B58 — việc tiếp theo:
+1. Deploy Apps Script phiên bản cuối (không action gift) và trang mới.
+2. Bật QR trong Admin, kiểm mã QR nằm ngay trước nút Gửi hồi đáp, tải lại trang và xác nhận không có khu quà.
+
+B59 đã hoàn tất ở mã nguồn/Live Preview:
+1. Nút QR trong RSVP tăng kích thước desktop 160px và mobile 140px, dùng nền trắng, viền nhẹ và bóng vừa mắt.
+2. QR ở grid riêng phía trên form-note/nút Gửi; không đẩy hoặc che nút Gửi ở desktop/mobile.
+3. Syntax JS kiểm tra thành công; mobile submit width 336px tại 375px, desktop submit 170px tại 1440px, không tràn `scrollWidth 360/1425`, reduced-motion giữ layout.
+
+B59 — việc tiếp theo:
+1. Bật QR trong Admin và phát hành trang; quét ảnh thực trên điện thoại để xác nhận nền trắng, viền/margin đủ rõ.
+
+B60 đã hoàn tất ở mã nguồn/Live Preview:
+1. Ô Số khách đi cùng dùng `value="0"` và `min="0"`; khi tải trang và sau RSVP reset `guest-count` về 0.
+2. Field Đi cùng ai xuất hiện khi giá trị >0, ẩn và xóa text khi về 0; desktop full width theo lưới RSVP, mobile một cột.
+3. Payload RSVP gửi thêm `companion`; Apps Script lưu prefix `Đi cùng: <text>` trong cột Wish giữ cấu trúc 6 cột.
+4. Browser 375px xác nhận 0/0, companion hiện khi 2, ẩn khi 0, `scrollWidth 360`; 1440px `guestValue=0`, `min=0`, `scrollWidth 1425`, reduced-motion.
+
+B60 — việc tiếp theo:
+1. Deploy Apps Script lưu Companion trong cột Wish và phát hành trang; gửi RSVP thật với 2 khách và nhập Đi cùng ai.
+2. Kiểm tab Responses thấy dòng Đi cùng và reset form guest-count 0 sau gửi thành công.

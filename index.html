@@ -7,7 +7,7 @@
   <meta name="description" content="Thiệp mời sinh nhật. Hẹn gặp bạn trong ngày vui nhé!">
   <title>Thiệp mời sinh nhật</title>
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxVOZP3TKvlgS84tZDCG8fpvYIeDohsGyQN0O9BTJeR9D68TANCZhCjcT1lQGdxz6vP/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw3Cz91i7HNnQ83YecDQVyLeNTCQ9EmAnGVZcSHkh24kE2pMxhqX22FRy9EeIaRa-t5/exec";
   </script>
   <style>
     :root {
@@ -338,6 +338,15 @@
 
     .hero-image[hidden] { display: none; }
 
+    .hero-image.hero-effect-fade { animation: hero-fade 700ms ease both, float 5s ease-in-out 700ms infinite; }
+    .hero-image.hero-effect-zoom { animation: hero-zoom 900ms cubic-bezier(.2,.75,.25,1) both, float 5s ease-in-out 900ms infinite; }
+    .hero-image.hero-effect-slide { animation: hero-slide 700ms cubic-bezier(.2,.75,.25,1) both, float 5s ease-in-out 700ms infinite; }
+    .hero-image.hero-effect-flip { animation: hero-flip 760ms cubic-bezier(.2,.75,.25,1) both, float 5s ease-in-out 760ms infinite; }
+    @keyframes hero-fade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes hero-zoom { from { opacity: 0; transform: scale(.94) rotate(var(--hero-rotation, 3deg)); } to { opacity: 1; transform: scale(1) rotate(var(--hero-rotation, 3deg)); } }
+    @keyframes hero-slide { from { opacity: 0; transform: translateX(28px) rotate(var(--hero-rotation, 3deg)); } to { opacity: 1; transform: translateX(0) rotate(var(--hero-rotation, 3deg)); } }
+    @keyframes hero-flip { from { opacity: 0; transform: perspective(900px) rotateY(-18deg) rotate(var(--hero-rotation, 3deg)); } to { opacity: 1; transform: perspective(900px) rotateY(0) rotate(var(--hero-rotation, 3deg)); } }
+
     @media (prefers-reduced-motion: no-preference) {
       .hero-image { animation: float 5s ease-in-out infinite; }
     }
@@ -384,6 +393,9 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
       gap: 1.2rem;
+      max-height: 72vh;
+      overflow-y: auto;
+      padding: 0.25rem;
     }
 
     .gallery-card {
@@ -436,6 +448,84 @@
       font: italic 1rem var(--serif);
     }
 
+    .gallery-lightbox {
+      width: min(94vw, 1100px);
+      max-height: 92dvh;
+      padding: 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: var(--card-radius);
+      background: rgb(10 10 10 / 94%);
+      color: #fff;
+    }
+    .gallery-lightbox::backdrop { background: rgb(0 0 0 / 82%); }
+    .gallery-lightbox-grid {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      gap: 0.65rem;
+      min-height: min(82dvh, 760px);
+    }
+    .gallery-lightbox-head,
+    .gallery-lightbox-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .gallery-lightbox-counter { font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+    .gallery-lightbox-close { color: #fff; border-color: rgb(255 255 255 / 30%); }
+    .gallery-lightbox-image {
+      display: block;
+      width: 100%;
+      height: min(74dvh, 680px);
+      object-fit: contain;
+    }
+    .gallery-lightbox-actions { justify-content: center; }
+
+    .image-crop-dialog {
+      width: min(94vw, 760px);
+      max-height: 92dvh;
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: var(--card-radius);
+      background: var(--surface-strong);
+      color: var(--ink);
+    }
+    .image-crop-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    #image-crop-canvas {
+      display: block;
+      width: 100%;
+      max-height: 58dvh;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #111;
+      touch-action: none;
+      cursor: grab;
+    }
+    .image-crop-zoom {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+      color: var(--olive-dark);
+      font-size: 0.86rem;
+    }
+    .event-time-grid {
+      display: grid;
+      grid-template-columns: minmax(150px, 1fr) repeat(2, minmax(84px, 0.38fr));
+      gap: 0.55rem;
+    }
+    .event-time-grid input,
+    .event-time-grid select { width: 100%; min-width: 0; }
+
     .cake-section { position: relative; overflow: hidden; }
     .cake-content { position: relative; z-index: 1; text-align: center; }
     .cake-illustration { display: block; width: min(100%, 340px); height: auto; margin: 0 auto 1.25rem; }
@@ -484,6 +574,56 @@
     .cake-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
     .cake-status { min-height: 1.6em; margin: 1rem 0 0; color: var(--olive-dark); }
     .cake-status:empty { min-height: 0; }
+    .cake-style-picker {
+      display: none;
+      gap: 0.55rem;
+      width: min(100%, 560px);
+      margin: 0 auto 1.1rem;
+      padding: 0.45rem;
+      overflow-x: auto;
+      overflow-y: hidden;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      scrollbar-width: thin;
+      scroll-snap-type: x proximity;
+    }
+    .cake-style-option {
+      flex: 0 0 62px;
+      min-width: 62px;
+      min-height: 62px;
+      display: grid;
+      place-items: center;
+      gap: 0.15rem;
+      padding: 0.35rem 0.25rem;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 0.64rem;
+      line-height: 1.1;
+      scroll-snap-align: center;
+    }
+    .cake-style-option.is-active {
+      border-color: var(--olive);
+      background: var(--surface-strong);
+      box-shadow: 0 4px 14px rgb(50 50 30 / 12%);
+    }
+    .cake-style-thumb {
+      width: 38px;
+      height: 38px;
+      display: block;
+      border-radius: 50%;
+      background: var(--surface-strong);
+      overflow: hidden;
+    }
+    .cake-illustration.is-changing {
+      animation: cake-change 420ms var(--ease-theme, ease);
+    }
+    @keyframes cake-change {
+      0% { opacity: 0.35; transform: scale(.96) rotate(-1deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0); }
+    }
     .motion-paused .hero-image,
     .motion-paused .gallery-card,
     .motion-paused .candle-flame { animation-play-state: paused; }
@@ -657,6 +797,8 @@
       outline: none;
     }
     #guest-reason-field input { min-height: 44px; }
+    #guest-companion-field[hidden] { display: none; }
+    #guest-companion-field { grid-column: 1 / -1; }
     .rsvp-submit-row {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
@@ -667,6 +809,37 @@
     .rsvp-submit-row .form-note { grid-column: 1; grid-row: 2; }
     .rsvp-submit-row .primary-button { grid-column: 2; grid-row: 2; justify-self: end; }
     .rsvp-submit-row .primary-button::after { display: none; content: none; }
+    .rsvp-qr-block {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 120px;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+      padding: 0.65rem;
+      border: 1px solid var(--line);
+      border-radius: var(--card-radius);
+      background: var(--surface);
+    }
+    .rsvp-qr-block[hidden] { display: none; }
+    .rsvp-qr-heading { display: grid; gap: 0.2rem; min-width: 0; }
+    .rsvp-qr-heading strong { color: var(--olive-dark); font-size: 0.88rem; }
+    .rsvp-qr-heading span { color: var(--muted); font-size: 0.78rem; }
+    #rsvp-qr-open {
+      width: 160px !important;
+      max-width: 100%;
+      justify-self: end;
+      padding: 0.5rem;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 8px 22px rgb(40 40 30 / 10%);
+    }
+    #rsvp-qr-open img,
+    #rsvp-qr-open canvas { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; image-rendering: auto; }
+    .rsvp-submit-row .form-note { grid-row: 3; }
+    .rsvp-submit-row .primary-button { grid-row: 3; }
     .rsvp-form .primary-button.is-sending { cursor: wait; letter-spacing: 0.04em; }
     .rsvp-form .primary-button.is-success {
       border-color: var(--olive);
@@ -694,6 +867,62 @@
 
     .footer p { margin: 0; }
     .footer-actions { display: flex; align-items: center; gap: 0.75rem; }
+    .qr-section[hidden] { display: none; }
+    .qr-card {
+      width: min(100%, 420px);
+      margin-inline: auto;
+      padding: 1.1rem;
+      display: grid;
+      justify-items: center;
+      gap: 0.65rem;
+      border: 1px solid var(--line);
+      border-radius: var(--card-radius);
+      background: var(--surface-strong);
+      text-align: center;
+    }
+    .qr-card h3 { margin: 0; font: 400 1.45rem var(--serif); }
+    .qr-card p { margin: 0; color: var(--muted); overflow-wrap: anywhere; }
+    .qr-image-button {
+      display: block;
+      width: min(220px, 70vw);
+      aspect-ratio: 1;
+      padding: 0.55rem;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+      cursor: zoom-in;
+    }
+    .qr-image-button img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .qr-composite-canvas {
+      display: block;
+      width: min(220px, 70vw);
+      max-width: 100%;
+      aspect-ratio: 6 / 7;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+    }
+    .qr-dialog {
+      width: min(94vw, 620px);
+      max-height: 92dvh;
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: var(--card-radius);
+      background: var(--surface-strong);
+    }
+    .qr-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.75rem; }
+    .qr-dialog img { display: block; width: min(100%, 520px); max-height: 72dvh; margin-inline: auto; object-fit: contain; background: #fff; }
+    .qr-admin-field {
+      display: grid;
+      gap: 0.65rem;
+      min-width: 0;
+      padding: 0.8rem;
+      border: 1px solid var(--line);
+      border-radius: var(--card-radius);
+    }
+    .qr-admin-field legend { padding-inline: 0.35rem; color: var(--olive-dark); font-weight: 700; }
+    .qr-admin-field label { display: grid; gap: 0.35rem; }
+    .qr-admin-field input[type="checkbox"] { width: auto; }
 
     dialog {
       width: min(720px, calc(100% - 2rem));
@@ -898,6 +1127,25 @@
     .music-upload-preview[hidden] { display: none; }
     .music-upload-preview strong { min-width: 0; overflow: hidden; color: var(--olive-dark); font-size: 0.82rem; text-overflow: ellipsis; white-space: nowrap; }
     .music-upload-preview audio { width: 100%; max-width: 100%; }
+    .youtube-music-preview {
+      width: 100%;
+      max-width: 320px;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #080808;
+    }
+    .youtube-music-preview iframe { width: 100%; height: 100%; border: 0; }
+    #youtube-music-player {
+      position: fixed;
+      left: -20px;
+      bottom: -20px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
     .image-upload-preview,
     .gallery-upload-preview {
       min-width: 0;
@@ -906,7 +1154,13 @@
       border-radius: calc(var(--card-radius) / 1.5);
       background: var(--surface);
     }
-    .image-upload-preview { min-height: 120px; }
+    .image-upload-preview {
+      min-height: 120px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.45rem;
+      padding: 0.45rem;
+    }
     .image-upload-preview:empty,
     .gallery-upload-preview:empty { display: none; }
     .image-upload-preview img {
@@ -920,6 +1174,8 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 0.45rem;
       padding: 0.45rem;
+      max-height: 360px;
+      overflow-y: auto;
     }
     .gallery-upload-preview:empty { padding: 0; }
     .gallery-upload-preview img {
@@ -928,6 +1184,79 @@
       aspect-ratio: 1;
       object-fit: cover;
       border-radius: calc(var(--card-radius) / 2);
+    }
+    .media-preview-item {
+      position: relative;
+      min-width: 0;
+      overflow: hidden;
+      border-radius: calc(var(--card-radius) / 2);
+      aspect-ratio: 4 / 3;
+    }
+    .media-preview-item img { width: 100%; height: 100%; }
+    .media-preview-actions {
+      position: absolute;
+      inset: auto 0.35rem 0.35rem;
+      display: flex;
+      gap: 0.25rem;
+      justify-content: center;
+    }
+    .media-preview-actions button {
+      min-width: 0;
+      min-height: 32px;
+      padding: 0.35rem 0.45rem;
+      border: 1px solid rgb(255 255 255 / 55%);
+      border-radius: 999px;
+      background: rgb(20 20 20 / 82%);
+      color: #fff;
+      font-size: 0.68rem;
+    }
+    .admin-media-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin: 0.45rem 0 0.55rem;
+      position: sticky;
+      top: 0.35rem;
+      z-index: 3;
+      padding: 0.35rem;
+      border-radius: 10px;
+      background: var(--surface-strong);
+    }
+    .admin-media-toolbar .outline-button,
+    .admin-media-toolbar .primary-button {
+      min-height: 40px;
+      min-width: 0;
+      padding-inline: 0.75rem;
+      white-space: nowrap;
+    }
+    .admin-media-toolbar button:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+    .admin-url-details {
+      margin-top: 0.35rem;
+      max-width: 100%;
+    }
+    .admin-url-details summary {
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    .admin-url-details textarea {
+      max-height: 92px;
+      overflow-y: auto;
+      resize: vertical;
+    }
+    .media-preview-item.is-selected {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .image-upload-preview,
+    .gallery-upload-preview {
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding-bottom: 0.65rem;
     }
     .custom-picker-field { position: relative; display: grid; gap: 0.35rem; min-width: 0; }
     .custom-picker-label { color: var(--olive-dark); font-size: 0.88rem; font-weight: 650; }
@@ -1237,6 +1566,7 @@
 
     @media (max-width: 420px) {
       .page-shell { width: calc(100% - 1.5rem); }
+      .event-time-grid { grid-template-columns: minmax(0, 1fr) 82px 82px; }
       .wordmark { font-size: 0.66rem; letter-spacing: 0.14em; }
       .quiet-button { padding-inline: 0.75rem; font-size: 0.86rem; }
       .count-unit { padding-inline: 0.2rem; }
@@ -1244,6 +1574,8 @@
       .hero-actions { align-items: stretch; flex-direction: column; }
       .hero-actions a, .hero-actions button { width: 100%; }
       .rsvp-submit-row { grid-template-columns: 1fr; }
+      .rsvp-qr-block { grid-column: 1; grid-row: auto; grid-template-columns: 1fr; text-align: center; }
+      #rsvp-qr-open { width: 140px !important; justify-self: center; }
       .rsvp-submit-row .form-note,
       .rsvp-submit-row .form-status,
       .rsvp-submit-row .primary-button { grid-column: 1; grid-row: auto; justify-self: stretch; }
@@ -1288,7 +1620,14 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .reveal { opacity: 1; transform: none; }
-      .hero-image, .candle-flame, .confetti-bit { animation: none; }
+      .hero-image,
+      .hero-image.hero-effect-fade,
+      .hero-image.hero-effect-zoom,
+      .hero-image.hero-effect-slide,
+      .hero-image.hero-effect-flip,
+      .cake-illustration.is-changing,
+      .candle-flame,
+      .confetti-bit { animation: none; }
       .gallery-card,
       .event-card,
       .invitation-card { transform: none; }
@@ -1956,12 +2295,53 @@
       </div>
     </section>
 
+
+    <dialog class="qr-dialog" id="qr-dialog" aria-labelledby="qr-dialog-title">
+      <div class="qr-dialog-header">
+        <strong id="qr-dialog-title">Mã QR thiệp mời</strong>
+        <button class="outline-button" id="qr-dialog-close" type="button">Đóng</button>
+      </div>
+      <img id="qr-dialog-image" alt="Mã QR kích thước lớn">
+    </dialog>
+
+    <dialog class="gallery-lightbox" id="gallery-lightbox" aria-labelledby="gallery-lightbox-counter">
+      <div class="gallery-lightbox-grid">
+        <div class="gallery-lightbox-head">
+          <span class="gallery-lightbox-counter" id="gallery-lightbox-counter">1 / 1</span>
+          <button class="outline-button gallery-lightbox-close" id="gallery-lightbox-close" type="button">Đóng</button>
+        </div>
+        <img class="gallery-lightbox-image" id="gallery-lightbox-image" alt="Ảnh kỷ niệm phóng to">
+        <div class="gallery-lightbox-actions">
+          <button class="outline-button gallery-lightbox-close" id="gallery-lightbox-prev" type="button">← Trước</button>
+          <button class="outline-button gallery-lightbox-close" id="gallery-lightbox-next" type="button">Sau →</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="image-crop-dialog" id="image-crop-dialog" aria-labelledby="image-crop-title">
+      <div class="image-crop-header">
+        <div>
+          <p class="eyebrow">Căn khung ảnh</p>
+          <strong id="image-crop-title">Kéo ảnh để chọn vùng hiển thị</strong>
+        </div>
+        <button class="outline-button" id="image-crop-cancel" type="button">Hủy</button>
+      </div>
+      <canvas id="image-crop-canvas" width="900" height="675" aria-label="Khu vực xem trước và căn khung ảnh"></canvas>
+      <label class="image-crop-zoom" for="image-crop-zoom">
+        Phóng/thu
+        <input id="image-crop-zoom" type="range" min="1" max="3" step="0.05" value="1">
+      </label>
+      <p class="form-status" id="image-crop-status" role="status" aria-live="polite"></p>
+      <button class="primary-button" id="image-crop-apply" type="button">Dùng khung này</button>
+    </dialog>
+
+
     <section class="section cake-section" aria-labelledby="cake-title">
       <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
       <div class="page-shell cake-content">
         <p class="eyebrow">Ước một điều nhé</p>
         <h2 id="cake-title">Cùng thổi nến mừng sinh nhật</h2>
-        <svg class="cake-illustration" viewBox="0 0 320 240" role="img" aria-labelledby="cake-svg-title">
+        <svg class="cake-illustration" id="cake-illustration" viewBox="0 0 320 240" role="img" aria-labelledby="cake-svg-title">
           <title id="cake-svg-title">Bánh sinh nhật nhiều tầng với một ngọn nến đang cháy</title>
           <ellipse cx="160" cy="210" rx="118" ry="16" fill="#65704f" opacity=".12"></ellipse>
           <path class="cake-base" d="M56 155h208v43c0 11-9 20-20 20H76c-11 0-20-9-20-20z"></path>
@@ -1978,6 +2358,7 @@
           <button class="primary-button" id="blow-candles" type="button">Thổi nến &amp; Chúc mừng</button>
           <button class="outline-button" id="mic-blow-candles" type="button">Thổi bằng micro</button>
           <button class="outline-button" id="motion-toggle" type="button">Tạm dừng chuyển động</button>
+          <button class="outline-button" id="relight-candles" type="button" hidden>Đốt nến</button>
         </div>
         <p class="cake-status" id="cake-status" role="status" aria-live="polite"></p>
       </div>
@@ -1998,7 +2379,12 @@
           </div>
           <div class="field" id="guest-count-field">
             <label for="guest-count">Số khách đi cùng bạn</label>
-            <input id="guest-count" name="guests" type="number" inputmode="numeric" min="1" max="20" value="1">
+            <input id="guest-count" name="guests" type="number" inputmode="numeric" min="0" max="20" value="0">
+          </div>
+          <div class="field" id="guest-companion-field" hidden>
+            <label for="guest-companion">Đi cùng ai?
+              <input id="guest-companion" name="companion" maxlength="300" autocomplete="off" placeholder="Tên/mối quan hệ người đi cùng">
+            </label>
           </div>
           <fieldset>
             <legend class="choice-legend">Bạn có thể tham dự không?</legend>
@@ -2022,11 +2408,21 @@
           <div class="rsvp-submit-row">
             <p class="form-note">Tên là thông tin bắt buộc. Số khách đi cùng tối đa 20 người.</p>
             <p class="form-status" id="rsvp-status" role="status" aria-live="polite"></p>
+            <div class="rsvp-qr-block" id="rsvp-qr-block" hidden>
+              <div class="rsvp-qr-heading">
+                <strong>Chuyển khoản QR (không bắt buộc)</strong>
+                <span>Không chuyển khoản vẫn có thể gửi lời hồi đáp.</span>
+              </div>
+              <button class="qr-image-button" id="rsvp-qr-open" type="button" aria-label="Phóng to mã QR chuyển khoản">
+                <img id="rsvp-qr-image" alt="Mã QR chuyển khoản" loading="lazy">
+              </button>
+            </div>
             <button class="primary-button" id="rsvp-submit" type="submit">Gửi hồi đáp</button>
           </div>
         </form>
       </div>
     </section>
+
   </main>
 
   <footer class="page-shell footer">
@@ -2038,6 +2434,7 @@
   </footer>
 
   <audio id="background-music" loop preload="none"></audio>
+  <div id="youtube-music-player" aria-hidden="true"></div>
 
   <dialog id="welcome-dialog" aria-labelledby="welcome-title" aria-describedby="welcome-description">
     <div class="envelope-shell">
@@ -2099,7 +2496,12 @@
             <div class="label-preview-grid" id="label-preview-grid" aria-label="Xem trước kiểu nhãn tiêu đề"></div>
           </div>
           <label for="config-date">Ngày và giờ
-            <input id="config-date" name="eventDateTime" type="datetime-local">
+            <div class="event-time-grid">
+              <input id="config-date-day" type="date" aria-label="Ngày tổ chức">
+              <select id="config-date-hour" aria-label="Giờ theo định dạng 24 giờ"><option value="">Giờ</option></select>
+              <select id="config-date-minute" aria-label="Phút"><option value="">Phút</option></select>
+            </div>
+            <input id="config-date" name="eventDateTime" type="hidden">
           </label>
           <label for="config-time-zone">Múi giờ tiệc (mã IANA)
             <input id="config-time-zone" name="eventTimeZone" list="time-zone-options" maxlength="100" required>
@@ -2150,8 +2552,58 @@
           <label for="config-dress">Dress code
             <input id="config-dress" name="dressCode" maxlength="200">
           </label>
+          <fieldset class="qr-admin-field">
+            <legend>Mã QR thiệp mời</legend>
+            <label for="config-qr-enabled">
+              <input id="config-qr-enabled" name="qrEnabled" type="checkbox">
+              Hiển thị mã QR trên trang thiệp
+            </label>
+            <label for="config-qr-dynamic">
+              <input id="config-qr-dynamic" name="qrDynamic" type="checkbox" checked>
+              Tự cập nhật QR theo tên người nhập và lời chúc
+            </label>
+            <label for="config-qr-title">Tiêu đề mã QR
+              <input id="config-qr-title" name="qrTitle" maxlength="120" placeholder="Quét để xem thiệp">
+            </label>
+            <label for="config-qr-note">Ghi chú ngắn
+              <input id="config-qr-note" name="qrNote" maxlength="300" placeholder="Mở lại thiệp bằng điện thoại">
+            </label>
+            <label for="config-qr-content">Nội dung/URL để tự sinh mã QR
+              <textarea id="config-qr-content" name="qrContent" rows="2" maxlength="1000" placeholder="https://..."></textarea>
+            </label>
+            <label for="config-qr-image">Nguồn ảnh mã QR (URL HTTPS)
+              <input id="config-qr-image" name="qrImageUrl" type="url" inputmode="url" maxlength="2000" placeholder="Hoặc dán link ảnh mã QR">
+            </label>
+            <div class="qr-upload-control">
+              <input id="qr-image-file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+              <button class="outline-button" id="qr-image-upload" type="button">Tải ảnh QR chủ tiệc</button>
+              <p class="form-status" id="qr-image-status" role="status" aria-live="polite"></p>
+            </div>
+          </fieldset>
+          <label for="config-cake-style">Mẫu bánh sinh nhật mặc định
+            <select id="config-cake-style" name="cake_style">
+              <option value="classic-tier">Bánh 3 tầng truyền thống</option>
+              <option value="chocolate-drip">Sô-cô-la chảy hiện đại</option>
+              <option value="rainbow-confetti">Cầu vồng confetti</option>
+              <option value="fresh-fruit">Trái cây tươi</option>
+              <option value="vintage">Vintage cổ điển</option>
+              <option value="fresh-flower">Hoa tươi thanh lịch</option>
+              <option value="strawberry-cream">Dâu tây kem sữa</option>
+              <option value="korean-bento">Bento Hàn Quốc</option>
+              <option value="bear-cat">Bánh gấu/mèo đáng yêu</option>
+            </select>
+          </label>
+          <label for="config-cake-tiers">Số tầng bánh
+            <select id="config-cake-tiers" name="cake_tiers">
+              <option value="1">1 tầng</option>
+              <option value="2">2 tầng</option>
+              <option value="3">3 tầng</option>
+              <option value="4">4 tầng</option>
+            </select>
+          </label>
           <label for="config-music">Link nhạc nền (URL HTTPS)
             <input id="config-music" name="musicUrl" type="url" inputmode="url" autocomplete="url" maxlength="2000">
+            <span class="admin-help">Hỗ trợ YouTube (watch/youtu.be/shorts) và file trực tiếp .mp3, .m4a hoặc .ogg.</span>
           </label>
           <div class="music-upload-control">
             <input id="music-file" type="file" accept="audio/*" hidden>
@@ -2159,25 +2611,54 @@
             <div class="music-upload-preview" id="music-upload-preview" hidden>
               <strong id="music-upload-name"></strong>
               <audio id="music-upload-audio" controls preload="metadata"></audio>
+              <div class="youtube-music-preview" id="youtube-music-preview" hidden></div>
             </div>
             <p class="form-status" id="music-upload-status" role="status" aria-live="polite"></p>
           </div>
           <label for="config-hero-image">Link ảnh chủ tiệc (hero_image)
-            <input id="config-hero-image" name="hero_image" type="url" inputmode="url" autocomplete="url" maxlength="2000">
+            <details class="admin-url-details">
+              <summary>Thu gọn link ảnh thô · tối đa 5 ảnh</summary>
+              <textarea id="config-hero-image" name="hero_image" rows="2" maxlength="2000" placeholder="Mỗi URL một dòng, tối đa 5 ảnh"></textarea>
+            </details>
+            <span class="admin-help" id="hero-image-count">Đã đăng: 0 / 5 ảnh · Còn 5 slot</span>
           </label>
+          <label for="config-hero-effect">Hiệu ứng ảnh chủ tiệc
+            <select id="config-hero-effect" name="heroEffect">
+              <option value="fade">Fade — Mờ dần êm ái</option>
+              <option value="zoom">Zoom — Phóng nhẹ điện ảnh</option>
+              <option value="slide">Slide — Trượt ngang</option>
+              <option value="flip">Flip — Lật nhẹ</option>
+            </select>
+          </label>
+          <div class="admin-media-toolbar" aria-label="Thao tác ảnh chủ tiệc">
+            <button class="outline-button" id="hero-media-select" type="button">Chọn ảnh</button>
+            <button class="outline-button" id="hero-media-replace" type="button" disabled>Thay thế</button>
+            <button class="outline-button" id="hero-media-edit" type="button" disabled>Sửa khung</button>
+            <button class="outline-button" id="hero-media-delete" type="button" disabled>Xóa</button>
+          </div>
           <div class="image-upload-control">
-            <input id="hero-image-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
-            <button class="outline-button" id="hero-image-upload" type="button">Tải ảnh lên</button>
+            <input id="hero-image-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden>
+            <input id="hero-replace-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+            <button class="outline-button" id="hero-image-upload" type="button">Chọn &amp; tải lên</button>
             <div class="image-upload-preview" id="hero-image-preview" aria-label="Xem trước ảnh chủ tiệc"></div>
             <p class="form-status" id="hero-image-status" role="status" aria-live="polite"></p>
           </div>
           <label for="config-gallery-images">Link ảnh kỷ niệm (gallery_images)
-            <textarea id="config-gallery-images" name="gallery_images" rows="5" maxlength="2000" placeholder="Mỗi URL một dòng"></textarea>
-            <span class="admin-help">Nhập mỗi URL ảnh trên một dòng. Chỉ hiển thị liên kết HTTP hoặc HTTPS.</span>
+            <details class="admin-url-details">
+              <summary>Thu gọn link ảnh thô · tối đa 100 ảnh</summary>
+              <textarea id="config-gallery-images" name="gallery_images" rows="2" maxlength="2000" placeholder="Mỗi URL một dòng"></textarea>
+            </details>
+            <span class="admin-help" id="gallery-image-count">Đã đăng: 0 / 100 ảnh · Còn 100 slot</span>
           </label>
+          <div class="admin-media-toolbar" aria-label="Thao tác ảnh kỷ niệm">
+            <button class="outline-button" id="gallery-media-select" type="button">Chọn ảnh</button>
+            <button class="outline-button" id="gallery-media-replace" type="button" disabled>Thay thế</button>
+            <button class="outline-button" id="gallery-media-delete" type="button" disabled>Xóa</button>
+          </div>
           <div class="image-upload-control">
             <input id="gallery-image-files" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden>
-            <button class="outline-button" id="gallery-image-upload" type="button">Tải ảnh lên</button>
+            <input id="gallery-replace-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+            <button class="outline-button" id="gallery-image-upload" type="button">Chọn &amp; tải lên</button>
             <div class="gallery-upload-preview" id="gallery-image-preview" aria-label="Xem trước ảnh kỷ niệm"></div>
             <p class="form-status" id="gallery-image-status" role="status" aria-live="polite"></p>
           </div>
@@ -2256,7 +2737,55 @@
         dressCode: '',
         musicUrl: '',
         hero_image: '',
-        gallery_images: ''
+        heroEffect: 'fade',
+        gallery_images: '',
+        cake_style: 'classic-tier',
+        cake_tiers: '3',
+        qrEnabled: false,
+        qrDynamic: true,
+        qrTitle: 'Quét mã QR',
+        qrNote: '',
+        qrContent: '',
+        qrImageUrl: '',
+        cake_tiers: '3'
+      };
+      const CAKE_STYLES = {
+        'classic-tier': {
+          name: 'Truyền thống',
+          svg: `<ellipse cx="160" cy="210" rx="118" ry="16" fill="#65704f" opacity=".12"/><rect x="56" y="155" width="208" height="63" rx="20" fill="#d6a86a"/><path d="M56 155c0-9 10-15 22-15 13 0 18 10 31 10s17-11 30-11 18 12 31 12 18-12 31-12 18 12 31 12 19-11 32-11v30H56z" fill="#fff7ed"/><rect x="76" y="104" width="168" height="51" rx="17" fill="#c98a64"/><path d="M76 104c10-9 18-12 28-12s16 10 27 10 16-11 27-11 18 10 29 10 15-10 27-10 19 5 30 13v24H76z" fill="#fff3d7"/><rect x="100" y="72" width="120" height="44" rx="15" fill="#e5c15b"/><path d="M100 73c10-8 17-10 25-10 9 0 15 8 24 8s14-9 23-9 16 9 25 9 14-7 23-8v22H100z" fill="#fff9ef"/><rect class="candle" x="155" y="34" width="10" height="38" rx="4"/><path class="candle-flame" d="M160 7c-15 17-9 26 0 27s16-10 0-27z"/><circle cx="160" cy="218" r="4" fill="#65704f"/>`
+        },
+        'chocolate-drip': {
+          name: 'Sô-cô-la',
+          svg: `<ellipse cx="160" cy="210" rx="118" ry="16" fill="#4b3027" opacity=".12"/><rect x="55" y="115" width="210" height="103" rx="24" fill="#6d4132"/><path d="M55 116h210v28c-12 8-18 20-30 20-12 0-14-18-28-18-14 0-17 28-32 28-13 0-13-24-27-24-15 0-17 26-31 26-12 0-13-22-27-22-13 0-16 14-35 14z" fill="#3a2119"/><rect x="92" y="82" width="136" height="58" rx="18" fill="#8d5a42"/><path d="M92 82h136v18c-10 8-18 10-28 3-10-7-18-1-27 7-9 8-18 3-28-4-10-7-19-2-28 4-9 6-16-2-25-5z" fill="#321a12"/><rect class="candle" x="155" y="38" width="10" height="44" rx="4"/><path class="candle-flame" d="M160 10c-14 16-8 25 0 27s15-11 0-27z"/>`
+        },
+        'rainbow-confetti': {
+          name: 'Confetti',
+          svg: `<ellipse cx="160" cy="210" rx="118" ry="16" fill="#8ba3a0" opacity=".12"/><rect x="62" y="125" width="196" height="93" rx="28" fill="#9ec7ef"/><rect x="88" y="88" width="144" height="58" rx="20" fill="#d8b4ff"/><rect x="112" y="58" width="96" height="50" rx="16" fill="#ffd166"/><g fill="#ff6b8a"><circle cx="82" cy="150" r="5"/><circle cx="128" cy="128" r="5"/><circle cx="198" cy="148" r="5"/></g><g fill="#54d3a7"><circle cx="105" cy="182" r="5"/><circle cx="174" cy="184" r="5"/><circle cx="224" cy="126" r="5"/></g><g fill="#f4a261"><rect x="145" y="92" width="8" height="4" rx="2"/><rect x="209" y="94" width="8" height="4" rx="2"/>          <rect x="86" y="194" width="8" height="4" rx="2"/></g><rect class="candle" x="155" y="22" width="10" height="36" rx="4"/><path class="candle-flame" d="M160 4c-14 15-8 24 0 26s15-10 0-26z"/>`
+        },
+        'fresh-fruit': {
+          name: 'Trái cây',
+          svg: `<ellipse cx="160" cy="210" rx="118" ry="16" fill="#65704f" opacity=".12"/><rect x="66" y="112" width="188" height="106" rx="28" fill="#dca67c"/><rect x="92" y="78" width="136" height="52" rx="20" fill="#fff0c9"/><g fill="#ef9a78"><circle cx="112" cy="96" r="12"/><circle cx="160" cy="92" r="12"/><circle cx="208" cy="96" r="12"/></g><g fill="#6fa36f"><circle cx="112" cy="96" r="5"/><circle cx="160" cy="92" r="5"/><circle cx="208" cy="96" r="5"/></g><path d="M66 112c20 14 40 14 60 0s40-14 62 0 42 14 66 0v34H66z" fill="#fff8df"/><rect class="candle" x="155" y="38" width="10" height="40" rx="4"/><path class="candle-flame" d="M160 10c-14 16-8 25 0 27s15-11 0-27z"/>`
+        },
+        'vintage': {
+          name: 'Vintage',
+          svg: `<ellipse cx="160" cy="210" rx="118" ry="16" fill="#b58b67" opacity=".12"/><rect x="58" y="145" width="204" height="73" rx="22" fill="#f0dfc2"/><rect x="82" y="103" width="156" height="58" rx="18" fill="#d9bd99"/><rect x="108" y="68" width="104" height="48" rx="14" fill="#f7edda"/><g fill="#a96f61" opacity=".7"><circle cx="82" cy="170" r="4"/><circle cx="112" cy="190" r="4"/><circle cx="145" cy="168" r="4"/><circle cx="178" cy="192" r="4"/><circle cx="210" cy="164" r="4"/></g><path d="M108 68c14 8 27 8 41 0s27-8 63 0v28H108z" fill="#fff9ed"/><rect class="candle" x="155" y="30" width="10" height="38" rx="4"/><path class="candle-flame" d="M160 4c-14 15-8 24 0 26s15-10 0-26z"/>`
+        },
+        'fresh-flower': {
+          name: 'Hoa tươi',
+          svg: `<ellipse cx="160" cy="210" rx="118" ry="16" fill="#65704f" opacity=".12"/><rect x="62" y="118" width="196" height="100" rx="26" fill="#f5e3d5"/><rect x="96" y="82" width="128" height="52" rx="18" fill="#fffaf2"/><g fill="#e8a1ad"><circle cx="112" cy="82" r="10"/><circle cx="160" cy="72" r="11"/><circle cx="208" cy="82" r="10"/></g><g fill="#65704f"><circle cx="112" cy="82" r="3"/><circle cx="160" cy="72" r="3"/><circle cx="208" cy="82" r="3"/></g><path d="M62 118c20 12 40 12 60 0s40-12 62 0 42 12 74 0v30H62z" fill="#fff5ea"/><rect class="candle" x="155" y="38" width="10" height="34" rx="4"/><path class="candle-flame" d="M160 10c-14 16-8 25 0 27s15-11 0-27z"/>`
+        },
+        'strawberry-cream': {
+          name: 'Dâu kem',
+          svg: `<ellipse cx="160" cy="210" rx="118" ry="16" fill="#d78c75" opacity=".12"/><rect x="64" y="118" width="192" height="100" rx="24" fill="#f8d6d8"/><rect x="98" y="82" width="124" height="52" rx="18" fill="#fff7f4"/><g fill="#d95f72"><path d="M112 94c12-16 28 0 18 18-5 9-18 9-23 0-5-8-2-14 5-18z"/><path d="M160 86c12-16 28 0 18 18-5 9-18 9-23 0-5-8-2-14 5-18z"/><path d="M208 94c12-16 28 0 18 18-5 9-18 9-23 0-5-8-2-14 5-18z"/></g><path d="M64 118c18 12 38 12 58 0s38-12 58 0 38 12 78 0v32H64z" fill="#fffdf8"/><rect class="candle" x="155" y="38" width="10" height="44" rx="4"/><path class="candle-flame" d="M160 10c-14 16-8 25 0 27s15-11 0-27z"/>`
+        },
+        'korean-bento': {
+          name: 'Bento',
+          svg: `<ellipse cx="160" cy="210" rx="118" ry="16" fill="#c58ab2" opacity=".12"/><rect x="78" y="102" width="164" height="116" rx="18" fill="#f5eadf"/><rect x="96" y="120" width="128" height="78" rx="12" fill="#fff8ee"/><path d="M126 146c18-22 50-22 68 0-12 24-56 24-68 0z" fill="#f6b7c6"/><circle cx="160" cy="145" r="8" fill="#fff4c9"/><g fill="#6e8e65"><circle cx="116" cy="142" r="4"/><circle cx="204" cy="142" r="4"/></g><rect class="candle" x="155" y="60" width="10" height="42" rx="4"/><path class="candle-flame" d="M160 32c-14 16-8 25 0 27s15-11 0-27z"/>`
+        },
+        'bear-cat': {
+          name: 'Gấu/Mèo',
+          svg: `<ellipse cx="160" cy="210" rx="118" ry="16" fill="#a78b70" opacity=".12"/><rect x="78" y="116" width="164" height="102" rx="36" fill="#d2a66f"/><circle cx="98" cy="118" r="28" fill="#d2a66f"/><circle cx="222" cy="118" r="28" fill="#d2a66f"/><circle cx="98" cy="118" r="12" fill="#efc99a"/><circle cx="222" cy="118" r="12" fill="#efc99a"/><circle cx="138" cy="158" r="5" fill="#4b3728"/><circle cx="182" cy="158" r="5" fill="#4b3728"/><path d="M160 164c-8 0-12 7-12 12 7 5 17 5 24 0 0-5-4-12-12-12z" fill="#4b3728"/><rect class="candle" x="155" y="74" width="10" height="42" rx="4"/><path class="candle-flame" d="M160 46c-14 16-8 25 0 27s15-11 0-27z"/>`
+        }
       };
       const THEME_IDS = [
         'editorial-cream',
@@ -2428,19 +2957,31 @@
       const audio = $('#background-music');
       const topbarLabel = $('#topbar-label');
       const heroImageFile = $('#hero-image-file');
+      const heroReplaceFile = $('#hero-replace-file');
       const heroImageUpload = $('#hero-image-upload');
       const heroImagePreview = $('#hero-image-preview');
       const heroImageStatus = $('#hero-image-status');
+      const heroImageCount = $('#hero-image-count');
       const galleryImageFiles = $('#gallery-image-files');
+      const galleryReplaceFile = $('#gallery-replace-file');
       const galleryImageUpload = $('#gallery-image-upload');
       const galleryImagePreview = $('#gallery-image-preview');
       const galleryImageStatus = $('#gallery-image-status');
+      const galleryImageCount = $('#gallery-image-count');
       const musicFile = $('#music-file');
       const musicUpload = $('#music-upload');
       const musicUploadPreview = $('#music-upload-preview');
       const musicUploadName = $('#music-upload-name');
       const musicUploadAudio = $('#music-upload-audio');
       const musicUploadStatus = $('#music-upload-status');
+      const youtubeMusicPreview = $('#youtube-music-preview');
+      const cakeStylePicker = $('#cake-style-picker');
+      const cakeStyleField = $('#config-cake-style');
+      const cakeTiersField = $('#config-cake-tiers');
+      const qrCompositeCanvas = $('#qr-composite-canvas');
+      const qrImageFile = $('#qr-image-file');
+      const qrImageUpload = $('#qr-image-upload');
+      const qrImageStatus = $('#qr-image-status');
       let config = { ...defaults };
       let adminPin = '';
       let previewAdminPin = '';
@@ -2454,6 +2995,27 @@
       let temporalPromise = null;
       let countdownGeneration = 0;
       let revealObserver = null;
+      let youtubeApiPromise = null;
+      let youtubeMusicPlayer = null;
+      let youtubePreviewPlayer = null;
+      let youtubePreviewVideoId = '';
+      let heroSlideshowTimer = null;
+      let heroSlideshowIndex = 0;
+      let lightboxUrls = [];
+      let lightboxIndex = 0;
+      let cropSession = null;
+      let cropImage = null;
+      let cropPanX = 0;
+      let cropPanY = 0;
+      let cropPointer = null;
+      let heroReplaceIndex = -1;
+      let galleryReplaceIndex = -1;
+      let selectedHeroIndex = -1;
+      let selectedGalleryIndex = -1;
+      let musicManuallyMuted = false;
+      let musicFirstInteractionBound = false;
+      let musicSource = 'none';
+      let musicWasPlayingBeforeHidden = false;
       const observeReveals = (root) => {
         const elements = root.querySelectorAll('.reveal');
         if (revealObserver) {
@@ -2743,6 +3305,376 @@
         }
       }
 
+      function splitImageUrls(value, limit) {
+        return String(value || '')
+          .split(/[\n,]+/)
+          .map((item) => safeHttpUrl(item.trim()))
+          .filter(Boolean)
+          .filter((item, index, all) => all.indexOf(item) === index)
+          .slice(0, limit);
+      }
+
+      function resolveQrImageUrl(values = {}) {
+        const directImage = safeHttpUrl(values.qrImageUrl);
+        if (directImage) return directImage;
+        const content = String(values.qrContent || '').trim();
+        if (!content) return '';
+        return `https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=12&data=${encodeURIComponent(content)}`;
+      }
+
+      function isQrEnabled(value) {
+        const normalized = String(value == null ? '' : value).trim().toLowerCase();
+        return value === true || ['true','1','yes','on','enabled'].includes(normalized);
+      }
+
+      function getQrEnabled(values = {}) {
+        return isQrEnabled(values.qrEnabled ?? values.qr_enabled ?? values.showQr ?? values.qrShow);
+      }
+
+      function buildDynamicQrContent() {
+        const name = String($('#guest-name')?.value || '').trim();
+        const wish = String($('#guest-wish')?.value || '').trim();
+        const url = new URL(window.location.href);
+        url.searchParams.delete('vscode-livepreview');
+        if (name) url.searchParams.set('guest', name);
+        else url.searchParams.delete('guest');
+        if (wish) url.searchParams.set('wish', wish);
+        else url.searchParams.delete('wish');
+        url.hash = 'rsvp';
+        return url.toString();
+      }
+
+      function resolveDynamicQrUrl(values = {}) {
+        const ownerSource = normalizeGoogleDriveImageUrl(
+          values.qrImageUrl || values.qr_image || values.qrImage ||
+          values.qrSource || values.qr_source || ''
+        );
+        if (ownerSource) return ownerSource;
+        const directContent = safeHttpUrl(values.qrContent || values.qr_content || '');
+        return directContent || '';
+      }
+
+      function wrapCanvasText(context, text, x, y, maxWidth, lineHeight, maxLines) {
+        const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+        const lines = [];
+        let line = '';
+        words.forEach((word) => {
+          const test = line ? `${line} ${word}` : word;
+          if (context.measureText(test).width > maxWidth && line) {
+            lines.push(line);
+            line = word;
+          } else {
+            line = test;
+          }
+        });
+        if (line) lines.push(line);
+        lines.slice(0, maxLines).forEach((item, index) => context.fillText(item, x, y + index * lineHeight));
+        return Math.min(lines.length, maxLines);
+      }
+
+      async function drawQrComposite(sourceUrl) {
+        const canvas = $('#qr-composite-canvas');
+        const image = $('#qr-image');
+        const download = $('#qr-download');
+        if (!canvas || !image || !sourceUrl) return;
+        try {
+          const qrImage = new Image();
+          qrImage.crossOrigin = 'anonymous';
+          qrImage.decoding = 'async';
+          await new Promise((resolve, reject) => {
+            qrImage.onload = resolve;
+            qrImage.onerror = reject;
+            qrImage.src = sourceUrl;
+          });
+          const context = canvas.getContext('2d');
+          canvas.width = 600;
+          canvas.height = 700;
+          const surface = getComputedStyle(document.documentElement).getPropertyValue('--surface-strong') || '#fff';
+          context.fillStyle = surface.trim() || '#fff';
+          context.fillRect(0, 0, canvas.width, canvas.height);
+          context.fillStyle = '#fff';
+          context.fillRect(40, 40, 520, 520);
+          context.drawImage(qrImage, 48, 48, 504, 504);
+          context.fillStyle = '#292b23';
+          context.textAlign = 'center';
+          context.font = '700 34px sans-serif';
+          const name = String($('#guest-name')?.value || '').trim();
+          wrapCanvasText(context, name ? `Từ ${name}` : 'Thiệp mời sinh nhật', 300, 600, 520, 42, 2);
+          context.font = '24px sans-serif';
+          const wish = String($('#guest-wish')?.value || '').trim();
+          if (wish) wrapCanvasText(context, wish, 300, 650, 520, 32, 2);
+          image.hidden = true;
+          canvas.hidden = false;
+          if (download) download.hidden = false;
+        } catch {
+          image.hidden = false;
+          canvas.hidden = true;
+          if (download) download.hidden = true;
+        }
+      }
+
+      function refreshDynamicQr() {
+        if (!getQrEnabled(config)) return;
+        const qrUrl = resolveDynamicQrUrl(config);
+        if (!qrUrl) return;
+        const canvas = $('#qr-composite-canvas');
+        if (!canvas) return;
+        const qrImage = $('#qr-image');
+        const qrDialogImage = $('#qr-dialog-image');
+        if (qrImage) qrImage.src = qrUrl;
+        drawQrComposite(qrUrl);
+        if ($('#qr-dialog')?.open && qrDialogImage) qrDialogImage.src = qrUrl;
+      }
+
+      function extractGoogleDriveFileId(value) {
+        const url = safeHttpUrl(value);
+        if (!url) return '';
+        try {
+          const parsed = new URL(url);
+          if (!/(^|\.)googleusercontent\.com$/.test(parsed.hostname) &&
+              !/(^|\.)drive\.google\.com$/.test(parsed.hostname) &&
+              !/(^|\.)google\.com$/.test(parsed.hostname)) return '';
+        } catch {
+          return '';
+        }
+        const match = /(?:\/d\/|[?&]id=)([a-zA-Z0-9_-]+)/.exec(url);
+        return match ? match[1] : '';
+      }
+
+      function normalizeGoogleDriveImageUrl(value) {
+        const url = safeHttpUrl(value);
+        if (!url) return '';
+        const fileId = extractGoogleDriveFileId(url);
+        if (!fileId) return url;
+        return `https://lh3.googleusercontent.com/d/${fileId}`;
+      }
+
+      function googleDriveImageFallbackUrls(value) {
+        const url = normalizeGoogleDriveImageUrl(value);
+        const fileId = extractGoogleDriveFileId(value);
+        if (!fileId) return [url].filter(Boolean);
+        return [
+          url,
+          `https://drive.google.com/uc?export=view&id=${fileId}`,
+          `https://drive.usercontent.google.com/download?id=${fileId}&export=view`
+        ];
+      }
+
+      function attachImageFallbacks(image, value) {
+        const candidates = googleDriveImageFallbackUrls(value);
+        let candidateIndex = 0;
+        if (!candidates.length) {
+          image.hidden = true;
+          return;
+        }
+        image.onerror = () => {
+          candidateIndex += 1;
+          if (candidateIndex < candidates.length) {
+            image.src = candidates[candidateIndex];
+          } else {
+            image.onerror = null;
+            image.hidden = true;
+            image.removeAttribute('src');
+          }
+        };
+        image.hidden = false;
+        image.src = candidates[0];
+      }
+
+      function isYouTubeUrl(value) {
+        const url = safeHttpUrl(value);
+        if (!url) return false;
+        try {
+          const parsed = new URL(url);
+          return parsed.hostname === 'youtu.be' ||
+            parsed.hostname === 'youtube.com' ||
+            parsed.hostname.endsWith('.youtube.com') ||
+            parsed.hostname === 'youtube-nocookie.com' ||
+            parsed.hostname.endsWith('.youtube-nocookie.com');
+        } catch {
+          return false;
+        }
+      }
+
+      function extractYouTubeVideoId(value) {
+        const url = safeHttpUrl(value);
+        if (!url) return '';
+        try {
+          const parsed = new URL(url);
+          const host = parsed.hostname.toLowerCase().replace(/^www\./, '');
+          let candidate = '';
+          if (host === 'youtu.be') {
+            candidate = parsed.pathname.split('/').filter(Boolean)[0] || '';
+          } else if (host === 'youtube.com' || host.endsWith('.youtube.com') ||
+                     host === 'youtube-nocookie.com' || host.endsWith('.youtube-nocookie.com')) {
+            if (parsed.pathname === '/watch') candidate = parsed.searchParams.get('v') || '';
+            else {
+              const parts = parsed.pathname.split('/').filter(Boolean);
+              if (parts[0] === 'shorts' || parts[0] === 'embed' || parts[0] === 'live') {
+                candidate = parts[1] || '';
+              }
+            }
+          }
+          return /^[a-zA-Z0-9_-]{6,15}$/.test(candidate) ? candidate : '';
+        } catch {
+          return '';
+        }
+      }
+
+      function isDirectAudioUrl(value) {
+        const url = safeHttpUrl(value);
+        if (!url) return false;
+        try {
+          const parsed = new URL(url);
+          return /\.(mp3|m4a|aac|ogg|wav|flac|opus)$/i.test(parsed.pathname);
+        } catch {
+          return false;
+        }
+      }
+
+      function setMusicButtonPlaying(isPlaying) {
+        const button = $('#music-toggle');
+        button.textContent = isPlaying ? 'Tắt nhạc' : 'Phát nhạc';
+        button.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
+      }
+
+      async function attemptMusicPlay() {
+        if (musicManuallyMuted) return false;
+        const button = $('#music-toggle');
+        try {
+          if (musicSource === 'youtube' && youtubeMusicPlayer) {
+            youtubeMusicPlayer.playVideo();
+            setMusicButtonPlaying(true);
+            return true;
+          }
+          if (musicSource === 'audio' && audio.getAttribute('src')) {
+            await audio.play();
+            setMusicButtonPlaying(true);
+            return true;
+          }
+        } catch {
+          setMusicButtonPlaying(false);
+        }
+        return false;
+      }
+
+      function bindFirstMusicInteraction() {
+        if (musicFirstInteractionBound) return;
+        musicFirstInteractionBound = true;
+        const handler = (event) => {
+          if (event.target && event.target.closest && event.target.closest('#music-toggle')) return;
+          document.removeEventListener('pointerdown', handler);
+          document.removeEventListener('keydown', handler);
+          attemptMusicPlay();
+        };
+        document.addEventListener('pointerdown', handler, { passive: true });
+        document.addEventListener('keydown', handler);
+      }
+
+      function pauseMusic() {
+        if (musicSource === 'youtube' && youtubeMusicPlayer) {
+          try { youtubeMusicPlayer.pauseVideo(); } catch {}
+        } else if (musicSource === 'audio') {
+          audio.pause();
+        }
+        setMusicButtonPlaying(false);
+      }
+
+      function loadYouTubeIframeApi() {
+        if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
+        if (youtubeApiPromise) return youtubeApiPromise;
+        youtubeApiPromise = new Promise((resolve, reject) => {
+          const previousReady = window.onYouTubeIframeAPIReady;
+          window.onYouTubeIframeAPIReady = () => {
+            if (typeof previousReady === 'function') previousReady();
+            resolve(window.YT);
+          };
+          const script = document.querySelector('script[data-youtube-iframe-api]');
+          if (!script) {
+            const apiScript = document.createElement('script');
+            apiScript.src = 'https://www.youtube.com/iframe_api';
+            apiScript.async = true;
+            apiScript.dataset.youtubeIframeApi = 'true';
+            apiScript.onerror = () => {
+              youtubeApiPromise = null;
+              reject(new Error('Không tải được YouTube IFrame API.'));
+            };
+            document.head.append(apiScript);
+          }
+        });
+        return youtubeApiPromise;
+      }
+
+      function destroyYouTubePlayer(player) {
+        if (!player) return;
+        try {
+          player.destroy();
+        } catch {
+          // Ignore stale YouTube player instances.
+        }
+      }
+
+      async function configureYouTubeMusic(videoId) {
+        const musicButton = $('#music-toggle');
+        audio.pause();
+        audio.removeAttribute('src');
+        destroyYouTubePlayer(youtubeMusicPlayer);
+        youtubeMusicPlayer = null;
+        musicButton.disabled = true;
+        musicButton.textContent = 'Đang tải nhạc YouTube…';
+        try {
+          const YTApi = await loadYouTubeIframeApi();
+          youtubeMusicPlayer = new YTApi.Player('youtube-music-player', {
+            width: 1,
+            height: 1,
+            videoId,
+            playerVars: {
+              autoplay: 0,
+              controls: 0,
+              loop: 1,
+              playlist: videoId,
+              playsinline: 1,
+              rel: 0,
+              origin: window.location.origin
+            },
+            events: {
+              onReady: () => {
+                musicButton.disabled = false;
+                musicButton.textContent = 'Phát nhạc';
+                musicButton.setAttribute('aria-pressed', 'false');
+                attemptMusicPlay();
+              },
+              onStateChange: (event) => {
+                const state = event.data;
+                if (state === YTApi.PlayerState.PLAYING) {
+                  musicButton.textContent = 'Tắt nhạc';
+                  musicButton.setAttribute('aria-pressed', 'true');
+                } else if (state === YTApi.PlayerState.PAUSED) {
+                  musicButton.textContent = 'Phát nhạc';
+                  musicButton.setAttribute('aria-pressed', 'false');
+                } else if (state === YTApi.PlayerState.ENDED) {
+                  try {
+                    youtubeMusicPlayer.seekTo(0, true);
+                    youtubeMusicPlayer.playVideo();
+                  } catch {
+                    musicButton.textContent = 'Phát nhạc';
+                  }
+                }
+              },
+              onError: () => {
+                musicButton.disabled = false;
+                musicButton.textContent = 'Thử phát nhạc';
+                setStatus(rsvpStatus, 'YouTube không phát được video này. Có thể do giới hạn nhúng, quyền riêng tư hoặc video đã xóa.', true);
+              }
+            }
+          });
+        } catch (error) {
+          musicButton.disabled = false;
+          musicButton.textContent = 'Thử phát nhạc';
+          setStatus(rsvpStatus, error.message || 'Không thể khởi tạo trình phát YouTube.', true);
+        }
+      }
+
       function resolveMapUrl(value, venue) {
         const mapValue = String(value || '').trim();
         const directUrl = safeHttpUrl(mapValue);
@@ -2785,34 +3717,74 @@
       }
 
       function parseLocalDateTime(value) {
-        const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(String(value || '').trim());
-        if (!match) return null;
-        const [year, month, day, hour, minute, second] = match.slice(1).map((part) => Number(part || 0));
+        const raw = String(value || '').trim();
+        let match = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?$/.exec(raw);
+        if (!match) {
+          match = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2}))?)?$/.exec(raw);
+        }
+        if (!match) {
+          const slashMatch = /^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?$/.exec(raw);
+          if (!slashMatch) return null;
+          match = [raw, slashMatch[3], slashMatch[2].padStart(2, '0'), slashMatch[1].padStart(2, '0'),
+            (slashMatch[4] || '00').padStart(2, '0'), (slashMatch[5] || '00').padStart(2, '0'),
+            (slashMatch[6] || '00').padStart(2, '0')];
+        }
+        const year = Number(match[1]);
+        const month = Number(match[2]);
+        const day = Number(match[3]);
+        const hour = Number(match[4] || 0);
+        const minute = Number(match[5] || 0);
+        const second = Number(match[6] || 0);
+        if (year < 1970 || month < 1 || month > 12 || day < 1 || day > 31 ||
+            hour > 23 || minute > 59 || second > 59) return null;
         const date = new Date(Date.UTC(year, month - 1, day, hour, minute, second));
-        if (
-          date.getUTCFullYear() !== year ||
-          date.getUTCMonth() !== month - 1 ||
-          date.getUTCDate() !== day ||
-          date.getUTCHours() !== hour ||
-          date.getUTCMinutes() !== minute ||
-          date.getUTCSeconds() !== second
-        ) return null;
+        if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 ||
+            date.getUTCDate() !== day) return null;
         return {
           date,
-          value: `${match[1]}-${match[2]}-${match[3]}T${match[4]}:${match[5]}${match[6] ? `:${match[6]}` : ''}`
+          value: `${String(year).padStart(4, '0')}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}T${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}${second ? `:${String(second).padStart(2, '0')}` : ''}`,
+          parts: { year, month, day, hour, minute, second }
         };
       }
 
       function formatDate(value, timeZone) {
         if (!value) return '';
         const localDateTime = parseLocalDateTime(value);
-        const date = localDateTime ? localDateTime.date : new Date(value);
-        if (Number.isNaN(date.getTime())) return '';
-        return new Intl.DateTimeFormat('vi-VN', {
-          dateStyle: 'full',
-          timeStyle: 'short',
-          timeZone: localDateTime ? 'UTC' : timeZone
-        }).format(date);
+        let date;
+        let useZone = timeZone;
+        if (/(?:Z|[+-]\d{2}:?\d{2})$/i.test(String(value).trim())) {
+          date = new Date(value);
+          useZone = timeZone;
+        } else if (localDateTime) {
+          date = localDateTime.date;
+          useZone = 'UTC';
+        } else {
+          date = new Date(value);
+        }
+        if (!date || Number.isNaN(date.getTime())) return '';
+        try {
+          const dateText = new Intl.DateTimeFormat('vi-VN', {
+            dateStyle: 'full',
+            timeZone: useZone
+          }).format(date);
+          const timeText = new Intl.DateTimeFormat('vi-VN', {
+            hour: '2-digit',
+            minute: '2-digit',
+            hourCycle: 'h23',
+            timeZone: useZone
+          }).format(date);
+          return `${dateText} lúc ${timeText}`;
+        } catch {
+          const dateText = new Intl.DateTimeFormat('vi-VN', {
+            dateStyle: 'full',
+          }).format(date);
+          const timeText = new Intl.DateTimeFormat('vi-VN', {
+            hour: '2-digit',
+            minute: '2-digit',
+            hourCycle: 'h23'
+          }).format(date);
+          return `${dateText} lúc ${timeText}`;
+        }
       }
 
       function formatDateTimeLocal(date, timeZone) {
@@ -2883,22 +3855,166 @@
 
       function resolveEventInstant(value, timeZone, temporal) {
         const rawValue = String(value || '').trim();
-        if (/(?:Z|[+-]\d{2}:\d{2})$/i.test(rawValue)) {
-          return Number(temporal.Instant.from(rawValue).epochMilliseconds);
-        }
         const localDateTime = parseLocalDateTime(rawValue);
-        if (!localDateTime) throw new Error('Ngày hoặc giờ tiệc không hợp lệ.');
-        return Number(temporal.ZonedDateTime.from(
-          `${localDateTime.value}[${timeZone}]`,
-          { disambiguation: 'reject' }
-        ).epochMilliseconds);
+        if (/(?:Z|[+-]\d{2}:?\d{2})$/i.test(rawValue)) {
+          const explicitDate = new Date(rawValue);
+          if (!Number.isNaN(explicitDate.getTime())) return explicitDate.getTime();
+        }
+        if (!localDateTime) {
+          const fallbackDate = new Date(rawValue);
+          if (!Number.isNaN(fallbackDate.getTime())) return fallbackDate.getTime();
+          throw new Error('Ngày hoặc giờ tiệc không hợp lệ.');
+        }
+        if (temporal && temporal.ZonedDateTime) {
+          try {
+            return Number(temporal.ZonedDateTime.from(
+              `${localDateTime.value}[${timeZone}]`,
+              { disambiguation: 'compatible' }
+            ).epochMilliseconds);
+          } catch {
+            // Fallback below for browsers where the polyfill cannot load a zone.
+          }
+        }
+        return zonedWallTimeToEpoch(localDateTime.parts, timeZone);
+      }
+
+      function zonedWallTimeToEpoch(parts, timeZone) {
+        const wallUtc = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, parts.second);
+        let guess = wallUtc;
+        for (let index = 0; index < 3; index += 1) {
+          const displayed = new Intl.DateTimeFormat('en-CA', {
+            timeZone,
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hourCycle: 'h23'
+          }).formatToParts(new Date(guess));
+          const values = {};
+          displayed.forEach((part) => { values[part.type] = part.value; });
+          const displayedUtc = Date.UTC(
+            Number(values.year),
+            Number(values.month) - 1,
+            Number(values.day),
+            Number(values.hour),
+            Number(values.minute),
+            Number(values.second)
+          );
+          const difference = wallUtc - displayedUtc;
+          if (difference === 0) break;
+          guess += difference;
+        }
+        return guess;
+      }
+
+      function updateGalleryLightbox() {
+        if (!lightboxUrls.length) return;
+        const lightboxImage = $('#gallery-lightbox-image');
+        attachImageFallbacks(lightboxImage, lightboxUrls[lightboxIndex]);
+        lightboxImage.alt = `Ảnh kỷ niệm ${lightboxIndex + 1}`;
+        $('#gallery-lightbox-counter').textContent = `${lightboxIndex + 1} / ${lightboxUrls.length}`;
+      }
+
+      function openGalleryLightbox(urls, index) {
+        lightboxUrls = urls.slice();
+        lightboxIndex = Math.max(0, Math.min(index, lightboxUrls.length - 1));
+        updateGalleryLightbox();
+        const dialog = $('#gallery-lightbox');
+        if (!dialog.open) dialog.showModal();
+      }
+
+      function moveGalleryLightbox(direction) {
+        if (!lightboxUrls.length) return;
+        lightboxIndex = (lightboxIndex + direction + lightboxUrls.length) % lightboxUrls.length;
+        updateGalleryLightbox();
+      }
+
+      function buildTieredCakeSvg(baseSvg, tiers) {
+        const safeTiers = Math.max(1, Math.min(4, Number(tiers) || 3));
+        let tierShapes = '';
+        const palette = ['#d6a86a', '#c98a64', '#e5c15b', '#a96f61'];
+        for (let index = 0; index < safeTiers; index += 1) {
+          const top = 150 - index * 30;
+          const width = 208 - index * 36;
+          const left = 160 - width / 2;
+          const height = index === safeTiers - 1 ? 46 : 38;
+          tierShapes += `<rect x="${left}" y="${top}" width="${width}" height="${height}" rx="${safeTiers === 1 ? 24 : 18}" fill="${palette[index % palette.length]}" stroke="rgba(255,255,255,.35)" stroke-width="2"/><path d="M${left} ${top + 12}c${width * 0.14} 10 ${width * 0.28} 10 ${width * 0.42} 0s${width * 0.28}-10 ${width * 0.58} 0" fill="#fff7ed" opacity=".92"/>`;
+        }
+        const candleY = Math.max(18, 150 - safeTiers * 30 - 20);
+        return `${baseSvg
+          .replace(/<rect class="candle"[^>]*\/>/, '')
+          .replace(/<rect class="candle"[^>]*><\/rect>/, '')
+          .replace(/<path class="candle-flame"[^>]*d="[^"]*"[^>]*\/>/, '')
+          .replace(/<path class="candle-flame"[^>]*>.*<\/path>/, '')}<ellipse cx="160" cy="210" rx="118" ry="16" fill="#65704f" opacity=".12"/>${tierShapes}<rect class="candle" x="155" y="${candleY}" width="10" height="38" rx="4"/><path class="candle-flame" d="M160 ${candleY - 28}c-15 17-9 26 0 27s16-10 0-27z"/>`;
+      }
+
+      function renderCakeStyle(styleId, animate = true) {
+        const style = CAKE_STYLES[styleId] || CAKE_STYLES['classic-tier'];
+        const svg = $('#cake-illustration');
+        const tiers = Math.max(1, Math.min(4, Number(config.cake_tiers || defaults.cake_tiers)));
+        svg.innerHTML = `<title id="cake-svg-title">${style.name}</title>${buildTieredCakeSvg(style.svg, tiers)}`;
+        svg.classList.remove('is-changing');
+        if (animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          void svg.offsetWidth;
+          svg.classList.add('is-changing');
+        }
+        if (cakeStylePicker) {
+          cakeStylePicker.querySelectorAll('.cake-style-option').forEach((button) => {
+            const active = button.dataset.cakeStyle === (CAKE_STYLES[styleId] ? styleId : 'classic-tier');
+            button.classList.toggle('is-active', active);
+            button.setAttribute('aria-selected', active ? 'true' : 'false');
+            button.tabIndex = active ? 0 : -1;
+          });
+        }
+      }
+
+      function setupCakeStylePicker(initialStyle) {
+        if (!cakeStylePicker) {
+          renderCakeStyle(initialStyle, false);
+          return;
+        }
+        cakeStylePicker.replaceChildren();
+        Object.entries(CAKE_STYLES).forEach(([id, style]) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'cake-style-option';
+          button.dataset.cakeStyle = id;
+          button.setAttribute('role', 'option');
+          button.setAttribute('aria-label', style.name);
+          const thumb = document.createElement('span');
+          thumb.className = 'cake-style-thumb';
+          thumb.innerHTML = `<svg viewBox="0 0 320 240" aria-hidden="true">${style.svg}</svg>`;
+          const label = document.createElement('span');
+          label.textContent = style.name;
+          button.append(thumb, label);
+          button.addEventListener('click', () => {
+            renderCakeStyle(id);
+            const field = $('#config-cake-style');
+            if (field) field.value = id;
+          });
+          cakeStylePicker.append(button);
+        });
+        renderCakeStyle(initialStyle, false);
       }
 
       function renderConfig(nextConfig = {}) {
         config = { ...defaults, ...nextConfig };
+        config.qrEnabled = getQrEnabled(config) ? 'true' : 'false';
+        config.qrImageUrl = String(
+          nextConfig.qrImageUrl || nextConfig.qr_image || nextConfig.qrImage || nextConfig.qrSource || nextConfig.qr_source || config.qrImageUrl || ''
+        ).trim();
         config.venue = String(nextConfig.venue || nextConfig.location || '').trim();
         config.mapUrl = String(nextConfig.mapUrl || nextConfig.map_url || '').trim();
         config = { ...config, ...applyAppearance(config.theme, config.layout) };
+        const cakeStyle = CAKE_STYLES[config.cake_style] ? config.cake_style : 'classic-tier';
+        const cakeTiers = ['1','2','3','4'].includes(String(config.cake_tiers)) ? String(config.cake_tiers) : '3';
+        config.cake_tiers = cakeTiers;
+        if (cakeStyleField) cakeStyleField.value = cakeStyle;
+        if (cakeTiersField) cakeTiersField.value = cakeTiers;
+        if (!cakeStylePicker || cakeStylePicker.children.length === 0) setupCakeStylePicker(cakeStyle);
+        else renderCakeStyle(cakeStyle, false);
         const label = applyTopbarLabel(config.labelText, config.labelStyle);
         config.labelText = label.labelText;
         config.labelStyle = label.labelStyle;
@@ -2934,48 +4050,117 @@
           mapLink.removeAttribute('href');
         }
 
-        const imageUrl = safeHttpUrl(config.hero_image || config.imageUrl || '');
+        const heroUrls = splitImageUrls(config.hero_image || config.imageUrl || '', 5);
         const image = $('#hero-image');
-        image.hidden = !imageUrl;
-        if (imageUrl) {
-          image.src = imageUrl;
+        window.clearInterval(heroSlideshowTimer);
+        heroSlideshowTimer = null;
+        heroSlideshowIndex = 0;
+        image.hidden = heroUrls.length === 0;
+        if (heroUrls.length) {
+          attachImageFallbacks(image, heroUrls[0]);
           image.alt = `Ảnh chủ tiệc ${hostName}`;
+          const effect = ['fade', 'zoom', 'slide', 'flip'].includes(config.heroEffect)
+            ? config.heroEffect
+            : 'fade';
+          image.className = `hero-image hero-effect-${effect}`;
+          if (heroUrls.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            heroSlideshowTimer = window.setInterval(() => {
+              heroSlideshowIndex = (heroSlideshowIndex + 1) % heroUrls.length;
+              attachImageFallbacks(image, heroUrls[heroSlideshowIndex]);
+              image.className = `hero-image hero-effect-${effect}`;
+            }, 5200);
+          }
         } else {
           image.removeAttribute('src');
           image.alt = '';
+          image.className = 'hero-image';
         }
 
-        const galleryUrls = String(config.gallery_images || '')
-          .split(/[\n,]+/)
-          .map((value) => safeHttpUrl(value.trim()))
-          .filter(Boolean);
+        const galleryUrls = splitImageUrls(config.gallery_images || '', 100);
         galleryGrid.replaceChildren();
         galleryUrls.forEach((url, index) => {
           const figure = document.createElement('figure');
           figure.className = 'gallery-card reveal';
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.style.cssText = 'display:block;width:100%;padding:0;border:0;background:none;text-align:inherit;color:inherit;cursor:zoom-in;';
+          button.setAttribute('aria-label', `Xem ảnh kỷ niệm ${index + 1}`);
+          button.dataset.lightboxIndex = String(index);
           const galleryImage = document.createElement('img');
-          galleryImage.src = url;
+          attachImageFallbacks(galleryImage, url);
           galleryImage.alt = `Ảnh kỷ niệm ${index + 1}`;
           galleryImage.loading = 'lazy';
           galleryImage.decoding = 'async';
+          button.append(galleryImage);
           const caption = document.createElement('figcaption');
           caption.textContent = `Kỷ niệm ${index + 1}`;
-          figure.append(galleryImage, caption);
+          figure.append(button, caption);
+          button.addEventListener('click', () => openGalleryLightbox(galleryUrls, index));
           galleryGrid.append(figure);
         });
         gallerySection.hidden = galleryUrls.length === 0;
         observeReveals(galleryGrid);
 
-        const musicUrl = safeHttpUrl(config.musicUrl);
+        const qrEnabled = getQrEnabled(config);
+        const qrUrl = resolveDynamicQrUrl(config);
+        const rsvpQrBlock = $('#rsvp-qr-block');
+        const rsvpQrImage = $('#rsvp-qr-image');
+        rsvpQrBlock.hidden = !qrEnabled || !qrUrl;
+        if (qrUrl) {
+          rsvpQrImage.src = normalizeGoogleDriveImageUrl(qrUrl);
+          rsvpQrImage.alt = String(config.qrTitle || 'Mã QR chuyển khoản').trim();
+          rsvpQrImage.onerror = () => {
+            rsvpQrBlock.hidden = true;
+          };
+        } else {
+          rsvpQrImage.removeAttribute('src');
+        }
+
+        const configuredMusicUrl = String(config.musicUrl || '').trim();
+        const musicUrl = safeHttpUrl(configuredMusicUrl);
         const musicButton = $('#music-toggle');
-        musicButton.disabled = !musicUrl;
-        musicButton.textContent = musicUrl ? 'Phát nhạc' : 'Chưa có nhạc nền';
-        if (musicUrl && audio.src !== musicUrl) {
+        if (isYouTubeUrl(configuredMusicUrl)) {
+          const videoId = extractYouTubeVideoId(configuredMusicUrl);
+          if (!videoId) {
+            musicSource = 'none';
+            musicButton.disabled = true;
+            musicButton.textContent = 'Link YouTube không hợp lệ';
+            setStatus(rsvpStatus, 'Không trích xuất được videoId YouTube hợp lệ từ link đã cấu hình.', true);
+            destroyYouTubePlayer(youtubeMusicPlayer);
+            youtubeMusicPlayer = null;
+          } else {
+            musicSource = 'youtube';
+            configureYouTubeMusic(videoId);
+            bindFirstMusicInteraction();
+            setStatus(rsvpStatus, '', false);
+          }
+        } else if (musicUrl) {
+          musicSource = 'audio';
+          destroyYouTubePlayer(youtubeMusicPlayer);
+          youtubeMusicPlayer = null;
+          musicButton.disabled = false;
+          musicButton.textContent = 'Phát nhạc';
+          if (audio.src !== musicUrl) {
           audio.pause();
           audio.src = musicUrl;
           audio.load();
           musicButton.setAttribute('aria-pressed', 'false');
-        } else if (!musicUrl) {
+          }
+          bindFirstMusicInteraction();
+          if (audio.readyState >= 1) attemptMusicPlay();
+          else {
+            const onCanPlay = () => {
+              audio.removeEventListener('canplay', onCanPlay);
+              attemptMusicPlay();
+            };
+            audio.addEventListener('canplay', onCanPlay, { once: true });
+          }
+        } else {
+          musicSource = 'none';
+          destroyYouTubePlayer(youtubeMusicPlayer);
+          youtubeMusicPlayer = null;
+          musicButton.disabled = true;
+          musicButton.textContent = 'Chưa có nhạc nền';
           audio.pause();
           audio.removeAttribute('src');
           musicButton.setAttribute('aria-pressed', 'false');
@@ -3001,9 +4186,9 @@
         const timeZone = getPartyTimeZone();
         let target;
         try {
-          const temporal = await getTemporalApi();
-          if (generation !== countdownGeneration) return;
+          const temporal = window.Temporal || null;
           target = resolveEventInstant(value, timeZone, temporal);
+          if (generation !== countdownGeneration) return;
         } catch (error) {
           if (generation !== countdownGeneration) return;
           note.textContent = `Không thể tính đếm ngược: ${error.message}`;
@@ -3039,6 +4224,45 @@
         window.countdownTimer = window.setInterval(update, 1000);
       }
 
+      function populateEventTimeOptions() {
+        const hourField = $('#config-date-hour');
+        const minuteField = $('#config-date-minute');
+        hourField.replaceChildren(new Option('Giờ', ''));
+        minuteField.replaceChildren(new Option('Phút', ''));
+        for (let hour = 0; hour < 24; hour += 1) {
+          hourField.add(new Option(String(hour).padStart(2, '0'), String(hour).padStart(2, '0')));
+        }
+        for (let minute = 0; minute < 60; minute += 1) {
+          minuteField.add(new Option(String(minute).padStart(2, '0'), String(minute).padStart(2, '0')));
+        }
+      }
+
+      function syncEventDateTimeField() {
+        const day = $('#config-date-day').value;
+        const hour = $('#config-date-hour').value;
+        const minute = $('#config-date-minute').value;
+        $('#config-date').value = day && hour !== '' && minute !== '' ? `${day}T${hour}:${minute}` : '';
+      }
+
+      function setEventDateTimeFields(value, timeZone) {
+        const raw = String(value || '').trim();
+        const localDateTime = parseLocalDateTime(raw);
+        let normalized = '';
+        if (localDateTime) normalized = localDateTime.value.slice(0, 16);
+        else if (raw) {
+          const date = new Date(raw);
+          if (!Number.isNaN(date.getTime())) {
+            normalized = formatDateTimeLocal(date, isValidTimeZone(timeZone) ? timeZone : defaults.eventTimeZone);
+          }
+        }
+        $('#config-date-day').value = normalized ? normalized.slice(0, 10) : '';
+        $('#config-date-hour').value = normalized ? normalized.slice(11, 13) : '';
+        $('#config-date-minute').value = normalized ? normalized.slice(14, 16) : '';
+        syncEventDateTimeField();
+      }
+
+      populateEventTimeOptions();
+
       function fillConfigForm(values = {}) {
         const appearance = applyAppearance(values.theme, values.layout);
         Object.keys(defaults).forEach((key) => {
@@ -3050,6 +4274,7 @@
           if (key === 'venue') value = values.venue || values.location || '';
           if (key === 'mapUrl') value = values.mapUrl || values.map_url || '';
           if (key === 'hero_image') value = values.hero_image || values.imageUrl || '';
+          if (key === 'qrImageUrl') value = values.qrImageUrl || values.qr_image || values.qrImage || values.qrSource || values.qr_source || '';
           if (key === 'eventDateTime' && value) {
             const localDateTime = parseLocalDateTime(value);
             if (localDateTime) {
@@ -3059,9 +4284,14 @@
               const timeZone = isValidTimeZone(values.eventTimeZone) ? values.eventTimeZone : defaults.eventTimeZone;
               value = Number.isNaN(date.getTime()) ? '' : formatDateTimeLocal(date, timeZone);
             }
+            setEventDateTimeFields(value, values.eventTimeZone);
+          } else if (key === 'eventDateTime') {
+            setEventDateTimeFields('', values.eventTimeZone);
           }
           field.value = value;
         });
+        $('#config-qr-enabled').checked = isQrEnabled(values.qrEnabled);
+        $('#config-qr-dynamic').checked = values.qrDynamic == null ? true : isQrEnabled(values.qrDynamic);
         updateAppearancePreviewSelection(appearance.theme, appearance.layout);
         const label = applyTopbarLabel(values.labelText, values.labelStyle);
         updateLabelPreviewSelection(label.labelStyle);
@@ -3069,41 +4299,156 @@
         renderAdminMusicPreview();
       }
 
+      $('#config-date-day').addEventListener('change', syncEventDateTimeField);
+      $('#config-date-hour').addEventListener('change', syncEventDateTimeField);
+      $('#config-date-minute').addEventListener('change', syncEventDateTimeField);
+
       function renderAdminMusicPreview() {
         const url = $('#config-music').value.trim();
         musicUploadPreview.hidden = true;
         musicUploadAudio.removeAttribute('src');
         musicUploadName.textContent = '';
-        if (!safeHttpUrl(url)) return;
+        destroyYouTubePlayer(youtubePreviewPlayer);
+        youtubePreviewPlayer = null;
+        youtubePreviewVideoId = '';
+        youtubeMusicPreview.replaceChildren();
+        youtubeMusicPreview.hidden = true;
+        setStatus(musicUploadStatus, '', false);
+        if (!url) return;
+        if (isYouTubeUrl(url)) {
+          const videoId = extractYouTubeVideoId(url);
+          if (!videoId) {
+            setStatus(musicUploadStatus, 'Link YouTube không hợp lệ: không trích xuất được videoId.', true);
+            return;
+          }
+          musicUploadPreview.hidden = false;
+          musicUploadName.textContent = 'Xem trước nhạc YouTube';
+          youtubeMusicPreview.hidden = false;
+          youtubePreviewVideoId = videoId;
+          setStatus(musicUploadStatus, 'Đang tải YouTube IFrame để xem trước…', false);
+          loadYouTubeIframeApi().then((YTApi) => {
+            if (youtubePreviewVideoId !== videoId) return;
+            youtubePreviewPlayer = new YTApi.Player('youtube-music-preview', {
+              width: '320',
+              height: '180',
+              videoId,
+              playerVars: { autoplay: 0, controls: 1, modestbranding: 1, rel: 0, origin: window.location.origin },
+              events: {
+                onReady: () => setStatus(musicUploadStatus, 'YouTube đã sẵn sàng để xem trước.', false),
+                onError: () => setStatus(musicUploadStatus, 'YouTube không thể xem trước video này.', true)
+              }
+            });
+          }).catch((error) => {
+            setStatus(musicUploadStatus, error.message || 'Không thể tải YouTube IFrame.', true);
+          });
+          return;
+        }
+        if (!safeHttpUrl(url)) {
+          setStatus(musicUploadStatus, 'Link nhạc không hợp lệ. Hãy nhập URL bắt đầu bằng http:// hoặc https://.', true);
+          return;
+        }
         musicUploadPreview.hidden = false;
         musicUploadName.textContent = 'Nhạc nền đã cấu hình';
         musicUploadAudio.src = url;
         musicUploadAudio.load();
+        musicUploadAudio.onerror = () => setStatus(
+          musicUploadStatus,
+          'Trình phát không tải được link này. Nếu là YouTube, hãy dùng link âm thanh trực tiếp .mp3/.m4a/.ogg.',
+          true
+        );
+        musicUploadAudio.onloadedmetadata = () => setStatus(musicUploadStatus, 'Link nhạc đã tải và có thể xem trước.', false);
       }
 
       function renderAdminImagePreviews() {
         const heroUrl = $('#config-hero-image').value.trim();
         heroImagePreview.replaceChildren();
-        if (safeHttpUrl(heroUrl)) {
+        const heroUrls = splitImageUrls(heroUrl, 5);
+        if (selectedHeroIndex >= heroUrls.length) selectedHeroIndex = -1;
+        const rawHeroCount = splitImageUrls(heroUrl, 999).length;
+        const heroSlots = 5 - heroUrls.length;
+        heroImageCount.textContent = `Đã đăng: ${heroUrls.length} / 5 ảnh · Còn ${heroSlots} slot${rawHeroCount > 5 ? ' — đã vượt giới hạn' : ''}`;
+        heroImageUpload.disabled = heroUrls.length >= 5;
+        heroUrls.forEach((url, index) => {
+          const item = document.createElement('div');
+          item.className = 'media-preview-item';
+          item.tabIndex = 0;
+          item.setAttribute('role', 'button');
+          item.setAttribute('aria-label', `Chọn ảnh chủ tiệc ${index + 1}`);
+          if (selectedHeroIndex === index) item.classList.add('is-selected');
+          const selectItem = () => {
+            selectedHeroIndex = index;
+            heroReplaceIndex = index;
+            heroImagePreview.querySelectorAll('.media-preview-item').forEach((node, nodeIndex) => {
+              node.classList.toggle('is-selected', nodeIndex === index);
+            });
+            updateHeroMediaToolbar();
+          };
+          item.addEventListener('click', selectItem);
+          item.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              selectItem();
+            }
+          });
           const image = document.createElement('img');
-          image.src = heroUrl;
-          image.alt = 'Xem trước ảnh chủ tiệc';
-          heroImagePreview.append(image);
-        }
+          attachImageFallbacks(image, url);
+          image.alt = `Xem trước ảnh chủ tiệc ${index + 1}`;
+          item.append(image);
+          heroImagePreview.append(item);
+        });
 
         galleryImagePreview.replaceChildren();
-        const urls = $('#config-gallery-images').value
-          .split(/[\n,]+/)
-          .map((value) => safeHttpUrl(value.trim()))
-          .filter(Boolean)
-          .slice(0, 12);
+        const rawGalleryUrls = splitImageUrls($('#config-gallery-images').value, 999);
+        const urls = rawGalleryUrls.slice(0, 100);
+        if (selectedGalleryIndex >= urls.length) selectedGalleryIndex = -1;
+        const gallerySlots = 100 - urls.length;
+        galleryImageCount.textContent = `Đã đăng: ${urls.length} / 100 ảnh · Còn ${gallerySlots} slot${rawGalleryUrls.length > 100 ? ' — đã vượt giới hạn' : ''}`;
+        galleryImageUpload.disabled = urls.length >= 100;
         urls.forEach((url, index) => {
+          const item = document.createElement('div');
+          item.className = 'media-preview-item';
+          item.tabIndex = 0;
+          item.setAttribute('role', 'button');
+          item.setAttribute('aria-label', `Chọn ảnh kỷ niệm ${index + 1}`);
+          if (selectedGalleryIndex === index) item.classList.add('is-selected');
+          const selectItem = () => {
+            selectedGalleryIndex = index;
+            galleryReplaceIndex = index;
+            galleryImagePreview.querySelectorAll('.media-preview-item').forEach((node, nodeIndex) => {
+              node.classList.toggle('is-selected', nodeIndex === index);
+            });
+            updateGalleryMediaToolbar();
+          };
+          item.addEventListener('click', selectItem);
+          item.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              selectItem();
+            }
+          });
           const image = document.createElement('img');
-          image.src = url;
+          attachImageFallbacks(image, url);
           image.alt = `Xem trước ảnh kỷ niệm ${index + 1}`;
           image.loading = 'lazy';
-          galleryImagePreview.append(image);
+          item.append(image);
+          galleryImagePreview.append(item);
         });
+        updateHeroMediaToolbar();
+        updateGalleryMediaToolbar();
+      }
+
+      function updateHeroMediaToolbar() {
+        const hasSelection = selectedHeroIndex >= 0;
+        const hasHeroImage = splitImageUrls($('#config-hero-image').value, 5).length > 0;
+        $('#hero-media-replace').disabled = !hasSelection;
+        $('#hero-media-edit').disabled = !hasHeroImage;
+        $('#hero-media-delete').disabled = !hasSelection;
+      }
+
+      function updateGalleryMediaToolbar() {
+        const hasSelection = selectedGalleryIndex >= 0;
+        $('#gallery-media-replace').disabled = !hasSelection;
+        $('#gallery-media-delete').disabled = !hasSelection;
       }
 
       function validateImageFile(file) {
@@ -3193,6 +4538,171 @@
         });
       }
 
+      async function uploadCroppedBlob(blob, fileName) {
+        const base64 = await blobToBase64(blob);
+        return postToScript({
+          action: 'upload_image',
+          adminPin,
+          fileName: fileName.replace(/\.[^.]+$/, '') + '.jpg',
+          mimeType: 'image/jpeg',
+          base64
+        });
+      }
+
+      function drawCroppedCanvas() {
+        const canvas = $('#image-crop-canvas');
+        if (!canvas || !cropImage) return;
+        const context = canvas.getContext('2d');
+        const width = canvas.width;
+        const height = canvas.height;
+        const zoom = Number($('#image-crop-zoom').value || 1);
+        context.clearRect(0, 0, width, height);
+        context.fillStyle = '#111';
+        context.fillRect(0, 0, width, height);
+        const baseScale = Math.max(width / cropImage.naturalWidth, height / cropImage.naturalHeight);
+        const scale = baseScale * zoom;
+        const drawWidth = cropImage.naturalWidth * scale;
+        const drawHeight = cropImage.naturalHeight * scale;
+        const maxPanX = Math.max(0, (drawWidth - width) / 2);
+        const maxPanY = Math.max(0, (drawHeight - height) / 2);
+        cropPanX = Math.max(-1, Math.min(1, cropPanX));
+        cropPanY = Math.max(-1, Math.min(1, cropPanY));
+        const x = (width - drawWidth) / 2 + cropPanX * maxPanX;
+        const y = (height - drawHeight) / 2 + cropPanY * maxPanY;
+        context.drawImage(cropImage, x, y, drawWidth, drawHeight);
+      }
+
+      async function loadCropImage(file) {
+        const url = URL.createObjectURL(file);
+        try {
+          const image = new Image();
+          image.decoding = 'async';
+          image.src = url;
+          await image.decode();
+          cropImage = image;
+          drawCroppedCanvas();
+        } finally {
+          URL.revokeObjectURL(url);
+        }
+      }
+
+      async function openExistingHeroCrop(url, index) {
+        if (!safeHttpUrl(url)) {
+          setStatus(heroImageStatus, 'Không thể mở crop: link ảnh không hợp lệ.', true);
+          return;
+        }
+        setStatus(heroImageStatus, 'Đang tải ảnh để mở chỉnh khung…', false);
+        const candidates = googleDriveImageFallbackUrls(url);
+        let lastError = null;
+        for (const candidate of candidates) {
+          try {
+            const response = await fetch(candidate);
+            if (!response.ok) throw new Error('Không tải được ảnh để chỉnh khung.');
+            const blob = await response.blob();
+            if (!/^image\/(jpeg|png|webp|gif)/i.test(blob.type)) throw new Error('Định dạng ảnh không hỗ trợ crop.');
+            const file = new File([blob], `hero-${index + 1}.jpg`, { type: blob.type });
+            setStatus(heroImageStatus, 'Đã mở công cụ chỉnh khung ảnh chủ tiệc.', false);
+            openCropQueue([file], 'hero', 'hero', index);
+            return;
+          } catch (error) {
+            lastError = error;
+          }
+        }
+
+        const canvas = $('#image-crop-canvas');
+        canvas.width = 900;
+        canvas.height = 1100;
+        cropPanX = 0;
+        cropPanY = 0;
+        $('#image-crop-zoom').value = '1';
+        cropSession = { directUrl: candidates[0] || url, index: 0, target: 'hero', aspect: 'hero', replaceIndex: index, files: [] };
+        const image = new Image();
+        image.onload = () => {
+          cropImage = image;
+          drawCroppedCanvas();
+          setStatus(heroImageStatus, 'Đã mở chỉnh khung ảnh chủ tiệc.', false);
+          if (!$('#image-crop-dialog').open) $('#image-crop-dialog').showModal();
+        };
+        image.onerror = () => {
+          setStatus(heroImageStatus, lastError?.message || 'Không thể mở công cụ chỉnh khung ảnh này.', true);
+        };
+        image.src = candidates[0] || url;
+      }
+
+      function openCropQueue(files, target, aspect, replaceIndex = -1) {
+        const selected = [...(files || [])].filter((file) => /^image\/(jpeg|png|webp|gif)$/i.test(file.type));
+        if (!selected.length) return;
+        cropSession = { files: selected, index: 0, target, aspect, replaceIndex };
+        cropPanX = 0;
+        cropPanY = 0;
+        $('#image-crop-zoom').value = '1';
+        startCropQueueItem();
+      }
+
+      async function startCropQueueItem() {
+        if (!cropSession) return;
+        if (cropSession.directUrl) {
+          $('#image-crop-dialog').close();
+          cropSession = null;
+          cropImage = null;
+          return;
+        }
+        if (cropSession.index >= cropSession.files.length) {
+          $('#image-crop-dialog').close();
+          cropSession = null;
+          cropImage = null;
+          return;
+        }
+        const file = cropSession.files[cropSession.index];
+        const canvas = $('#image-crop-canvas');
+        canvas.width = cropSession.aspect === 'hero' ? 900 : 900;
+        canvas.height = cropSession.aspect === 'hero' ? 1100 : 675;
+        setStatus($('#image-crop-status'), `Căn khung ảnh ${cropSession.index + 1}/${cropSession.files.length}: ${file.name}`, false);
+        try {
+          await loadCropImage(file);
+          if (!$('#image-crop-dialog').open) $('#image-crop-dialog').showModal();
+        } catch {
+          setStatus($('#image-crop-status'), 'Không đọc được ảnh để căn khung.', true);
+        }
+      }
+
+      async function applyCurrentCrop() {
+        if (!cropSession || !cropImage) return;
+        const applyButton = $('#image-crop-apply');
+        applyButton.disabled = true;
+        setStatus($('#image-crop-status'), 'Đang tải ảnh đã căn khung…', false);
+        try {
+          const canvas = $('#image-crop-canvas');
+          const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.92));
+          if (!blob) throw new Error('Không thể tạo ảnh đã căn khung.');
+          const fileName = cropSession.directUrl
+            ? `hero-${cropSession.replaceIndex + 1}.jpg`
+            : cropSession.files[cropSession.index].name;
+          const result = await uploadCroppedBlob(blob, fileName);
+          if (!result.url) throw new Error('Máy chủ không trả về URL ảnh.');
+          if (cropSession.target === 'hero') {
+            const field = $('#config-hero-image');
+            const urls = splitImageUrls(field.value, 5);
+            if (cropSession.replaceIndex >= 0) urls[cropSession.replaceIndex] = result.url;
+            else if (urls.length < 5) urls.push(result.url);
+            field.value = urls.join('\n');
+          } else {
+            const field = $('#config-gallery-images');
+            const urls = splitImageUrls(field.value, 100);
+            if (cropSession.replaceIndex >= 0) urls[cropSession.replaceIndex] = result.url;
+            else if (urls.length < 100) urls.push(result.url);
+            field.value = urls.join('\n');
+          }
+          renderAdminImagePreviews();
+          cropSession.index += 1;
+          await startCropQueueItem();
+        } catch (error) {
+          setStatus($('#image-crop-status'), error.message || 'Không thể tải ảnh đã căn khung.', true);
+        } finally {
+          applyButton.disabled = false;
+        }
+      }
+
       async function postToScript(payload) {
         if (SCRIPT_URL === 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE') {
           throw new Error('Chưa cấu hình URL Google Apps Script trong SCRIPT_URL.');
@@ -3234,22 +4744,79 @@
         }
       }
 
+      function updateGuestCompanionField() {
+        const guests = Number($('#guest-count').value) || 0;
+        const companionField = $('#guest-companion-field');
+        companionField.hidden = guests <= 0;
+        if (guests <= 0) $('#guest-companion').value = '';
+      }
+
       rsvpForm.addEventListener('change', (event) => {
+        if (event.target.name === 'guests') {
+          updateGuestCompanionField();
+          return;
+        }
         if (event.target.name !== 'status') return;
         const attending = rsvpForm.elements.status.value === 'attending';
         const guests = $('#guest-count');
         guests.disabled = !attending;
-        guests.min = attending ? '1' : '0';
+        guests.min = '0';
         if (!attending) guests.value = '0';
-        else if (Number(guests.value) < 1) guests.value = '1';
+        updateGuestCompanionField();
       });
+      $('#guest-count').addEventListener('input', updateGuestCompanionField);
+      updateGuestCompanionField();
       wishInput.addEventListener('input', () => {
         wishCounter.textContent = `${wishInput.value.length}/1000`;
+        refreshDynamicQr();
       });
       $('#guest-name').addEventListener('input', (event) => {
         currentVisitorName = String(event.target.value || '').trim();
         updatePersonalizedInvitation();
+        refreshDynamicQr();
       });
+
+      let giftPollTimer = null;
+      function giftStorageKey(reference) {
+        return `gift_ref_${String(reference || '').trim()}`;
+      }
+      function saveGiftRefRecord(reference, sender, wish, amount) {
+        if (!reference) return;
+        const record = {
+          ref: reference,
+          sender: String(sender || '').trim(),
+          wish: String(wish || '').trim(),
+          amount: Number(amount) || 0,
+          timestamp: new Date().toISOString()
+        };
+        try {
+          localStorage.setItem(giftStorageKey(reference), JSON.stringify(record));
+          localStorage.setItem(reference, JSON.stringify(record));
+        } catch {
+          // Storage can be unavailable in private/restricted browser contexts.
+        }
+      }
+      function readGiftRefRecord(reference) {
+        if (!reference) return null;
+        try {
+          const raw = localStorage.getItem(giftStorageKey(reference)) || localStorage.getItem(reference);
+          const record = raw ? JSON.parse(raw) : null;
+          return record && record.ref === reference ? record : null;
+        } catch {
+          return null;
+        }
+      }
+
+      function generateGiftReference(name) {
+        const seed = String(name || 'KHACH')
+          .normalize('NFD')
+          .replace(/[^\u0000-\u007F]/g, '')
+          .replace(/[^A-Za-z0-9]/g, '')
+          .toUpperCase()
+          .slice(0, 4);
+        const randomPart = Math.random().toString(36).replace(/[^a-z0-9]/gi, '').toUpperCase().slice(0, 8).padEnd(8, 'X');
+        return `TN-${seed || 'KH'}${randomPart}`.replace(/[^A-Z0-9-]/g, '').slice(0, 32);
+      }
 
       rsvpForm.addEventListener('submit', async (event) => {
         event.preventDefault();
@@ -3261,8 +4828,14 @@
           name: String(formData.get('name') || '').trim(),
           status,
           guests: status === 'attending' ? Number(formData.get('guests')) : 0,
+          companion: Number(formData.get('guests')) > 0
+            ? String(formData.get('companion') || '').trim()
+            : '',
           wish: String(formData.get('wish') || '').trim(),
           reason: String(formData.get('reason') || '').trim(),
+          senderName: String(formData.get('name') || '').trim(),
+          senderWish: String(formData.get('wish') || '').trim(),
+          qrLinked: true,
           visitorId
         };
         rsvpSubmit.disabled = true;
@@ -3277,6 +4850,9 @@
           setStatus(rsvpStatus, result.message || 'Đã gửi hồi đáp thành công. Cảm ơn bạn!', false);
           rsvpForm.reset();
           wishCounter.textContent = '0/1000';
+          $('#guest-count').value = '0';
+          $('#guest-companion').value = '';
+          updateGuestCompanionField();
           const freshComment = {
             name: payload.name,
             status: payload.status,
@@ -3448,11 +5024,14 @@
         previewSave.disabled = true;
         previewSave.textContent = 'Đang lưu…';
         try {
+          syncEventDateTimeField();
           const formData = new FormData(configForm);
           const updates = {};
           Object.keys(defaults).forEach((key) => {
             updates[key] = String(formData.get(key) || '').trim();
           });
+          updates.qrEnabled = $('#config-qr-enabled').checked ? 'true' : 'false';
+          updates.qrDynamic = $('#config-qr-dynamic').checked ? 'true' : 'false';
           const result = await postToScript({ action: 'update_config', adminPin: previewAdminPin, config: updates });
           renderConfig(updates);
           previewModeSummary.textContent = `${result.message || 'Đã lưu'} — ${THEME_PREVIEW_INFO[themeField.value][0]} + ${LAYOUT_PREVIEW_INFO[layoutField.value][0]}`;
@@ -3495,8 +5074,15 @@
         }
       });
 
+      cakeStyleField.addEventListener('change', () => renderCakeStyle(cakeStyleField.value));
+      cakeTiersField.addEventListener('change', () => {
+        config.cake_tiers = String(cakeTiersField.value);
+        renderCakeStyle(cakeStyleField.value);
+      });
+
       configForm.addEventListener('submit', async (event) => {
         event.preventDefault();
+        syncEventDateTimeField();
         timeZoneField.setCustomValidity('');
         if (!isValidTimeZone(timeZoneField.value.trim())) {
           timeZoneField.setCustomValidity('Hãy nhập mã múi giờ IANA hợp lệ, ví dụ Asia/Ho_Chi_Minh.');
@@ -3505,6 +5091,7 @@
         const formData = new FormData(configForm);
         const updates = {};
         Object.keys(defaults).forEach((key) => { updates[key] = String(formData.get(key) || '').trim(); });
+        updates.qrEnabled = $('#config-qr-enabled').checked ? 'true' : 'false';
         configSubmit.disabled = true;
         setStatus(configStatus, 'Đang lưu thông tin…', false);
         try {
@@ -3618,56 +5205,134 @@
       });
       heroImageUpload.addEventListener('click', () => heroImageFile.click());
       galleryImageUpload.addEventListener('click', () => galleryImageFiles.click());
-      heroImageFile.addEventListener('change', async () => {
-        const file = heroImageFile.files && heroImageFile.files[0];
-        if (!file) return;
-        heroImageUpload.disabled = true;
-        setStatus(heroImageStatus, 'Đang nén và tải ảnh chủ tiệc…', false);
-        try {
-          const result = await uploadCompressedImage(file, 1600);
-          if (!result.url) throw new Error('Máy chủ không trả về URL ảnh.');
-          $('#config-hero-image').value = result.url;
-          renderAdminImagePreviews();
-          setStatus(heroImageStatus, result.message || 'Đã tải ảnh chủ tiệc lên.', false);
-        } catch (error) {
-          setStatus(heroImageStatus, error.message || 'Không thể tải ảnh chủ tiệc.', true);
-        } finally {
-          heroImageUpload.disabled = false;
-          heroImageFile.value = '';
+      $('#hero-media-select').addEventListener('click', () => heroImageFile.click());
+      $('#hero-media-replace').addEventListener('click', () => {
+        if (selectedHeroIndex >= 0) {
+          heroReplaceIndex = selectedHeroIndex;
+          heroReplaceFile.click();
         }
+      });
+      $('#hero-media-edit').addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        const urls = splitImageUrls($('#config-hero-image').value, 5);
+        if (!urls.length) return;
+        if (selectedHeroIndex < 0 || selectedHeroIndex >= urls.length) {
+          selectedHeroIndex = 0;
+          heroReplaceIndex = 0;
+          heroImagePreview.querySelectorAll('.media-preview-item').forEach((node, nodeIndex) => {
+            node.classList.toggle('is-selected', nodeIndex === 0);
+          });
+          updateHeroMediaToolbar();
+        }
+        const url = urls[selectedHeroIndex];
+        if (!url) return;
+        openExistingHeroCrop(url, selectedHeroIndex);
+      });
+      $('#hero-media-delete').addEventListener('click', () => {
+        if (selectedHeroIndex < 0) return;
+        const urls = splitImageUrls($('#config-hero-image').value, 5);
+        urls.splice(selectedHeroIndex, 1);
+        $('#config-hero-image').value = urls.join('\n');
+        selectedHeroIndex = -1;
+        renderAdminImagePreviews();
+      });
+      $('#gallery-media-select').addEventListener('click', () => galleryImageFiles.click());
+      $('#gallery-media-replace').addEventListener('click', () => {
+        if (selectedGalleryIndex >= 0) {
+          galleryReplaceIndex = selectedGalleryIndex;
+          galleryReplaceFile.click();
+        }
+      });
+      $('#gallery-media-delete').addEventListener('click', () => {
+        if (selectedGalleryIndex < 0) return;
+        const urls = splitImageUrls($('#config-gallery-images').value, 100);
+        urls.splice(selectedGalleryIndex, 1);
+        $('#config-gallery-images').value = urls.join('\n');
+        selectedGalleryIndex = -1;
+        renderAdminImagePreviews();
+      });
+      heroImageFile.addEventListener('change', async () => {
+        const files = [...(heroImageFile.files || [])];
+        if (!files.length) return;
+        const existingCount = splitImageUrls($('#config-hero-image').value, 5).length;
+        if (existingCount >= 5) {
+          setStatus(heroImageStatus, 'Đã đủ 5 ảnh. Hãy Xóa hoặc Thay thế ảnh hiện có.', true);
+          heroImageFile.value = '';
+          return;
+        }
+        openCropQueue(files.slice(0, 5 - existingCount), 'hero', 'hero');
+        heroImageFile.value = '';
+      });
+      heroReplaceFile.addEventListener('change', () => {
+        const file = heroReplaceFile.files && heroReplaceFile.files[0];
+        if (file) openCropQueue([file], 'hero', 'hero', heroReplaceIndex);
+        heroReplaceFile.value = '';
       });
       galleryImageFiles.addEventListener('change', async () => {
         const files = [...(galleryImageFiles.files || [])];
         if (files.length === 0) return;
-        galleryImageUpload.disabled = true;
-        setStatus(galleryImageStatus, `Đang nén và tải ${files.length} ảnh kỷ niệm…`, false);
-        const uploadedUrls = [];
-        try {
-          for (let index = 0; index < files.length; index += 1) {
-            const file = files[index];
-            setStatus(galleryImageStatus, `Đang tải ảnh ${index + 1}/${files.length}: ${file.name}`, false);
-            const result = await uploadCompressedImage(file, 1200);
-            if (!result.url) throw new Error(`Không nhận được URL cho ${file.name}.`);
-            uploadedUrls.push(result.url);
-          }
-          const existingUrls = $('#config-gallery-images').value
-            .split(/[\n,]+/)
-            .map((value) => value.trim())
-            .filter(Boolean);
-          const merged = [...new Set(existingUrls.concat(uploadedUrls))].slice(0, 24);
-          $('#config-gallery-images').value = merged.join('\n');
-          renderAdminImagePreviews();
-          setStatus(galleryImageStatus, `Đã tải ${uploadedUrls.length} ảnh kỷ niệm lên.`, false);
-        } catch (error) {
-          setStatus(galleryImageStatus, error.message || 'Không thể tải ảnh kỷ niệm.', true);
-        } finally {
-          galleryImageUpload.disabled = false;
+        const existingCount = splitImageUrls($('#config-gallery-images').value, 100).length;
+        if (existingCount >= 100) {
+          setStatus(galleryImageStatus, 'Đã đủ 100 ảnh kỷ niệm. Hãy xóa một số URL trước khi tải thêm.', true);
           galleryImageFiles.value = '';
+          return;
         }
+        const remainingSlots = 100 - existingCount;
+        if (files.length > remainingSlots) {
+          setStatus(galleryImageStatus, `Chỉ tải tối đa ${remainingSlots} ảnh còn trống trong giới hạn 100.`, true);
+        }
+        galleryImageUpload.disabled = true;
+        const uploadedUrls = [];
+        (async () => {
+          try {
+            for (const file of files.slice(0, remainingSlots)) {
+              const result = await uploadCompressedImage(file, 1200);
+              if (result.url) uploadedUrls.push(result.url);
+            }
+            const field = $('#config-gallery-images');
+            const urls = splitImageUrls(field.value, 100);
+            field.value = [...new Set(urls.concat(uploadedUrls))].slice(0, 100).join('\n');
+            renderAdminImagePreviews();
+            setStatus(galleryImageStatus, `Đã tải ${uploadedUrls.length} ảnh kỷ niệm.`, false);
+          } catch (error) {
+            setStatus(galleryImageStatus, error.message || 'Không thể tải ảnh kỷ niệm.', true);
+          } finally {
+            galleryImageUpload.disabled = splitImageUrls($('#config-gallery-images').value, 100).length >= 100;
+            galleryImageFiles.value = '';
+          }
+        })();
+        galleryImageFiles.value = '';
+      });
+      galleryReplaceFile.addEventListener('change', () => {
+        const file = galleryReplaceFile.files && galleryReplaceFile.files[0];
+        if (!file) return;
+        galleryReplaceFile.disabled = true;
+        uploadCompressedImage(file, 1200).then((result) => {
+          if (!result.url) throw new Error('Máy chủ không trả về URL ảnh.');
+          const field = $('#config-gallery-images');
+          const urls = splitImageUrls(field.value, 100);
+          if (galleryReplaceIndex >= 0) urls[galleryReplaceIndex] = result.url;
+          field.value = urls.join('\n');
+          renderAdminImagePreviews();
+        }).catch((error) => setStatus(galleryImageStatus, error.message || 'Không thể thay thế ảnh.', true))
+          .finally(() => { galleryReplaceFile.disabled = false; galleryReplaceFile.value = ''; });
       });
       $('#config-hero-image').addEventListener('input', renderAdminImagePreviews);
       $('#config-gallery-images').addEventListener('input', renderAdminImagePreviews);
       $('#config-music').addEventListener('input', renderAdminMusicPreview);
+      ['qrEnabled','qrDynamic','qrTitle','qrNote','qrContent','qrImageUrl'].forEach((name) => {
+        const field = configForm.elements.namedItem(name);
+        if (field) field.addEventListener('input', () => renderConfig({
+          ...config,
+          qrEnabled: $('#config-qr-enabled').checked,
+          qrDynamic: $('#config-qr-dynamic').checked,
+          qrTitle: $('#config-qr-title').value,
+          qrNote: $('#config-qr-note').value,
+          qrContent: $('#config-qr-content').value,
+          qrImageUrl: $('#config-qr-image').value
+        }));
+      });
       $('#close-admin').addEventListener('click', () => adminDialog.close());
       adminDialog.addEventListener('close', () => {
         adminPin = '';
@@ -3685,25 +5350,188 @@
         adminEditor.hidden = true;
       });
 
+      $('#gallery-lightbox-close').addEventListener('click', () => $('#gallery-lightbox').close());
+      $('#gallery-lightbox-prev').addEventListener('click', () => moveGalleryLightbox(-1));
+      $('#gallery-lightbox-next').addEventListener('click', () => moveGalleryLightbox(1));
+      $('#gallery-lightbox').addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          $('#gallery-lightbox').close();
+        } else if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          moveGalleryLightbox(-1);
+        } else if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          moveGalleryLightbox(1);
+        }
+      });
+      let galleryTouchStartX = null;
+      $('#gallery-lightbox').addEventListener('touchstart', (event) => {
+        galleryTouchStartX = event.changedTouches && event.changedTouches[0]
+          ? event.changedTouches[0].clientX
+          : null;
+      }, { passive: true });
+      $('#gallery-lightbox').addEventListener('touchend', (event) => {
+        if (galleryTouchStartX === null) return;
+        const endX = event.changedTouches && event.changedTouches[0]
+          ? event.changedTouches[0].clientX
+          : galleryTouchStartX;
+        const distance = endX - galleryTouchStartX;
+        galleryTouchStartX = null;
+        if (Math.abs(distance) >= 45) moveGalleryLightbox(distance < 0 ? 1 : -1);
+      }, { passive: true });
+
+      qrImageUpload.addEventListener('click', () => qrImageFile.click());
+      qrImageFile.addEventListener('change', async () => {
+        const file = qrImageFile.files && qrImageFile.files[0];
+        if (!file) return;
+        qrImageUpload.disabled = true;
+        setStatus(qrImageStatus, 'Đang tải ảnh QR chủ tiệc…', false);
+        try {
+          const result = await uploadCompressedImage(file, 1600);
+          if (!result.url) throw new Error('Máy chủ không trả về URL ảnh QR.');
+          $('#config-qr-image').value = result.url;
+          setStatus(qrImageStatus, 'Đã tải ảnh QR. Tên và lời chúc sẽ ghép ngoài vùng QR.', false);
+          renderConfig({
+            ...config,
+            qrEnabled: $('#config-qr-enabled').checked,
+            qrDynamic: $('#config-qr-dynamic').checked,
+            qrImageUrl: result.url
+          });
+        } catch (error) {
+          setStatus(qrImageStatus, error.message || 'Không thể tải ảnh QR.', true);
+        } finally {
+          qrImageUpload.disabled = false;
+          qrImageFile.value = '';
+        }
+      });
+
+      const qrOpen = $('#qr-open');
+      if (qrOpen) qrOpen.addEventListener('click', () => {
+        const canvas = $('#qr-composite-canvas');
+        let qrUrl = $('#qr-image').src;
+        if (!canvas.hidden) {
+          try {
+            qrUrl = canvas.toDataURL('image/png');
+          } catch {}
+        }
+        if (!qrUrl) return;
+        $('#qr-dialog-image').src = qrUrl;
+        $('#qr-dialog').showModal();
+      });
+      const rsvpQrOpen = $('#rsvp-qr-open');
+      if (rsvpQrOpen) rsvpQrOpen.addEventListener('click', () => {
+        const source = $('#rsvp-qr-image');
+        if (!source?.src) return;
+        $('#qr-dialog-image').src = source.src;
+        $('#qr-dialog').showModal();
+      });
+      const qrDialogClose = $('#qr-dialog-close');
+      if (qrDialogClose) qrDialogClose.addEventListener('click', () => $('#qr-dialog').close());
+      const qrRefresh = $('#qr-refresh');
+      if (qrRefresh) qrRefresh.addEventListener('click', () => {
+        refreshDynamicQr();
+        setStatus(rsvpStatus, 'Đã làm mới mã QR theo tên và lời chúc hiện tại.', false);
+      });
+      const qrDownload = $('#qr-download');
+      if (qrDownload) qrDownload.addEventListener('click', () => {
+        const canvas = $('#qr-composite-canvas');
+        if (canvas.hidden) return;
+        try {
+          const link = document.createElement('a');
+          link.download = 'thiệp-mời-kèm-tên-lời-chúc.png';
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+        } catch {
+          setStatus(rsvpStatus, 'Không thể tải ảnh QR composite. Hãy thử lại.', true);
+        }
+      });
+
+      $('#image-crop-zoom').addEventListener('input', drawCroppedCanvas);
+      $('#image-crop-cancel').addEventListener('click', () => {
+        if ($('#image-crop-dialog').open) $('#image-crop-dialog').close();
+        cropSession = null;
+        cropImage = null;
+      });
+      $('#image-crop-apply').addEventListener('click', applyCurrentCrop);
+      const cropCanvas = $('#image-crop-canvas');
+      cropCanvas.addEventListener('pointerdown', (event) => {
+        cropPointer = { x: event.clientX, y: event.clientY, panX: cropPanX, panY: cropPanY };
+        cropCanvas.setPointerCapture(event.pointerId);
+      });
+      cropCanvas.addEventListener('pointermove', (event) => {
+        if (!cropPointer) return;
+        const rect = cropCanvas.getBoundingClientRect();
+        cropPanX = cropPointer.panX + (event.clientX - cropPointer.x) / Math.max(1, rect.width);
+        cropPanY = cropPointer.panY + (event.clientY - cropPointer.y) / Math.max(1, rect.height);
+        drawCroppedCanvas();
+      });
+      cropCanvas.addEventListener('pointerup', () => { cropPointer = null; });
+      cropCanvas.addEventListener('pointercancel', () => { cropPointer = null; });
+
+
       $('#music-toggle').addEventListener('click', async () => {
         const button = $('#music-toggle');
+        if (youtubeMusicPlayer) {
+          try {
+            if (button.getAttribute('aria-pressed') === 'true') {
+              musicManuallyMuted = true;
+              youtubeMusicPlayer.pauseVideo();
+              setMusicButtonPlaying(false);
+            } else {
+              musicManuallyMuted = false;
+              youtubeMusicPlayer.playVideo();
+              setMusicButtonPlaying(true);
+            }
+          } catch {
+            setStatus(rsvpStatus, 'Không thể điều khiển trình phát YouTube.', true);
+          }
+          return;
+        }
         if (audio.paused) {
           try {
+            musicManuallyMuted = false;
             await audio.play();
-            button.textContent = 'Tắt nhạc';
-            button.setAttribute('aria-pressed', 'true');
+            setMusicButtonPlaying(true);
           } catch {
             setStatus(rsvpStatus, 'Không thể phát nhạc. Kiểm tra liên kết âm thanh.', true);
           }
         } else {
+          musicManuallyMuted = true;
           audio.pause();
-          button.textContent = 'Phát nhạc';
-          button.setAttribute('aria-pressed', 'false');
+          setMusicButtonPlaying(false);
         }
       });
       audio.addEventListener('ended', () => {
         $('#music-toggle').setAttribute('aria-pressed', 'false');
         $('#music-toggle').textContent = 'Phát nhạc';
+      });
+      audio.addEventListener('play', () => setMusicButtonPlaying(true));
+      audio.addEventListener('pause', () => {
+        if (musicSource === 'audio') setMusicButtonPlaying(false);
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          if (musicSource === 'youtube' && youtubeMusicPlayer) {
+            try {
+              musicWasPlayingBeforeHidden =
+                youtubeMusicPlayer.getPlayerState &&
+                youtubeMusicPlayer.getPlayerState() === window.YT?.PlayerState.PLAYING;
+              if (musicWasPlayingBeforeHidden) youtubeMusicPlayer.pauseVideo();
+            } catch {
+              musicWasPlayingBeforeHidden = false;
+            }
+          } else if (musicSource === 'audio' && !audio.paused) {
+            musicWasPlayingBeforeHidden = true;
+            audio.pause();
+          } else {
+            musicWasPlayingBeforeHidden = false;
+          }
+        } else if (musicWasPlayingBeforeHidden && !musicManuallyMuted) {
+          attemptMusicPlay();
+          musicWasPlayingBeforeHidden = false;
+        }
       });
 
       if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -3719,10 +5547,11 @@
       observeReveals(document);
 
       function celebrateCandles() {
-        document.querySelector('.candle-flame').classList.add('is-extinguished');
+        document.querySelectorAll('.candle-flame').forEach((flame) => flame.classList.add('is-extinguished'));
         const button = $('#blow-candles');
         button.disabled = true;
         button.textContent = 'Đã thổi nến — chúc mừng!';
+        $('#relight-candles').hidden = false;
         $('#cake-status').textContent = `Chúc mừng sinh nhật ${config.hostName.trim() || defaults.hostName}!`;
 
         const confetti = $('#confetti-layer');
@@ -3751,6 +5580,16 @@
       }
 
       $('#blow-candles').addEventListener('click', celebrateCandles);
+      $('#relight-candles').addEventListener('click', () => {
+        document.querySelectorAll('.candle-flame').forEach((flame) => flame.classList.remove('is-extinguished'));
+        const blowButton = $('#blow-candles');
+        blowButton.disabled = false;
+        blowButton.textContent = 'Thổi nến & Chúc mừng';
+        const micButton = $('#mic-blow-candles');
+        micButton.disabled = false;
+        $('#relight-candles').hidden = true;
+        setStatus($('#cake-status'), 'Nến đã được đốt lại — bạn có thể thổi tiếp.', false);
+      });
       $('#mic-blow-candles').addEventListener('click', async (event) => {
         const button = event.currentTarget;
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
@@ -3970,6 +5809,99 @@
           closeCustomPicker($('#layout-picker-popover'), $('#layout-picker-trigger'));
         }
       });
+      function parseTextQrMeta(text) {
+        const raw = String(text || '').trim();
+        if (!raw) return {};
+        const meta = {};
+        const queryMatch = raw.match(/[?&](sender|guest|wish|message|ref|reference)=([^&#\s]+)/gi);
+        if (queryMatch) {
+          queryMatch.forEach((part) => {
+            const match = /(?:sender|guest|wish|message|ref|reference)=([^&#\s]+)/i.exec(part);
+            if (!match) return;
+            const key = /^(sender|guest)=/i.test(part) ? 'sender'
+              : /^(wish|message)=/i.test(part) ? 'wish'
+              : 'ref';
+            try { meta[key] = decodeURIComponent(match[1]); } catch { meta[key] = match[1]; }
+          });
+        }
+        const senderMatch = /(?:Tên người gửi|Người gửi|Sender)\s*[:=]\s*(.+?)(?:\n|$)/i.exec(raw);
+        const wishMatch = /(?:Lời chúc|Wish|Message)\s*[:=]\s*(.+?)(?:\n|$)/i.exec(raw);
+        const refMatch = /(?:Mã tham chiếu|Ref|Reference)\s*[:=]\s*(TN-[A-Z0-9]{6,20})/i.exec(raw);
+        if (senderMatch) meta.sender = senderMatch[1].trim();
+        if (wishMatch) meta.wish = wishMatch[1].trim();
+        if (refMatch) meta.ref = refMatch[1].trim();
+        return meta;
+      }
+
+      async function lookupGiftReference(reference) {
+        if (!/^TN-[A-Z0-9]{6,20}$/.test(reference || '')) return null;
+        const localRecord = readGiftRefRecord(reference);
+        if (localRecord) return {
+          ok: true,
+          reference,
+          name: localRecord.sender,
+          wish: localRecord.wish,
+          amount: localRecord.amount,
+          status: 'pending'
+        };
+        if (SCRIPT_URL === 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE') return null;
+        try {
+          const url = new URL(SCRIPT_URL);
+          url.searchParams.set('action', 'transaction_status');
+          url.searchParams.set('reference', reference);
+          const response = await fetch(url);
+          const result = await response.json();
+          if (!response.ok || !result.ok) return null;
+          return result;
+        } catch {
+          return null;
+        }
+      }
+
+      async function applyQrUrlParams() {
+        const params = new URLSearchParams(window.location.search);
+        let guestName = String(params.get('guest') || params.get('sender') || '').trim().slice(0, 100);
+        let senderWish = String(params.get('wish') || params.get('message') || '').trim().slice(0, 1000);
+        let reference = String(params.get('ref') || params.get('reference') || '').trim().replace(/[^A-Za-z0-9-]/g, '').slice(0, 32);
+        const hashText = decodeURIComponent(window.location.hash || '').replace(/^#/, '');
+        const hashMeta = parseTextQrMeta(hashText);
+        if (!guestName) guestName = String(hashMeta.sender || '').slice(0, 100);
+        if (!senderWish) senderWish = String(hashMeta.wish || '').slice(0, 1000);
+        if (!reference) reference = String(hashMeta.ref || '').replace(/[^A-Za-z0-9-]/g, '').slice(0, 32);
+        const qrTextMeta = parseTextQrMeta(document.body.dataset.qrText || '');
+        if (!guestName) guestName = String(qrTextMeta.sender || '').slice(0, 100);
+        if (!senderWish) senderWish = String(qrTextMeta.wish || '').slice(0, 1000);
+        if (!reference) reference = String(qrTextMeta.ref || '').replace(/[^A-Za-z0-9-]/g, '').slice(0, 32);
+        if (guestName) {
+          $('#guest-name').value = guestName;
+          currentVisitorName = guestName;
+          updatePersonalizedInvitation();
+        }
+        if (senderWish) {
+          $('#guest-wish').value = senderWish;
+          wishCounter.textContent = `${senderWish.length}/1000`;
+        }
+        if (/^TN-[A-Z0-9]{6,20}$/.test(reference)) {
+        }
+        if (/^TN-[A-Z0-9]{6,20}$/.test(reference)) {
+          const transaction = await lookupGiftReference(reference);
+          if (transaction) {
+            if (!guestName) guestName = String(transaction.name || '').slice(0, 100);
+            if (!senderWish) senderWish = String(transaction.wish || '').slice(0, 1000);
+            if (guestName) {
+              $('#guest-name').value = guestName;
+              currentVisitorName = guestName;
+              updatePersonalizedInvitation();
+            }
+            if (senderWish) {
+              $('#guest-wish').value = senderWish;
+              wishCounter.textContent = `${senderWish.length}/1000`;
+            }
+          }
+        }
+        if (guestName || senderWish) refreshDynamicQr();
+      }
+      applyQrUrlParams();
       renderConfig(defaults);
       window.setInterval(updateClock, 1000);
       loadConfig();

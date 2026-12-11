@@ -1,8 +1,10 @@
 const SPREADSHEET_ID = '1n0ypMrbUnoFBJ_d7ywcinwtvlACEwn7AffLAHHmp2AQ';
 const CONFIG_SHEET_NAME = 'Config';
 const RESPONSES_SHEET_NAME = 'Responses';
+const TRANSACTIONS_SHEET_NAME = 'Transactions';
 const ADMIN_PIN_PROPERTY = 'ADMIN_PIN';
 const RESPONSE_HEADERS = ['Timestamp', 'Name', 'Status', 'Guests', 'Wish', 'Visitor ID'];
+const TRANSACTION_HEADERS = ['Timestamp', 'Reference', 'Name', 'Wish', 'Amount', 'Status', 'Updated At', 'Visitor ID'];
 const RESPONSE_STATUS_LABELS = {
   visited: 'Đã mở link',
   attending: 'Tham gia',
@@ -61,11 +63,29 @@ const CONFIG_DEFAULTS = {
   musicUrl: '',
   imageUrl: '',
   hero_image: '',
-  gallery_images: ''
+  heroEffect: 'fade',
+  gallery_images: '',
+  cake_style: 'classic-tier',
+  cake_tiers: '3',
+  qrEnabled: 'false',
+  qrDynamic: 'true',
+  qrTitle: 'Quét mã QR',
+  qrNote: '',
+  qrContent: '',
+  qrImageUrl: ''
 };
 const CONFIG_KEY_ALIASES = {
   location: 'venue',
-  map_url: 'mapUrl'
+  map_url: 'mapUrl',
+  qr_enabled: 'qrEnabled',
+  qr_show: 'qrEnabled',
+  qr_show_enabled: 'qrEnabled',
+  qr_image: 'qrImageUrl',
+  qr_image_url: 'qrImageUrl',
+  qrSource: 'qrImageUrl',
+  qr_source: 'qrImageUrl',
+  qr_content: 'qrContent',
+  qr_dynamic: 'qrDynamic'
 };
 
 function setupSheets() {
@@ -76,6 +96,10 @@ function setupSheets() {
 function doGet(e) {
   try {
     const action = e && e.parameter ? e.parameter.action : '';
+    if (action === 'transaction_status' || action === 'lookup_gift') {
+      ensureSheets_();
+      return getTransactionStatus_(e.parameter.reference);
+    }
     if (action && action !== 'config') {
       return jsonOutput_({ ok: false, error: 'Hành động GET không được hỗ trợ.' });
     }
@@ -127,6 +151,12 @@ function doPost(e) {
         return saveVisit_(payload);
       case 'rsvp':
         return saveRsvp_(payload);
+      case 'create_transaction':
+        return createTransaction_(payload);
+      case 'update_transaction':
+      case 'webhook_transaction':
+        requireTransactionWebhookSecret_(payload);
+        return updateTransaction_(payload);
       case 'update_config':
         requireAdminPin_(payload.adminPin);
         return updateConfig_(payload.config);
@@ -191,6 +221,19 @@ function ensureSheets_() {
       throw new Error('Tab Responses cần có các cột: ' + RESPONSE_HEADERS.join(', ') + '.');
     }
   }
+
+  let transactionsSheet = spreadsheet.getSheetByName(TRANSACTIONS_SHEET_NAME);
+  if (!transactionsSheet) {
+    transactionsSheet = spreadsheet.insertSheet(TRANSACTIONS_SHEET_NAME);
+  }
+  if (transactionsSheet.getLastRow() === 0) {
+    transactionsSheet.getRange(1, 1, 1, TRANSACTION_HEADERS.length).setValues([TRANSACTION_HEADERS]);
+  } else {
+    const transactionHeaders = transactionsSheet.getRange(1, 1, 1, TRANSACTION_HEADERS.length).getValues()[0];
+    if (TRANSACTION_HEADERS.some(function (header, index) { return transactionHeaders[index] !== header; })) {
+      throw new Error('Tab Transactions cần có các cột: ' + TRANSACTION_HEADERS.join(', ') + '.');
+    }
+  }
 }
 
 function readConfig_() {
@@ -214,11 +257,13 @@ function readConfig_() {
 }
 
 function saveRsvp_(payload) {
-  const name = String(payload.name || '').trim();
+  const name = String(payload.name || payload.senderName || '').trim();
   const status = String(payload.status || '');
   const guests = Number(payload.guests);
-  const wish = String(payload.wish || '').trim();
+  const wish = String(payload.wish || payload.senderWish || '').trim();
   const reason = String(payload.reason || '').trim();
+  const companion = String(payload.companion || '').trim();
+  const reference = String(payload.reference || payload.senderRef || '').replace(/[^A-Za-z0-9-]/g, '').slice(0, 32);
   const visitorId = normalizeVisitorId_(payload.visitorId, false);
 
   if (!name || name.length > 100) {
@@ -241,9 +286,14 @@ function saveRsvp_(payload) {
   lock.waitLock(10000);
   try {
     const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(RESPONSES_SHEET_NAME);
-    const storedWish = reason
-      ? 'Lý do: ' + reason + (wish ? '\nLời chúc: ' + wish : '')
-      : wish;
+    const referenceLine = /^TN-[A-Z0-9]{6,20}$/.test(reference) ? 'Mã tham chiếu: ' + reference : '';
+    const companionLine = companion ? 'Đi cùng: ' + companion : '';
+    const storedWish = [
+      reason ? 'Lý do: ' + reason : '',
+      wish ? 'Lời chúc: ' + wish : '',
+      referenceLine,
+      companionLine
+    ].filter(Boolean).join('\n');
     const rowValues = [new Date(), name, RESPONSE_STATUS_LABELS[status], guests, storedWish, visitorId];
     const existingRow = findVisitorRow_(sheet, visitorId);
     if (existingRow) {
@@ -305,6 +355,98 @@ function findVisitorRow_(sheet, visitorId) {
     if (String(rows[index][visitorIdIndex] || '') === visitorId) return index + 2;
   }
   return 0;
+}
+
+function normalizeTransactionReference_(value) {
+  const reference = String(value || '').trim().replace(/[^A-Za-z0-9-]/g, '').slice(0, 32);
+  if (!/^TN-[A-Z0-9]{6,20}$/.test(reference)) {
+    throw new Error('Mã tham chiếu chuyển khoản không hợp lệ.');
+  }
+  return reference;
+}
+
+function requireTransactionWebhookSecret_(payload) {
+  const secret = String(payload.secret || '').trim();
+  const configuredSecret = PropertiesService.getScriptProperties().getProperty('WEBHOOK_SECRET');
+  const expectedSecret = configuredSecret || PropertiesService.getScriptProperties().getProperty(ADMIN_PIN_PROPERTY);
+  if (!expectedSecret) throw new Error('Webhook chưa được cấu hình secret.');
+  if (!secret || secret !== expectedSecret) throw new Error('Webhook secret không đúng.');
+}
+
+function createTransaction_(payload) {
+  let reference = String(payload.reference || '').trim();
+  if (!reference) {
+    const randomPart = Utilities.getUuid().replace(/-/g, '').slice(0, 10).toUpperCase();
+    reference = 'TN-' + randomPart;
+  }
+  reference = normalizeTransactionReference_(reference);
+  const name = String(payload.name || payload.senderName || '').trim().slice(0, 100);
+  const wish = String(payload.wish || payload.senderWish || '').trim().slice(0, 1000);
+  const amount = Math.max(0, Number(payload.amount) || 0);
+  const visitorId = normalizeVisitorId_(payload.visitorId, false);
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(TRANSACTIONS_SHEET_NAME);
+    const values = sheet.getDataRange().getValues();
+    for (let index = 1; index < values.length; index += 1) {
+      if (String(values[index][1] || '') === reference) {
+        throw new Error('Mã tham chiếu đã tồn tại.');
+      }
+    }
+    sheet.appendRow([new Date(), reference, name, wish, amount, 'pending', new Date(), visitorId]);
+  } finally {
+    lock.releaseLock();
+  }
+  return jsonOutput_({ ok: true, reference: reference, status: 'pending', message: 'Đã tạo mã tham chiếu chuyển khoản.' });
+}
+
+function updateTransaction_(payload) {
+  const reference = normalizeTransactionReference_(payload.reference);
+  const status = String(payload.status || '').trim().toLowerCase();
+  if (['pending','success','failed','received'].indexOf(status) === -1) {
+    throw new Error('Trạng thái giao dịch không hợp lệ.');
+  }
+  const amount = Math.max(0, Number(payload.amount) || 0);
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(TRANSACTIONS_SHEET_NAME);
+    const values = sheet.getDataRange().getValues();
+    for (let index = 1; index < values.length; index += 1) {
+      if (String(values[index][1] || '') === reference) {
+        const row = index + 2;
+        if (amount > 0) sheet.getRange(row, 5).setValue(amount);
+        sheet.getRange(row, 6).setValue(status);
+        sheet.getRange(row, 7).setValue(new Date());
+        return jsonOutput_({ ok: true, reference: reference, status: status, message: 'Đã cập nhật trạng thái giao dịch.' });
+      }
+    }
+  } finally {
+    lock.releaseLock();
+  }
+  throw new Error('Không tìm thấy mã tham chiếu.');
+}
+
+function getTransactionStatus_(referenceValue) {
+  const reference = normalizeTransactionReference_(referenceValue);
+  const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(TRANSACTIONS_SHEET_NAME);
+  const values = sheet.getDataRange().getValues();
+  for (let index = 1; index < values.length; index += 1) {
+    if (String(values[index][1] || '') === reference) {
+      return jsonOutput_({
+        ok: true,
+        reference: reference,
+        name: String(values[index][2] || ''),
+        wish: String(values[index][3] || ''),
+        amount: Number(values[index][4]) || 0,
+        status: String(values[index][5] || 'pending').toLowerCase(),
+        updatedAt: String(values[index][6] || '')
+      });
+    }
+  }
+  throw new Error('Không tìm thấy mã tham chiếu.');
 }
 
 function uploadImage_(payload) {
@@ -416,6 +558,29 @@ function updateConfig_(updates) {
     }
     if (canonicalKey === 'labelStyle' && CONFIG_LABEL_STYLES.indexOf(value) === -1) {
       throw new Error('Kiểu nhãn tiêu đề không hợp lệ.');
+    }
+    if (canonicalKey === 'heroEffect' && ['fade', 'zoom', 'slide', 'flip'].indexOf(value) === -1) {
+      throw new Error('Hiệu ứng ảnh chủ tiệc không hợp lệ.');
+    }
+    if (canonicalKey === 'cake_style' && ['classic-tier','chocolate-drip','rainbow-confetti','fresh-fruit','vintage','fresh-flower','strawberry-cream','korean-bento','bear-cat'].indexOf(value) === -1) {
+      throw new Error('Mẫu bánh sinh nhật không hợp lệ.');
+    }
+    if (canonicalKey === 'cake_tiers' && ['1','2','3','4'].indexOf(value) === -1) {
+      throw new Error('Số tầng bánh không hợp lệ.');
+    }
+    if (canonicalKey === 'qrEnabled' && ['true','false'].indexOf(value) === -1) {
+      throw new Error('Trạng thái mã QR không hợp lệ.');
+    }
+    if (canonicalKey === 'qrDynamic' && ['true','false'].indexOf(value) === -1) {
+      throw new Error('Cấu hình QR động không hợp lệ.');
+    }
+    if (canonicalKey === 'hero_image') {
+      const heroUrls = value.split(/[\n,]+/).map(function (item) { return item.trim(); }).filter(Boolean);
+      if (heroUrls.length > 5) throw new Error('Chỉ cho phép tối đa 5 ảnh chủ tiệc.');
+    }
+    if (canonicalKey === 'gallery_images') {
+      const galleryUrls = value.split(/[\n,]+/).map(function (item) { return item.trim(); }).filter(Boolean);
+      if (galleryUrls.length > 100) throw new Error('Chỉ cho phép tối đa 100 ảnh kỷ niệm.');
     }
     sanitizedUpdates[canonicalKey] = value;
   });
