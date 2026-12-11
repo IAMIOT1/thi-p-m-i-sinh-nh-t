@@ -272,8 +272,8 @@ function saveRsvp_(payload) {
   if (status !== 'attending' && status !== 'declined') {
     throw new Error('Trạng thái tham dự không hợp lệ.');
   }
-  if (!Number.isInteger(guests) || guests < 0 || guests > 20) {
-    throw new Error('Số khách đi cùng phải từ 0 đến 20.');
+  if (!Number.isInteger(guests) || guests < 0 || guests > 2) {
+    throw new Error('Số khách đi cùng phải từ 0 đến 2.');
   }
   if (wish.length > 1000) {
     throw new Error('Lời chúc không được vượt quá 1000 ký tự.');
@@ -281,13 +281,16 @@ function saveRsvp_(payload) {
   if (reason.length > 300) {
     throw new Error('Lý do không được vượt quá 300 ký tự.');
   }
+  if (companion.length > 300) {
+    throw new Error('Thông tin người đi cùng không được vượt quá 300 ký tự.');
+  }
 
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
     const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(RESPONSES_SHEET_NAME);
     const referenceLine = /^TN-[A-Z0-9]{6,20}$/.test(reference) ? 'Mã tham chiếu: ' + reference : '';
-    const companionLine = companion ? 'Đi cùng: ' + companion : '';
+    const companionLine = guests > 0 && companion ? 'Đi cùng: ' + companion : '';
     const storedWish = [
       reason ? 'Lý do: ' + reason : '',
       wish ? 'Lời chúc: ' + wish : '',
@@ -675,14 +678,9 @@ function readPublicWishes_() {
     const status = normalizeResponseStatus_(row[2]);
     if (status !== 'attending' && status !== 'declined') return;
 
-    const rawWish = String(row[4] || '').trim();
-    let wish = rawWish;
-    let reason = '';
-    if (rawWish.startsWith('Lý do:')) {
-      const parts = rawWish.split('\nLời chúc:');
-      reason = parts[0].replace(/^Lý do:\s*/, '').trim();
-      wish = parts[1] ? parts[1].trim() : '';
-    }
+    const parsedText = parsePublicResponseText_(row[4]);
+    const wish = parsedText.wish;
+    const reason = parsedText.reason;
     if (!wish && !reason) return;
 
     publicWishes.push({
@@ -694,6 +692,28 @@ function readPublicWishes_() {
     });
   });
   return publicWishes;
+}
+
+function parsePublicResponseText_(rawText) {
+  const parsed = { wish: [], reason: [] };
+  let currentField = 'wish';
+  String(rawText || '').split(/\r?\n/).forEach(function (line) {
+    if (/^Lý do:\s*/i.test(line)) {
+      currentField = 'reason';
+      parsed.reason.push(line.replace(/^Lý do:\s*/i, ''));
+    } else if (/^Lời chúc:\s*/i.test(line)) {
+      currentField = 'wish';
+      parsed.wish.push(line.replace(/^Lời chúc:\s*/i, ''));
+    } else if (/^(?:Mã tham chiếu|Đi cùng):/i.test(line)) {
+      currentField = '';
+    } else if (currentField) {
+      parsed[currentField].push(line);
+    }
+  });
+  return {
+    wish: parsed.wish.join('\n').trim(),
+    reason: parsed.reason.join('\n').trim()
+  };
 }
 
 function readResponseStats_() {

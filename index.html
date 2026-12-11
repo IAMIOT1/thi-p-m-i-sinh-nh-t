@@ -751,6 +751,36 @@
     }
 
     .field textarea { height: 72px; min-height: 72px; max-height: 72px; resize: none; }
+    .suggestion-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .suggestion-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      max-width: 100%;
+      padding: 0.38rem 0.7rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--olive-dark);
+      font-size: 0.76rem;
+      line-height: 1.25;
+      text-align: center;
+      overflow-wrap: anywhere;
+      cursor: pointer;
+      transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+    }
+    .suggestion-chip:hover {
+      border-color: var(--olive);
+      background: color-mix(in srgb, var(--olive) 8%, var(--surface));
+    }
+    .suggestion-chip:focus-visible { outline: 2px solid var(--olive); outline-offset: 2px; }
     .wish-footer {
       display: flex;
       justify-content: space-between;
@@ -1633,6 +1663,7 @@
       .invitation-card { transform: none; }
       .rsvp-comment-card { animation: none; }
       .rsvp-form .primary-button.is-success { animation: none; }
+      .suggestion-chip { transition: none; }
       .gallery-card img, .reveal, .primary-button { transition: none; }
       .confetti-layer.is-celebrating .confetti-bit {
         opacity: 0.85;
@@ -2379,12 +2410,20 @@
           </div>
           <div class="field" id="guest-count-field">
             <label for="guest-count">Số khách đi cùng bạn</label>
-            <input id="guest-count" name="guests" type="number" inputmode="numeric" min="0" max="20" value="0">
+            <input id="guest-count" name="guests" type="number" inputmode="numeric" min="0" max="2" value="0">
           </div>
           <div class="field" id="guest-companion-field" hidden>
-            <label for="guest-companion">Đi cùng ai?
-              <input id="guest-companion" name="companion" maxlength="300" autocomplete="off" placeholder="Tên/mối quan hệ người đi cùng">
-            </label>
+            <label for="guest-companion">Đi cùng ai?</label>
+            <input id="guest-companion" name="companion" maxlength="300" autocomplete="off" placeholder="VD: Người yêu, bạn thân, đồng nghiệp...">
+            <div class="suggestion-chip-list" role="group" aria-label="Gợi ý người đi cùng">
+              <button type="button" class="suggestion-chip" data-companion-suggestion="Người yêu">Người yêu</button>
+              <button type="button" class="suggestion-chip" data-companion-suggestion="Bạn thân">Bạn thân</button>
+              <button type="button" class="suggestion-chip" data-companion-suggestion="Bạn cùng lớp / đồng nghiệp">Bạn cùng lớp / đồng nghiệp</button>
+              <button type="button" class="suggestion-chip" data-companion-suggestion="Vợ / Chồng">Vợ / Chồng</button>
+              <button type="button" class="suggestion-chip" data-companion-suggestion="Anh / Chị / Em">Anh / Chị / Em</button>
+              <button type="button" class="suggestion-chip" data-companion-suggestion="Gia đình / Người thân">Gia đình / Người thân</button>
+              <button type="button" class="suggestion-chip" data-companion-suggestion="Hội bạn thân (2 người)">Hội bạn thân (2 người)</button>
+            </div>
           </div>
           <fieldset>
             <legend class="choice-legend">Bạn có thể tham dự không?</legend>
@@ -2400,13 +2439,23 @@
           <div class="field">
             <label for="guest-wish">Lời chúc gửi chủ tiệc</label>
             <textarea id="guest-wish" name="wish" maxlength="1000" rows="4"></textarea>
+            <div class="suggestion-chip-list" role="group" aria-label="Gợi ý lời chúc sinh nhật">
+              <button type="button" class="suggestion-chip" data-wish-suggestion="Chúc bạn tuổi mới rực rỡ, luôn bình an và gặp thật nhiều điều tốt đẹp!">Tuổi mới rực rỡ</button>
+              <button type="button" class="suggestion-chip" data-wish-suggestion="Chúc mừng sinh nhật! Mong mọi điều bạn ước đều thành hiện thực trong năm nay.">Vạn điều như ý</button>
+              <button type="button" class="suggestion-chip" data-wish-suggestion="Chúc bạn luôn vui khỏe, an yên và được yêu thương mỗi ngày!">Vui khỏe, an yên</button>
+              <button type="button" class="suggestion-chip" data-wish-suggestion="Chúc tuổi mới mở ra nhiều cơ hội, thành công rực rỡ và những chuyến đi đáng nhớ!">Thành công bứt phá</button>
+              <button type="button" class="suggestion-chip" data-wish-suggestion="Mong tuổi mới của bạn ngập tràn tình yêu, tiếng cười và những bất ngờ ngọt ngào!">Tình yêu ngập tràn</button>
+              <button type="button" class="suggestion-chip" data-wish-suggestion="Chúc bạn ngày nào cũng có lý do để mỉm cười và tự hào về chính mình!">Cười thật nhiều</button>
+              <button type="button" class="suggestion-chip" data-wish-suggestion="Chúc bạn có một sinh nhật thật đáng nhớ bên những người thương yêu nhất!">Sinh nhật đáng nhớ</button>
+              <button type="button" class="suggestion-chip" data-wish-suggestion="Mong bạn luôn tự tin tỏa sáng và sống trọn vẹn với điều mình yêu thích!">Mãi luôn tỏa sáng</button>
+            </div>
             <div class="wish-footer">
               <span class="form-note">Bạn có thể để lại lời chúc ngắn gọn.</span>
               <span class="wish-counter" id="wish-counter" aria-live="polite">0/1000</span>
             </div>
           </div>
           <div class="rsvp-submit-row">
-            <p class="form-note">Tên là thông tin bắt buộc. Số khách đi cùng tối đa 20 người.</p>
+            <p class="form-note">Tên là thông tin bắt buộc. Số khách đi cùng tối đa 2 người.</p>
             <p class="form-status" id="rsvp-status" role="status" aria-live="polite"></p>
             <div class="rsvp-qr-block" id="rsvp-qr-block" hidden>
               <div class="rsvp-qr-heading">
@@ -4770,6 +4819,20 @@
         wishCounter.textContent = `${wishInput.value.length}/1000`;
         refreshDynamicQr();
       });
+      document.querySelectorAll('[data-companion-suggestion]').forEach((button) => {
+        button.addEventListener('click', () => {
+          const companionInput = $('#guest-companion');
+          companionInput.value = button.dataset.companionSuggestion || '';
+          companionInput.focus();
+        });
+      });
+      document.querySelectorAll('[data-wish-suggestion]').forEach((button) => {
+        button.addEventListener('click', () => {
+          wishInput.value = button.dataset.wishSuggestion || '';
+          wishInput.dispatchEvent(new Event('input', { bubbles: true }));
+          wishInput.focus();
+        });
+      });
       $('#guest-name').addEventListener('input', (event) => {
         currentVisitorName = String(event.target.value || '').trim();
         updatePersonalizedInvitation();
@@ -4892,13 +4955,9 @@
           .filter((response) => String(response.wish || '').trim())
           .slice(0, 6);
         comments.forEach((response) => {
-          let wish = String(response.wish || '').trim();
-          let reason = String(response.reason || '').trim();
-          if (wish.startsWith('Lý do:')) {
-            const parts = wish.split('\nLời chúc:');
-            reason = parts[0].replace(/^Lý do:\s*/, '').trim();
-            wish = parts[1] ? parts[1].trim() : '';
-          }
+          const parsedText = parseRsvpPublicText(response.wish);
+          const wish = parsedText.wish;
+          const reason = String(response.reason || parsedText.reason).trim();
           if (!wish && !reason) return;
           const card = document.createElement('article');
           card.className = 'rsvp-comment-card';
@@ -4926,6 +4985,28 @@
           empty.textContent = 'Chưa có lời chúc nào.';
           feed.append(empty);
         }
+      }
+
+      function parseRsvpPublicText(rawText) {
+        const parsed = { wish: [], reason: [] };
+        let currentField = 'wish';
+        String(rawText || '').split(/\r?\n/).forEach((line) => {
+          if (/^Lý do:\s*/i.test(line)) {
+            currentField = 'reason';
+            parsed.reason.push(line.replace(/^Lý do:\s*/i, ''));
+          } else if (/^Lời chúc:\s*/i.test(line)) {
+            currentField = 'wish';
+            parsed.wish.push(line.replace(/^Lời chúc:\s*/i, ''));
+          } else if (/^(?:Mã tham chiếu|Đi cùng):/i.test(line)) {
+            currentField = '';
+          } else if (currentField) {
+            parsed[currentField].push(line);
+          }
+        });
+        return {
+          wish: parsed.wish.join('\n').trim(),
+          reason: parsed.reason.join('\n').trim()
+        };
       }
 
       function renderResponses(responses) {

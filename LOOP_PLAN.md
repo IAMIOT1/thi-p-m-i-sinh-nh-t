@@ -71,6 +71,8 @@ Xây dựng website thiệp mời sinh nhật tĩnh, responsive, đọc cấu h�
 | B58 | Xóa quà mừng và đặt QR trên nút RSVP | Gỡ toàn bộ gift DOM/render, đặt QR optional ngay trên nút Gửi hồi đáp trong khu RSVP, giữ mã QR nguồn chủ tiệc, theme/layout/reduced-motion responsive | Đã xong |
 | B59 | Tinh chỉnh độ rõ QR RSVP | Tăng kích thước/nền trắng/margin vùng QR trong RSVP, giữ nút Gửi riêng và không tràn 375px/1440px | Đã xong |
 | B60 | Số khách mặc định 0 và tên người đi cùng | Guest count value/min 0, hiện field đi cùng khi >0, lưu Companion trong Wish, reset về 0, responsive/reduced-motion | Đã xong |
+| B61 | Giới hạn người đi cùng và giữ riêng tư lời chúc | Giới hạn companion 0–2 ở giao diện/backend, cập nhật ghi chú, lưu thông tin companion trong Sheet nhưng loại khỏi lời chúc công khai | Đã xong |
+| B62 | Thêm chip gợi ý cho người đi cùng và lời chúc | Thêm 7 chip gợi ý người đi cùng và 8 chip lời chúc; chip chỉ điền trường tương ứng, đồng bộ bộ đếm ký tự, không submit form, responsive/reduced-motion | Đã xong |
 
 ## 3. Quy trình vòng lặp
 
@@ -606,3 +608,23 @@ B60 đã hoàn tất ở mã nguồn/Live Preview:
 B60 — việc tiếp theo:
 1. Deploy Apps Script lưu Companion trong cột Wish và phát hành trang; gửi RSVP thật với 2 khách và nhập Đi cùng ai.
 2. Kiểm tab Responses thấy dòng Đi cùng và reset form guest-count 0 sau gửi thành công.
+
+B61 đã hoàn tất ở mã nguồn và kiểm thử cục bộ:
+1. Giới hạn trường số khách đi cùng thành `min=0`, `max=2`; ghi chú form cập nhật tối đa 2 người. Backend từ chối giá trị ngoài 0–2 và giới hạn nội dung companion tối đa 300 ký tự.
+2. Khi có khách đi cùng, Apps Script vẫn lưu `Đi cùng: ...` cùng dữ liệu RSVP trong cột Wish; parser cho trang công khai chỉ xuất riêng lời chúc và lý do, loại dòng mã tham chiếu/đi cùng. Cả feed khách và feed trong Admin dùng parser này.
+3. Node xác nhận cú pháp 2 script nội tuyến và `Code.gs`; 4 trường hợp parser đạt, backend từ chối 3 khách, chấp nhận 2 khách và giữ dữ liệu companion trong bản ghi nhưng không trả nó thành lời chúc công khai.
+4. Browser tại 375px/1440px xác nhận companion hiện khi số khách >0, ẩn và xóa nội dung khi về 0, giá trị 3 không hợp lệ; không tràn ngang (`scrollWidth` 360/1425). Reduced-motion được bật và không ảnh hưởng layout. Trên `file://`, trình duyệt còn báo lỗi cấu hình iframe YouTube 153 và cảnh báo policy bên ngoài; không liên quan đến RSVP.
+
+B61 — việc tiếp theo:
+1. Deploy `Code.gs` và phát hành `index.html`; gửi RSVP thật với 2 khách và thông tin đi cùng, xác nhận chi tiết được lưu trong tab Responses.
+2. Kiểm tra feed lời chúc trên trang khách chỉ có lời chúc/lý do, không có dòng `Đi cùng`; xác minh giới hạn 3 khách bị từ chối từ endpoint đã triển khai.
+
+B62 đã hoàn tất ở mã nguồn và Live Preview:
+1. Thêm 7 chip chọn nhanh bên dưới ô Đi cùng ai? cùng placeholder có ví dụ; chọn chip điền vào trường companion hiện có, không đổi số khách hoặc gửi form.
+2. Thêm 8 gợi ý lời chúc sinh nhật; chọn chip thay nội dung ô lời chúc, phát sự kiện `input` để cập nhật bộ đếm ký tự và QR động, đồng thời giữ quyền sửa nội dung trước khi gửi.
+3. Tất cả 15 chip đặt `type="button"`, dùng màu/bề mặt theo CSS variables của theme; bố cục flex-wrap, focus-visible và reduced-motion tắt transition.
+4. Node xác nhận cú pháp hai script nội tuyến và đủ số lượng/loại nút. Live Preview 375px/1440px xác nhận chọn companion/wish đúng giá trị, counter `70/1000`, không submit nhầm; không tràn ngang (`scrollWidth` 360/1425). Reduced-motion bật xác nhận transition `0s`, chip không vượt viewport. Không cần đổi `Code.gs`; companion vẫn chỉ lưu trong Sheet và bị loại khỏi feed lời chúc công khai theo B61.
+
+B62 — việc tiếp theo:
+1. Phát hành `index.html` mới; thử các chip trên điện thoại và desktop, sửa lại nội dung gợi ý nếu chủ tiệc muốn dùng cách xưng hô riêng.
+2. Gửi RSVP thử để xác nhận nội dung chip được lưu đúng, companion chỉ xuất hiện trong Responses/Admin và không xuất hiện trong feed công khai.
