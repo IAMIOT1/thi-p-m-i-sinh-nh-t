@@ -52,6 +52,8 @@
       color: var(--ink);
       font-family: var(--sans);
       line-height: 1.6;
+      font-kerning: normal;
+      text-rendering: optimizeLegibility;
     }
 
     button, input, select, textarea { font: inherit; }
@@ -99,7 +101,7 @@
       align-items: center;
       color: var(--olive-dark);
       font: 600 0.76rem/1 var(--sans);
-      letter-spacing: 0.2em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       text-decoration: none;
     }
@@ -185,7 +187,7 @@
       color: var(--olive);
       font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
     }
 
@@ -194,8 +196,8 @@
     .hero h1 {
       max-width: 13ch;
       margin-bottom: 1.25rem;
-      font: 400 clamp(3rem, 7.5vw, 6.7rem)/0.98 var(--serif);
-      letter-spacing: -0.055em;
+      font: 400 clamp(3rem, 7.5vw, 6.7rem)/1.08 var(--serif);
+      letter-spacing: -0.02em;
     }
 
     .hero h1 span {
@@ -366,6 +368,7 @@
       background: var(--surface-strong);
       color: var(--olive-dark);
       font: italic 0.95rem var(--serif);
+      line-height: 1.35;
       transform: rotate(-5deg);
     }
 
@@ -382,8 +385,8 @@
 
     .section-heading h2 {
       margin-bottom: 0.7rem;
-      font: 400 clamp(2.4rem, 5vw, 4.1rem)/1.08 var(--serif);
-      letter-spacing: -0.04em;
+      font: 400 clamp(2.4rem, 5vw, 4.1rem)/1.12 var(--serif);
+      letter-spacing: -0.02em;
     }
 
     .section-heading p:last-child { margin-bottom: 0; color: var(--muted); }
@@ -538,8 +541,8 @@
     .candle-flame.is-extinguished { display: none; }
     .cake-content h2 {
       margin: 0 0 1.25rem;
-      font: 400 clamp(2.2rem, 4.8vw, 3.8rem)/1.08 var(--serif);
-      letter-spacing: -0.04em;
+      font: 400 clamp(2.2rem, 4.8vw, 3.8rem)/1.12 var(--serif);
+      letter-spacing: -0.02em;
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -647,7 +650,7 @@
 
     .count-unit:last-child { border-right: 0; }
     .count-number { font: 400 clamp(1.9rem, 5vw, 3.1rem)/1 var(--serif); }
-    .count-label { color: var(--muted); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .count-label { color: var(--muted); font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; }
     .count-note { margin: 1.1rem 0 0; color: var(--muted); text-align: center; }
     .clock-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; max-width: 680px; margin: 2rem auto 0; }
     .clock-card { min-width: 0; padding: 1.1rem; border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface); text-align: center; }
@@ -1040,7 +1043,7 @@
       background: linear-gradient(135deg, #e7c978, #b68a32);
       color: #30230f;
       font-weight: 800;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.03em;
       cursor: pointer;
       box-shadow: 0 12px 28px rgb(168 126 49 / 22%);
     }
@@ -1132,7 +1135,7 @@
     }
     .label-preview-option:hover,
     .label-preview-option[aria-selected="true"] { border-color: var(--olive); box-shadow: 0 8px 22px color-mix(in srgb, var(--olive) 10%, transparent); }
-    .label-preview-option span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; }
+    .label-preview-option span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.03em; }
     .image-upload-control {
       display: grid;
       gap: 0.55rem;
@@ -1597,7 +1600,7 @@
     @media (max-width: 420px) {
       .page-shell { width: calc(100% - 1.5rem); }
       .event-time-grid { grid-template-columns: minmax(0, 1fr) 82px 82px; }
-      .wordmark { font-size: 0.66rem; letter-spacing: 0.14em; }
+      .wordmark { font-size: 0.66rem; letter-spacing: 0.04em; }
       .quiet-button { padding-inline: 0.75rem; font-size: 0.86rem; }
       .count-unit { padding-inline: 0.2rem; }
       .count-label { font-size: 0.62rem; }
@@ -2941,6 +2944,18 @@
         'spotlight-center': ['Spotlight Center', 'Hero và thông tin đặt nổi bật giữa sân khấu trang trọng.']
       };
       const $ = (selector) => document.querySelector(selector);
+      function normalizeDisplayText(value) {
+        return String(value == null ? '' : value).normalize('NFC');
+      }
+      function normalizeStringValues(values = {}) {
+        const normalized = { ...values };
+        Object.keys(normalized).forEach((key) => {
+          if (typeof normalized[key] === 'string') {
+            normalized[key] = normalizeDisplayText(normalized[key]);
+          }
+        });
+        return normalized;
+      }
       const deviceTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
       const deviceTimeFormatter = new Intl.DateTimeFormat('vi-VN', {
         hour: '2-digit',
@@ -3075,20 +3090,20 @@
       };
 
       function setStatus(element, message, isError) {
-        element.textContent = message;
+        element.textContent = normalizeDisplayText(message);
         element.dataset.state = isError ? 'error' : 'success';
       }
 
       function updatePersonalizedInvitation() {
-        const name = String(currentVisitorName || '').trim();
+        const name = normalizeDisplayText(currentVisitorName).trim();
         const greeting = name ? `Xin chào ${name}!` : 'Xin chào bạn thân mến!';
-        $('#invitation-greeting').textContent = greeting;
-        const baseInvitation = String(config.invitation || defaults.invitation).trim();
+        $('#invitation-greeting').textContent = normalizeDisplayText(greeting);
+        const baseInvitation = normalizeDisplayText(config.invitation || defaults.invitation).trim();
         const personalized = baseInvitation
           .replace(/\{name\}/gi, name || 'bạn thân mến')
           .replace(/\s+/g, ' ')
           .trim();
-        $('#invitation').textContent = personalized || 'Trân trọng mời bạn đến chung vui cùng mình!';
+        $('#invitation').textContent = normalizeDisplayText(personalized || 'Trân trọng mời bạn đến chung vui cùng mình!');
       }
 
       function resolveAppearance(theme, layout) {
@@ -3122,9 +3137,9 @@
       };
 
       function applyTopbarLabel(text, style) {
-        const labelText = String(text || defaults.labelText).trim() || defaults.labelText;
+        const labelText = normalizeDisplayText(text || defaults.labelText).trim() || defaults.labelText;
         const labelStyle = LABEL_STYLE_IDS.includes(style) ? style : 'm1';
-        topbarLabel.querySelector('span').textContent = labelText.toUpperCase();
+        topbarLabel.querySelector('span').textContent = normalizeDisplayText(labelText.toUpperCase());
         topbarLabel.classList.remove(...LABEL_STYLE_IDS.map((value) => `label-style-${value}`));
         topbarLabel.classList.add(`label-style-${labelStyle}`);
         return { labelText, labelStyle };
@@ -3139,7 +3154,7 @@
           card.dataset.labelStyle = style;
           card.setAttribute('aria-label', `Chọn kiểu nhãn ${LABEL_STYLE_NAMES[style]}`);
           const previewText = document.createElement('span');
-          previewText.textContent = (labelTextField.value || defaults.labelText).toUpperCase();
+          previewText.textContent = normalizeDisplayText((labelTextField.value || defaults.labelText).toUpperCase());
           card.append(previewText);
           card.addEventListener('click', () => {
             labelStyleField.value = style;
@@ -4049,13 +4064,13 @@
       }
 
       function renderConfig(nextConfig = {}) {
-        config = { ...defaults, ...nextConfig };
+        config = normalizeStringValues({ ...defaults, ...nextConfig });
         config.qrEnabled = getQrEnabled(config) ? 'true' : 'false';
-        config.qrImageUrl = String(
+        config.qrImageUrl = normalizeDisplayText(
           nextConfig.qrImageUrl || nextConfig.qr_image || nextConfig.qrImage || nextConfig.qrSource || nextConfig.qr_source || config.qrImageUrl || ''
         ).trim();
-        config.venue = String(nextConfig.venue || nextConfig.location || '').trim();
-        config.mapUrl = String(nextConfig.mapUrl || nextConfig.map_url || '').trim();
+        config.venue = normalizeDisplayText(nextConfig.venue || nextConfig.location || '').trim();
+        config.mapUrl = normalizeDisplayText(nextConfig.mapUrl || nextConfig.map_url || '').trim();
         config = { ...config, ...applyAppearance(config.theme, config.layout) };
         const cakeStyle = CAKE_STYLES[config.cake_style] ? config.cake_style : 'classic-tier';
         const cakeTiers = ['1','2','3','4'].includes(String(config.cake_tiers)) ? String(config.cake_tiers) : '3';
@@ -4313,6 +4328,7 @@
       populateEventTimeOptions();
 
       function fillConfigForm(values = {}) {
+        values = normalizeStringValues(values);
         const appearance = applyAppearance(values.theme, values.layout);
         Object.keys(defaults).forEach((key) => {
           const field = configForm.elements.namedItem(key);
@@ -4888,16 +4904,16 @@
         const status = String(formData.get('status'));
         const payload = {
           action: 'rsvp',
-          name: String(formData.get('name') || '').trim(),
+          name: normalizeDisplayText(formData.get('name')).trim(),
           status,
           guests: status === 'attending' ? Number(formData.get('guests')) : 0,
           companion: Number(formData.get('guests')) > 0
-            ? String(formData.get('companion') || '').trim()
+            ? normalizeDisplayText(formData.get('companion')).trim()
             : '',
-          wish: String(formData.get('wish') || '').trim(),
-          reason: String(formData.get('reason') || '').trim(),
-          senderName: String(formData.get('name') || '').trim(),
-          senderWish: String(formData.get('wish') || '').trim(),
+          wish: normalizeDisplayText(formData.get('wish')).trim(),
+          reason: normalizeDisplayText(formData.get('reason')).trim(),
+          senderName: normalizeDisplayText(formData.get('name')).trim(),
+          senderWish: normalizeDisplayText(formData.get('wish')).trim(),
           qrLinked: true,
           visitorId
         };
@@ -4955,16 +4971,16 @@
           .filter((response) => String(response.wish || '').trim())
           .slice(0, 6);
         comments.forEach((response) => {
-          const parsedText = parseRsvpPublicText(response.wish);
+          const parsedText = parseRsvpPublicText(normalizeDisplayText(response.wish));
           const wish = parsedText.wish;
-          const reason = String(response.reason || parsedText.reason).trim();
+          const reason = normalizeDisplayText(response.reason || parsedText.reason).trim();
           if (!wish && !reason) return;
           const card = document.createElement('article');
           card.className = 'rsvp-comment-card';
           const meta = document.createElement('div');
           meta.className = 'rsvp-comment-meta';
           const statusLabels = { attending: 'Tham gia', declined: 'Không tham gia' };
-          meta.textContent = `${response.name || 'Khách'} · ${statusLabels[response.status] || 'Chưa xác định'}`;
+          meta.textContent = `${normalizeDisplayText(response.name || 'Khách')} · ${statusLabels[response.status] || 'Chưa xác định'}`;
           card.append(meta);
           if (reason) {
             const reasonText = document.createElement('span');
@@ -4990,7 +5006,7 @@
       function parseRsvpPublicText(rawText) {
         const parsed = { wish: [], reason: [] };
         let currentField = 'wish';
-        String(rawText || '').split(/\r?\n/).forEach((line) => {
+        normalizeDisplayText(rawText).split(/\r?\n/).forEach((line) => {
           if (/^Lý do:\s*/i.test(line)) {
             currentField = 'reason';
             parsed.reason.push(line.replace(/^Lý do:\s*/i, ''));
@@ -5030,15 +5046,15 @@
             attending: 'Tham gia',
             declined: 'Không tham gia'
           };
-          const status = statusLabels[response.status] || response.status || 'Chưa xác định';
-          const name = response.name || 'Khách xem nhanh';
+          const status = normalizeDisplayText(statusLabels[response.status] || response.status || 'Chưa xác định');
+          const name = normalizeDisplayText(response.name || 'Khách xem nhanh');
           const timestamp = response.timestamp ? new Date(response.timestamp).toLocaleString('vi-VN') : '';
           const guestSummary = response.status === 'visited' ? '' : ` · ${response.guests} khách`;
           meta.textContent = `${name} · ${status}${guestSummary}${timestamp ? ` · ${timestamp}` : ''}`;
           item.append(meta);
           if (response.wish) {
             const wish = document.createElement('p');
-            wish.textContent = response.wish;
+            wish.textContent = normalizeDisplayText(response.wish);
             item.append(wish);
           }
           responseList.append(item);
@@ -5109,7 +5125,7 @@
           const formData = new FormData(configForm);
           const updates = {};
           Object.keys(defaults).forEach((key) => {
-            updates[key] = String(formData.get(key) || '').trim();
+            updates[key] = normalizeDisplayText(formData.get(key)).trim();
           });
           updates.qrEnabled = $('#config-qr-enabled').checked ? 'true' : 'false';
           updates.qrDynamic = $('#config-qr-dynamic').checked ? 'true' : 'false';
@@ -5129,7 +5145,7 @@
       labelTextField.addEventListener('input', () => {
         applyTopbarLabel(labelTextField.value, labelStyleField.value);
         labelPreviewGrid.querySelectorAll('.label-preview-option span').forEach((text) => {
-          text.textContent = (labelTextField.value || defaults.labelText).toUpperCase();
+          text.textContent = normalizeDisplayText((labelTextField.value || defaults.labelText).toUpperCase());
         });
       });
       loginForm.addEventListener('submit', async (event) => {
@@ -5171,7 +5187,7 @@
         if (!configForm.reportValidity()) return;
         const formData = new FormData(configForm);
         const updates = {};
-        Object.keys(defaults).forEach((key) => { updates[key] = String(formData.get(key) || '').trim(); });
+        Object.keys(defaults).forEach((key) => { updates[key] = normalizeDisplayText(formData.get(key)).trim(); });
         updates.qrEnabled = $('#config-qr-enabled').checked ? 'true' : 'false';
         configSubmit.disabled = true;
         setStatus(configStatus, 'Đang lưu thông tin…', false);
@@ -5941,17 +5957,17 @@
 
       async function applyQrUrlParams() {
         const params = new URLSearchParams(window.location.search);
-        let guestName = String(params.get('guest') || params.get('sender') || '').trim().slice(0, 100);
-        let senderWish = String(params.get('wish') || params.get('message') || '').trim().slice(0, 1000);
+        let guestName = normalizeDisplayText(params.get('guest') || params.get('sender') || '').trim().slice(0, 100);
+        let senderWish = normalizeDisplayText(params.get('wish') || params.get('message') || '').trim().slice(0, 1000);
         let reference = String(params.get('ref') || params.get('reference') || '').trim().replace(/[^A-Za-z0-9-]/g, '').slice(0, 32);
         const hashText = decodeURIComponent(window.location.hash || '').replace(/^#/, '');
         const hashMeta = parseTextQrMeta(hashText);
-        if (!guestName) guestName = String(hashMeta.sender || '').slice(0, 100);
-        if (!senderWish) senderWish = String(hashMeta.wish || '').slice(0, 1000);
+        if (!guestName) guestName = normalizeDisplayText(hashMeta.sender).slice(0, 100);
+        if (!senderWish) senderWish = normalizeDisplayText(hashMeta.wish).slice(0, 1000);
         if (!reference) reference = String(hashMeta.ref || '').replace(/[^A-Za-z0-9-]/g, '').slice(0, 32);
         const qrTextMeta = parseTextQrMeta(document.body.dataset.qrText || '');
-        if (!guestName) guestName = String(qrTextMeta.sender || '').slice(0, 100);
-        if (!senderWish) senderWish = String(qrTextMeta.wish || '').slice(0, 1000);
+        if (!guestName) guestName = normalizeDisplayText(qrTextMeta.sender).slice(0, 100);
+        if (!senderWish) senderWish = normalizeDisplayText(qrTextMeta.wish).slice(0, 1000);
         if (!reference) reference = String(qrTextMeta.ref || '').replace(/[^A-Za-z0-9-]/g, '').slice(0, 32);
         if (guestName) {
           $('#guest-name').value = guestName;
@@ -5967,8 +5983,8 @@
         if (/^TN-[A-Z0-9]{6,20}$/.test(reference)) {
           const transaction = await lookupGiftReference(reference);
           if (transaction) {
-            if (!guestName) guestName = String(transaction.name || '').slice(0, 100);
-            if (!senderWish) senderWish = String(transaction.wish || '').slice(0, 1000);
+            if (!guestName) guestName = normalizeDisplayText(transaction.name).slice(0, 100);
+            if (!senderWish) senderWish = normalizeDisplayText(transaction.wish).slice(0, 1000);
             if (guestName) {
               $('#guest-name').value = guestName;
               currentVisitorName = guestName;

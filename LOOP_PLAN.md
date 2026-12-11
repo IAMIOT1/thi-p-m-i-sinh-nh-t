@@ -73,6 +73,7 @@ Xây dựng website thiệp mời sinh nhật tĩnh, responsive, đọc cấu h�
 | B60 | Số khách mặc định 0 và tên người đi cùng | Guest count value/min 0, hiện field đi cùng khi >0, lưu Companion trong Wish, reset về 0, responsive/reduced-motion | Đã xong |
 | B61 | Giới hạn người đi cùng và giữ riêng tư lời chúc | Giới hạn companion 0–2 ở giao diện/backend, cập nhật ghi chú, lưu thông tin companion trong Sheet nhưng loại khỏi lời chúc công khai | Đã xong |
 | B62 | Thêm chip gợi ý cho người đi cùng và lời chúc | Thêm 7 chip gợi ý người đi cùng và 8 chip lời chúc; chip chỉ điền trường tương ứng, đồng bộ bộ đếm ký tự, không submit form, responsive/reduced-motion | Đã xong |
+| B63 | Sửa hiển thị dấu tiếng Việt và font chữ | Kiểm tra NFC và rà font/letter-spacing ở lời mời, nhãn nghiêng, tiêu đề, nút, thống kê/phản hồi; chuẩn hóa dữ liệu động nếu cần; responsive/reduced-motion | Đã xong |
 
 ## 3. Quy trình vòng lặp
 
@@ -628,3 +629,12 @@ B62 đã hoàn tất ở mã nguồn và Live Preview:
 B62 — việc tiếp theo:
 1. Phát hành `index.html` mới; thử các chip trên điện thoại và desktop, sửa lại nội dung gợi ý nếu chủ tiệc muốn dùng cách xưng hô riêng.
 2. Gửi RSVP thử để xác nhận nội dung chip được lưu đúng, companion chỉ xuất hiện trong Responses/Admin và không xuất hiện trong feed công khai.
+
+B63 đã hoàn tất ở mã nguồn và Live Preview:
+1. Quét 6.010 dòng `index.html`: không có dòng khác NFC hoặc ký tự dấu tổ hợp rời. Thêm chuẩn hóa NFC cho config/field Admin, lời chào và lời mời cá nhân hóa, nội dung URL QR, payload RSVP, trạng thái và lời chúc/phản hồi khách/Admin để xử lý dữ liệu cũ hoặc dữ liệu dán vào từ nguồn decomposed.
+2. Nới tracking ở wordmark/nhãn/nút tiếng Việt, giảm letter-spacing âm và tăng line-height ở hero/tiêu đề section/bánh; thêm kerning và text rendering chuẩn, vẫn dùng font theo theme.
+3. Node xác nhận cú pháp 2 script nội tuyến. Browser gửi thử tên/lời chúc/người đi cùng dạng NFD qua fetch mock; payload và lời chào được chuẩn hóa NFC, feed hiển thị lời chúc nhưng không hiển thị người đi cùng. 375px/1440px không tràn ngang (`scrollWidth` 360/1425); reduced-motion giữ hero animation `0s`.
+
+B63 — việc tiếp theo:
+1. Phát hành `index.html` mới và rà các theme/layout chủ tiệc thường dùng trên thiết bị thật, tập trung chữ tiêu đề, nhãn nghiêng và nút tiếng Việt.
+2. Kiểm tra lại cấu hình/lời chúc cũ sau khi tải từ Apps Script; ghi nhận riêng nếu còn lỗi glyph do font không có trên thiết bị cụ thể.
